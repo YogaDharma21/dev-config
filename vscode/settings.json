@@ -47,7 +47,7 @@
     "editor.suggestFontSize": 16,
     "editor.suggestLineHeight": 30,
     "terminal.integrated.lineHeight": 1.5,
-    "terminal.integrated.fontSize": 16,
+    "terminal.integrated.fontSize": 13,
 
     "search.useIgnoreFiles": false,
     "search.exclude": {
@@ -189,16 +189,17 @@
             }
           ]
     },
-    "material-icon-theme.saturation": 0,
+    // "material-icon-theme.saturation": 0,
     "vscode_custom_css.imports": [
         "file:///C:/Users/YogaDharma/Documents/_PROJECT/_Vscode/custom.css",
         "file:///C:/Users/YogaDharma/Documents/_PROJECT/_Vscode/custom.js",
-    ],
-    "workbench.colorTheme": "One Dark Pro Darker",
-  "workbench.iconTheme": "eq-material-theme-icons-light",
+  ],
     "material-icon-theme.files.color": "#42a5f5",
   "workbench.tree.enableStickyScroll": false,
   "files.exclude": {
       "**/.git": false
-  }
+  },
+  "code-runner.runInTerminal": true,
+"workbench.iconTheme": "material-icon-theme",
+"workbench.colorTheme": "One Dark Pro Darker"
   }
