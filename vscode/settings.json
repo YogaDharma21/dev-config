@@ -1,10 +1,10 @@
 {
     "editor.copyWithSyntaxHighlighting": false,
     "diffEditor.ignoreTrimWhitespace": false,
-    "editor.emptySelectionClipboard": false,
+    // "editor.emptySelectionClipboard": false,
     "workbench.editor.enablePreview": false,
     "window.newWindowDimensions": "inherit",
-    "editor.multiCursorModifier": "ctrlCmd",
+    // "editor.multiCursorModifier": "ctrlCmd",
     "files.trimTrailingWhitespace": true,
     "diffEditor.renderSideBySide": false,
     "editor.snippetSuggestions": "top",
@@ -12,20 +12,20 @@
     "window.nativeFullScreen": true,
     "files.insertFinalNewline": true,
     "files.trimFinalNewlines": true,
-  //   "workbench.editor.showTabs": "none",
+    //   "workbench.editor.showTabs": "none",
     "editor.minimap.enabled": false,
     "editor.lineNumbers": "off",
     "editor.guides.indentation": false,
 
     // Silence the Noise
-  //   "breadcrumbs.enabled": false,
+    //   "breadcrumbs.enabled": false,
     "scm.diffDecorations": "none",
     "editor.hover.delay": 1500,
     "editor.hover.enabled": true,
     "editor.matchBrackets": "never",
     "workbench.tips.enabled": false,
     "editor.colorDecorators": false,
-  //   "git.decorations.enabled": false,
+    //   "git.decorations.enabled": false,
     "workbench.startupEditor": "none",
     "editor.lightbulb.enabled": "off",
     "editor.selectionHighlight": false,
@@ -65,30 +65,32 @@
     },
 
     /**
-    * Code
-    **/
+     * Code
+     **/
     // Include "-" in word selection.
     "editor.wordSeparators": "`~!@#%^&*()=+[{]}\\|;:'\",.<>/?",
     "emmet.includeLanguages": {
-        "blade": "html",
+        "blade": "php",
         "vue-html": "html",
         "vue": "html",
         "react": "html",
         "javascript": "html"
     },
     "files.associations": {
+        ".blade": "php",
         ".php_cs": "php",
-        ".php_cs.dist": "php"
+        ".php_cs.dist": "php",
+        "*.php": "php"
     },
 
     /**
-    * PHP
-    **/
+     * PHP
+     **/
     "php.suggest.basic": false,
 
     /**
-    * Prettier
-    **/
+     * Prettier
+     **/
     "[javascript]": {
         "editor.defaultFormatter": "esbenp.prettier-vscode",
         "editor.formatOnSave": true
@@ -157,7 +159,7 @@
         "plaintext": "html"
     },
     "tailwindCSS.experimental.configFile": null,
-  "editor.fontWeight": "400",
+    "editor.fontWeight": "400",
     "workbench.statusBar.visible": false,
     "editor.inlineSuggest.suppressSuggestions": true,
     "codesnap.backgroundColor": "#FFC540",
@@ -169,9 +171,8 @@
     "editor.lineHeight": 32,
 
     "editor.tokenColorCustomizations": {
-        "textMateRules": [
-            {
-              "scope": [
+        "textMateRules": [{
+            "scope": [
                 "comment",
                 "keyword",
                 "variable.language",
@@ -182,24 +183,35 @@
                 "comment",
                 "comment.block",
                 "comment.line"
-              ],
-              "settings": {
+            ],
+            "settings": {
                 "fontStyle": ""
-              }
             }
-          ]
+        }]
     },
     // "material-icon-theme.saturation": 0,
     "vscode_custom_css.imports": [
-        "file:///C:/Users/YogaDharma/Documents/_PROJECT/_Vscode/custom.css",
-        "file:///C:/Users/YogaDharma/Documents/_PROJECT/_Vscode/custom.js",
-  ],
+        "file:///C:/Users/YogaDharma/Documents/_PROJECT/_Settings/vscode/custom.css",
+        "file:///C:/Users/YogaDharma/Documents/_PROJECT/_Settings/vscode/custom.js",
+    ],
     "material-icon-theme.files.color": "#42a5f5",
-  "workbench.tree.enableStickyScroll": false,
-  "files.exclude": {
-      "**/.git": false
-  },
-  "code-runner.runInTerminal": true,
-"workbench.iconTheme": "material-icon-theme",
-"workbench.colorTheme": "One Dark Pro Darker"
-  }
+    "workbench.tree.enableStickyScroll": false,
+    "files.exclude": {
+        "**/.git": false
+    },
+    "code-runner.runInTerminal": true,
+    "workbench.iconTheme": "material-icon-theme",
+    "workbench.colorTheme": "One Dark Pro Darker",
+    "explorer.compactFolders": false,
+    "terminal.integrated.cursorStyle": "line",
+    "workbench.sideBar.location": "right",
+    "[blade]": {
+
+        "editor.defaultFormatter": "shufo.vscode-blade-formatter"
+    },
+    "errorLens.enabledDiagnosticLevels": [
+        "warning",
+        "info",
+        "error"
+    ],
+}
