@@ -1,24 +1,17 @@
 {
     "editor.copyWithSyntaxHighlighting": false,
     "diffEditor.ignoreTrimWhitespace": false,
-    // "editor.emptySelectionClipboard": false,
-    "workbench.editor.enablePreview": false,
     "window.newWindowDimensions": "inherit",
     // "editor.multiCursorModifier": "ctrlCmd",
     "files.trimTrailingWhitespace": true,
     "diffEditor.renderSideBySide": false,
-    "editor.snippetSuggestions": "top",
     "editor.detectIndentation": false,
     "window.nativeFullScreen": true,
     "files.insertFinalNewline": true,
     "files.trimFinalNewlines": true,
-    //   "workbench.editor.showTabs": "none",
-    "editor.minimap.enabled": false,
-    "editor.lineNumbers": "off",
-    "editor.guides.indentation": false,
-
-    // Silence the Noise
-    //   "breadcrumbs.enabled": false,
+    "editor.lineNumbers": "on",
+    // "editor.guides.indentation": false,
+    // "breadcrumbs.enabled": false,
     "scm.diffDecorations": "none",
     "editor.hover.delay": 1500,
     "editor.hover.enabled": true,
@@ -28,7 +21,7 @@
     //   "git.decorations.enabled": false,
     "workbench.startupEditor": "none",
     "editor.lightbulb.enabled": "off",
-    "editor.selectionHighlight": false,
+    // "editor.selectionHighlight": false,
     "editor.overviewRulerBorder": false,
     "editor.renderLineHighlight": "none",
     "editor.occurrencesHighlight": "off",
@@ -41,14 +34,10 @@
     "workbench.editor.enablePreviewFromQuickOpen": false,
     "editor.gotoLocation.multipleImplementations": "goto",
     "editor.gotoLocation.multipleTypeDefinitions": "goto",
-
-    // Typography
     "editor.fontFamily": "JetBrainsMono Nerd Font,Consolas, 'Courier New', monospace",
-    "editor.suggestFontSize": 16,
+    "editor.suggestFontSize": 15,
     "editor.suggestLineHeight": 30,
     "terminal.integrated.lineHeight": 1.5,
-    "terminal.integrated.fontSize": 16,
-
     "search.useIgnoreFiles": false,
     "search.exclude": {
         // Hide everything in /vendor, except the "laravel" and "livewire" folder.
@@ -63,31 +52,25 @@
         "storage": true,
         ".phpunit.result.cache": true
     },
-
     /**
      * Code
      **/
     // Include "-" in word selection.
     "editor.wordSeparators": "`~!@#%^&*()=+[{]}\\|;:'\",.<>/?",
     "emmet.includeLanguages": {
-        "blade": "php",
         "vue-html": "html",
         "vue": "html",
         "react": "html",
         "javascript": "html"
     },
     "files.associations": {
-        ".blade": "php",
         ".php_cs": "php",
-        ".php_cs.dist": "php",
-        "*.php": "php"
+        ".php_cs.dist": "php"
     },
-
     /**
      * PHP
      **/
     "php.suggest.basic": false,
-
     /**
      * Prettier
      **/
@@ -111,7 +94,6 @@
         "editor.defaultFormatter": "esbenp.prettier-vscode",
         "editor.formatOnSave": true
     },
-    "prettier.requireConfig": true,
     "prettier.useEditorConfig": false,
     "explorer.sortOrder": "type",
     "prettier.tabWidth": 4,
@@ -127,7 +109,6 @@
         "editor.defaultFormatter": "esbenp.prettier-vscode",
         "editor.formatOnSave": true
     },
-
     "editor.quickSuggestions": {
         "strings": true
     },
@@ -139,60 +120,60 @@
     },
     "security.workspace.trust.untrustedFiles": "open",
     "editor.linkedEditing": true,
-    "editor.formatOnSave": false,
+    "editor.formatOnSave": true,
     // "editor.fontLigatures": false,
     "editor.fontLigatures": "'ss01', 'ss02', 'ss03', 'ss04', 'ss05', 'ss06', 'ss07', 'ss08', 'calt', 'dlig'",
     "diffEditor.wordWrap": "on",
     "notebook.output.wordWrap": true,
-    "editor.fontSize": 16,
     "editor.minimap.maxColumn": 250,
     "codesnap.containerPadding": "8em",
     "codesnap.boxShadow": "rgba(0, 0, 0, 0.55) 0px 12px 24px",
     "explorer.confirmDelete": false,
     "editor.accessibilitySupport": "off",
     "chat.editor.wordWrap": "on",
-    "editor.wordWrap": "wordWrapColumn",
+    "editor.wordWrap": "on",
     "[php]": {
-        "editor.defaultFormatter": "bmewburn.vscode-intelephense-client"
+        "editor.defaultFormatter": "DEVSENSE.phptools-vscode"
     },
     "tailwindCSS.includeLanguages": {
         "plaintext": "html"
     },
     "tailwindCSS.experimental.configFile": null,
     "editor.fontWeight": "400",
-    "workbench.statusBar.visible": false,
     "editor.inlineSuggest.suppressSuggestions": true,
     "codesnap.backgroundColor": "#FFC540",
     "codesnap.showLineNumbers": false,
     "codesnap.roundedCorners": true,
     "editor.padding.top": 16,
-    "editor.cursorBlinking": "solid",
-    "editor.stickyScroll.enabled": false,
-    "editor.lineHeight": 32,
-
+    "editor.cursorBlinking": "expand",
+    // "editor.stickyScroll.enabled": false,
+    "editor.lineHeight": 25,
     "editor.tokenColorCustomizations": {
-        "textMateRules": [{
-            "scope": [
-                "comment",
-                "keyword",
-                "variable.language",
-                "entity.other.attribute-name.html",
-                "entity.other.attribute-name",
-                "keyword.control",
-                "storage.type",
-                "comment",
-                "comment.block",
-                "comment.line"
-            ],
-            "settings": {
-                "fontStyle": ""
+        "textMateRules": [
+            {
+                "scope": [
+                    "comment",
+                    "keyword",
+                    "variable.language",
+                    "entity.other.attribute-name.html",
+                    "entity.other.attribute-name",
+                    "keyword.control",
+                    "storage.type",
+                    "comment",
+                    "comment.block",
+                    "comment.line"
+                ],
+                "settings": {
+                    "fontStyle": ""
+                }
             }
-        }]
+        ]
     },
     // "material-icon-theme.saturation": 0,
     "vscode_custom_css.imports": [
         "file:///C:/Users/YogaDharma/Documents/_PROJECT/_Settings/vscode/custom.css",
         "file:///C:/Users/YogaDharma/Documents/_PROJECT/_Settings/vscode/custom.js",
+        "file:///c:/Users/YogaDharma/.vscode/extensions/brandonkirbyson.vscode-animations-2.0.7/dist/updateHandler.js"
     ],
     "material-icon-theme.files.color": "#42a5f5",
     "workbench.tree.enableStickyScroll": false,
@@ -204,14 +185,44 @@
     "workbench.colorTheme": "One Dark Pro Darker",
     "explorer.compactFolders": false,
     "terminal.integrated.cursorStyle": "line",
-    "workbench.sideBar.location": "right",
     "[blade]": {
-
         "editor.defaultFormatter": "shufo.vscode-blade-formatter"
     },
-    "errorLens.enabledDiagnosticLevels": [
-        "warning",
-        "info",
-        "error"
-    ],
+    "errorLens.enabledDiagnosticLevels": ["warning", "info", "error"],
+    "php.inlayHints.types.lambdaParameter": false,
+    "php.inlayHints.parameters.enabled": false,
+    "intelephense.diagnostics.undefinedMethods": false,
+    "workbench.editorAssociations": {
+        "*.exe": "default"
+    },
+    "workbench.panel.opensMaximized": "always",
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "hediet.vscode-drawio.resizeImages": null,
+    "[cpp]": {
+        "editor.defaultFormatter": "ms-vscode.cpptools"
+    },
+    "database-client.highlightSQLBlock": true,
+    "database-client.showUser": true,
+    "database-client.saveConnectionExpandedState": true,
+    "supermaven.enableFixWithSupermaven": true,
+    "supermaven.otherWarning": false,
+    "codeium.enableConfig": {
+        "*": false
+    },
+    // "workbench.activityBar.location": "top",
+    // "chat.commandCenter.enabled": false,
+    "editor.fontSize": 15,
+    "terminal.integrated.fontSize": 15,
+    "editor.cursorSmoothCaretAnimation": "on",
+    "augment.nextEdit.showDiffInHover": true,
+    "security.allowedUNCHosts": ["wsl.localhost"],
+    // "workbench.editor.showTabs": "single",
+    "editor.minimap.enabled": false,
+    "workbench.editor.enablePreview": false,
+    "hediet.vscode-drawio.theme": "kennedy",
+    "hediet.vscode-drawio.appearance": "dark",
+    "excalidraw.theme": "dark",
+    "github.copilot.nextEditSuggestions.enabled": true,
+    "github.copilot.chat.codesearch.enabled": true,
+    "github.copilot.chat.agent.thinkingTool": true
 }
