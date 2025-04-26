@@ -12,6 +12,10 @@ function goRunNpmRunDevButShorter {
     npm run dev
 }
 
+function goRunPhpArtisanServeButShorter {
+    php artisan serve
+}
+
 function goToDefaultCButShorter {
     cd C:\
 }
@@ -19,3 +23,4 @@ function goToDefaultCButShorter {
 Set-Alias project goToCodeFolder
 Set-Alias nrd goRunNpmRunDevButShorter
 Set-Alias c goToDefaultCButShorter
+Set-Alias pas goRunPhpArtisanServeButShorter
