@@ -1,26 +1,33 @@
-oh-my-posh init pwsh --config "$env:POSH_THEMES_PATH/json.omp.json" | Invoke-Expression
-
 Set-PSReadLineOption -PredictionSource History
 Set-PSReadLineOption -PredictionViewStyle ListView
-Import-Module -Name Terminal-Icons
 
-function goToCodeFolder {
-    cd C:\Users\YogaDharma\Documents\_PROJECT
+function prompt {
+    $folder = Split-Path -Leaf -Path (Get-Location)
+    $branch = git branch --show-current 2>$null
+
+    if ($branch) {
+        Write-Host "$folder " -NoNewline -ForegroundColor White
+        Write-Host "($branch)" -NoNewline -ForegroundColor Cyan
+        Write-Host " " -NoNewline
+    } else {
+        Write-Host "$folder " -NoNewline -ForegroundColor White
+    }
+
+    return "> "
 }
 
-function goRunNpmRunDevButShorter {
+function project {
+    Set-Location -Path "C:\Users\YogaDharma\Documents\_PROJECT"
+}
+
+function nrd {
     npm run dev
 }
 
-function goRunPhpArtisanServeButShorter {
+function pas {
     php artisan serve
 }
 
-function goToDefaultCButShorter {
-    cd C:\
+function c {
+    Set-Location -Path "C:\"
 }
-
-Set-Alias project goToCodeFolder
-Set-Alias nrd goRunNpmRunDevButShorter
-Set-Alias c goToDefaultCButShorter
-Set-Alias pas goRunPhpArtisanServeButShorter
