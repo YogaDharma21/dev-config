@@ -1,229 +1,144 @@
 {
-    "editor.copyWithSyntaxHighlighting": false,
-    "diffEditor.ignoreTrimWhitespace": false,
-    "window.newWindowDimensions": "inherit", // "editor.multiCursorModifier": "ctrlCmd",
-    "files.trimTrailingWhitespace": true,
-    "diffEditor.renderSideBySide": false,
-    "editor.detectIndentation": false,
-    "files.insertFinalNewline": true,
-    "files.trimFinalNewlines": true,
-    "editor.lineNumbers": "on", // "editor.guides.indentation": false,
-    // "breadcrumbs.enabled": false,
-    "scm.diffDecorations": "none",
-    "editor.hover.delay": 1500,
-    "editor.hover.enabled": "on",
-    "editor.matchBrackets": "never",
-    "workbench.tips.enabled": false,
-    "editor.colorDecorators": false, //   "git.decorations.enabled": false,
+    "workbench.colorTheme": "One Dark Pro Night Flat",
+    "workbench.iconTheme": "material-icon-theme",
+    "material-icon-theme.files.color": "#42a5f5",
+    "workbench.sideBar.location": "right",
+    "workbench.secondarySideBar.defaultVisibility": "hidden",
     "workbench.startupEditor": "none",
-    "editor.lightbulb.enabled": "off", // "editor.selectionHighlight": false,
+    "workbench.tips.enabled": false,
+    "workbench.panel.opensMaximized": "always",
+    "workbench.tree.indent": 15,
+    "workbench.tree.enableStickyScroll": false,
+    "workbench.editor.enablePreview": false,
+    "workbench.editor.enablePreviewFromQuickOpen": false,
+    "workbench.editor.wrapTabs": true,
+    "workbench.editorAssociations": {
+        "*.exe": "default"
+    },
+    "workbench.externalBrowser": "opera",
+    "workbench.browser.searchEngine": "google",
+    "window.newWindowDimensions": "inherit",
+    "explorer.sortOrder": "type",
+    "explorer.compactFolders": false,
+    "explorer.confirmDelete": false,
+    "editor.fontFamily": "JetBrainsMono Nerd Font, Consolas, 'Courier New', monospace",
+    "editor.fontSize": 16,
+    "editor.fontWeight": "400",
+    "editor.padding.top": 16,
+    "editor.lineNumbers": "on",
+    "editor.wordWrap": "on",
+    "editor.wordWrapColumn": 120,
+    "editor.cursorBlinking": "solid",
+    "editor.cursorSmoothCaretAnimation": "on",
+    "editor.smoothScrolling": true,
+    "editor.minimap.enabled": false,
+    "editor.minimap.maxColumn": 250,
+    "editor.accessibilitySupport": "off",
+    "editor.lightbulb.enabled": "off",
+    "editor.copyWithSyntaxHighlighting": false,
+    "editor.detectIndentation": false,
+    "editor.linkedEditing": true,
+    "editor.wordSeparators": "`~!@#%^&*()=+[{]}\\|;:'\",.<>/?",
+    "editor.matchBrackets": "never",
+    "editor.colorDecorators": false,
     "editor.overviewRulerBorder": false,
     "editor.renderLineHighlight": "none",
-    "editor.occurrencesHighlight": "off",
-    "problems.decorations.enabled": false,
     "editor.renderControlCharacters": false,
     "editor.hideCursorInOverviewRuler": true,
+    "editor.hover.enabled": "on",
+    "editor.hover.delay": 1500,
+    "editor.occurrencesHighlight": "off",
+    "problems.decorations.enabled": false,
+    "scm.diffDecorations": "none",
     "editor.gotoLocation.multipleReferences": "goto",
     "editor.gotoLocation.multipleDefinitions": "goto",
     "editor.gotoLocation.multipleDeclarations": "goto",
-    "workbench.editor.enablePreviewFromQuickOpen": false,
     "editor.gotoLocation.multipleImplementations": "goto",
     "editor.gotoLocation.multipleTypeDefinitions": "goto",
-    "editor.fontFamily": "JetBrainsMono Nerd Font,Consolas, 'Courier New', monospace", // "editor.suggestFontSize": 15,
-    // "editor.suggestLineHeight": 30,
-    // "terminal.integrated.lineHeight": 1.5,
+    "editor.quickSuggestions": {
+        "other": "on",
+        "comments": "on",
+        "strings": "on"
+    },
+    "editor.quickSuggestionsDelay": 0,
+    "editor.suggestOnTriggerCharacters": true,
+    "editor.inlineSuggest.enabled": true,
+    "editor.inlineSuggest.showToolbar": "always",
+    "files.autoSave": "afterDelay",
+    "files.trimTrailingWhitespace": true,
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+    "files.associations": {
+        ".php_cs": "php",
+        ".php_cs.dist": "php"
+    },
+    "files.exclude": {
+        "**/.git": false
+    },
+    "files.watcherExclude": {
+        "**/.git/**": true,
+        "**/node_modules/**": true,
+        "**/dist/**": true
+    },
     "search.useIgnoreFiles": false,
     "search.exclude": {
-        // Hide everything in /vendor, except the "laravel" and "livewire" folder.
-        "**/vendor/{[^l],?[^ai]}*": true, // Hide everything in /public, except "index.php"
-        "**/public/{[^i],?[^n]}*": true,
         "**/node_modules": true,
         "**/dist": true,
-        "**/_ide_helper.php": true,
         "**/composer.lock": true,
         "**/package-lock.json": true,
         "storage": true,
         ".phpunit.result.cache": true
-    } /**
-     * Code
-     **/, // Include "-" in word selection.
-    "editor.wordSeparators": "`~!@#%^&*()=+[{]}\\|;:'\",.<>/?",
+    },
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "prettier.tabWidth": 4,
+    "prettier.useEditorConfig": false,
+    "[javascript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+    "[javascriptreact]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[typescriptreact]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[vue]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+    "[html]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+    "[css]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+    "[jsonc]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+    "[json]": { "editor.defaultFormatter": "vscode.json-language-features" },
+    "[tailwindcss]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+    "[php]": { "editor.defaultFormatter": "DEVSENSE.phptools-vscode" },
+    "[java]": { "editor.defaultFormatter": "redhat.java" },
+    "[go]": { "editor.defaultFormatter": "golang.go" },
     "emmet.includeLanguages": {
         "vue-html": "html",
         "vue": "html",
         "react": "html",
         "javascript": "html"
     },
-    "files.associations": {
-        ".php_cs": "php",
-        ".php_cs.dist": "php"
-    } /**
-     * PHP
-     **/,
-    "php.suggest.basic": true /**
-     * Prettier
-     **/,
-    "[javascript]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode",
-        "editor.formatOnSave": true
-    },
-    "[typescriptreact]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode",
-        "editor.formatOnSave": true
-    },
-    "[tailwindcss]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode",
-        "editor.formatOnSave": true
-    },
-    "[vue]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode",
-        "editor.formatOnSave": true
-    },
-    "[javascriptreact]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode",
-        "editor.formatOnSave": true
-    },
-    "prettier.useEditorConfig": false,
-    "explorer.sortOrder": "type",
-    "prettier.tabWidth": 4,
-    "workbench.tree.indent": 15,
-    "[html]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode",
-        "editor.formatOnSave": true
-    },
-    "editor.wordWrapColumn": 120,
-    "files.autoSave": "afterDelay",
-    "[css]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode",
-        "editor.formatOnSave": true
-    },
-    "editor.quickSuggestions": {
-        "comments": "on",
-        "strings": "on",
-        "other": "on"
-    },
-    "[jsonc]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode"
-    },
-    "[json]": {
-        "editor.defaultFormatter": "vscode.json-language-features"
-    },
-    "security.workspace.trust.untrustedFiles": "open",
-    "editor.linkedEditing": true,
-    "editor.formatOnSave": true, // "editor.fontLigatures": false,
-    // "editor.fontLigatures": "'ss01', 'ss02', 'ss03', 'ss04', 'ss05', 'ss06', 'ss07', 'ss08', 'calt', 'dlig'",
-    "diffEditor.wordWrap": "on",
-    "notebook.output.wordWrap": true,
-    "editor.minimap.maxColumn": 250,
-    "explorer.confirmDelete": false,
-    "editor.accessibilitySupport": "off",
-    "chat.editor.wordWrap": "on",
-    "editor.wordWrap": "on",
-    "[php]": {
-        "editor.defaultFormatter": "DEVSENSE.phptools-vscode"
-    },
+    "php.suggest.basic": true,
+    "php.inlayHints.types.lambdaParameter": false,
+    "php.inlayHints.parameters.enabled": false,
     "tailwindCSS.includeLanguages": {
         "plaintext": "html"
     },
-    "tailwindCSS.experimental.configFile": null,
-    "editor.fontWeight": "400", // "editor.inlineSuggest.suppressSuggestions": true,
-    "editor.padding.top": 16,
-    "editor.cursorBlinking": "solid", // "editor.stickyScroll.enabled": false,
-    // "editor.lineHeight": 25,
-    "editor.tokenColorCustomizations": {
-        "textMateRules": [
-            {
-                "scope": [
-                    "comment",
-                    "keyword",
-                    "variable.language",
-                    "entity.other.attribute-name.html",
-                    "entity.other.attribute-name",
-                    "keyword.control",
-                    "storage.type",
-                    "comment",
-                    "comment.block",
-                    "comment.line"
-                ],
-                "settings": {
-                    "fontStyle": ""
-                }
-            }
-        ]
-    }, // "material-icon-theme.saturation": 0,
-    "material-icon-theme.files.color": "#42a5f5",
-    "workbench.tree.enableStickyScroll": false,
-    "workbench.iconTheme": "material-icon-theme",
-    "workbench.colorTheme": "One Dark Pro Night Flat",
-    "explorer.compactFolders": false,
-    "terminal.integrated.cursorStyle": "line", // "[blade]": {
-    //     "editor.defaultFormatter": "shufo.vscode-blade-formatter",
-    // },
-    "errorLens.enabledDiagnosticLevels": ["warning", "info", "error"],
-    "php.inlayHints.types.lambdaParameter": false,
-    "php.inlayHints.parameters.enabled": false,
-    "workbench.editorAssociations": {
-        "*.exe": "default"
-    },
-    "workbench.panel.opensMaximized": "always",
-    "editor.defaultFormatter": "esbenp.prettier-vscode", // "[cpp]": {
-    //     "editor.defaultFormatter": "ms-vscode.cpptools",
-    // },
-    "supermaven.enableFixWithSupermaven": false,
-    "supermaven.otherWarning": false, // "workbench.activityBar.location": "top",
-    // "chat.commandCenter.enabled": false,
-    "editor.fontSize": 16,
     "terminal.integrated.fontSize": 16,
-    "editor.cursorSmoothCaretAnimation": "on",
-    "security.allowedUNCHosts": ["wsl.localhost"], // "workbench.editor.showTabs": "single",
-    "editor.minimap.enabled": false,
-    "workbench.editor.enablePreview": false, // "editor.inlineSuggest.edits.showCollapsed": true,
-    "git.confirmSync": false,
-    "workbench.secondarySideBar.defaultVisibility": "hidden",
-    "[java]": {
-        "editor.defaultFormatter": "redhat.java"
-    },
-    "workbench.editor.wrapTabs": true,
-    "files.watcherExclude": {
-        "**/.git/**": true,
-        "**/dist/**": true,
-        "**/node_modules/**": true
-    },
-    "chat.mcp.gallery.enabled": true,
-    "chat.mcp.serverSampling": {
-        "Global in Code: io.github.upstash/context7": {
-            "allowedModels": []
-        }
-    },
-    "files.exclude": {
-        "**/.git": false
-    },
-    "[go]": {
-        "editor.defaultFormatter": "golang.go"
-    },
+    "terminal.integrated.cursorStyle": "line",
     "terminal.integrated.commandsToSkipShell": [
         "kilo-code.new.agentManagerOpen",
         "kilo-code.new.agentManager.showTerminal"
     ],
-    "editor.inlineSuggest.showToolbar": "always",
-    "editor.suggestOnTriggerCharacters": true,
-    "editor.inlineSuggest.enabled": true,
-    "editor.quickSuggestionsDelay": 0,
-    "kilo-code.new.showTaskTimeline": true,
-    "chat.viewSessions.orientation": "stacked",
-    "kilo-code.new.autoApprove.enabled": false,
-    "kilo-code.new.autocomplete.enableSmartInlineTaskKeybinding": false,
-    "kilo-code.new.autocomplete.enableChatAutocomplete": false,
-    "kilo-code.new.agentWorkStyle": "skipped",
-    "chat.tips.enabled": false,
-    "kilo-code.new.autocomplete.enableAutoTrigger": false,
-    "kilo-code.new.attention.enabled": true,
-    "editor.smoothScrolling": true,
-    "workbench.colorCustomizations": {},
-    "kilo-code.new.languageCommitMessage": "en",
-    "workbench.sideBar.location": "right",
-    "workbench.externalBrowser": "opera",
-    "workbench.browser.searchEngine": "google",
+    "git.confirmSync": false,
     "git.ignoreRebaseWarning": true,
-    "chat.disableAIFeatures": true // "workbench.editor.showTabs": "single"
+    "diffEditor.renderSideBySide": false,
+    "diffEditor.ignoreTrimWhitespace": false,
+    "diffEditor.wordWrap": "on",
+    "security.workspace.trust.untrustedFiles": "open",
+    "security.allowedUNCHosts": ["wsl.localhost"],
+    "errorLens.enabledDiagnosticLevels": ["warning", "info", "error"],
+    "supermaven.enableFixWithSupermaven": false,
+    "supermaven.otherWarning": false,
+    "chat.tips.enabled": false,
+    "notebook.output.wordWrap": true,
+    "chat.editor.wordWrap": "on",
+    "kilo-code.new.agentWorkStyle": "skipped"
 }
