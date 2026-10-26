@@ -83,13 +83,7 @@ Follow the clean, pragmatic format:
 - `## Verification`: Exact tests or checks run and output.
 - `## Notes`: Optional critical trade-offs or rollback steps.
 
-### 8. Formatting & Anti-AI Tells
-- Zero emojis anywhere.
-- Zero em dashes (`—`) or en dashes (`–`). Use regular hyphens (`-`), commas, or periods.
-- Use forward slashes (`/`) for file paths in prose.
-- Wrap paths, commands, and code in backticks.
-
-### 9. UI & Design System
+### 8. UI & Design System
 - For frontend and UI work, strictly adhere to `design.md`.
 - Follow the dark-first charcoal palette (`#08090b` canvas, `#121316` cards), solid matte surfaces, muted mineral accents, tabular numbers, and zero vanity pills or subtitle fluff.
 ```
