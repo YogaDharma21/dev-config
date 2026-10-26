@@ -1,22 +1,24 @@
 ---
 name: setup-yoga-skills
-description: "Configure repository for yoga-skills suite. Wires always-on humanize, command-center lifecycle, clean branch rules, and PR standards into AGENTS.md or CLAUDE.md."
+description: "Configure repository for yoga-skills suite. Wires always-on humanize, command-center lifecycle, clean branch rules, PR standards, and DESIGN.md into repository root."
 ---
 
 # Setup Yoga Skills
 
-Scaffold per-repository configuration for the yoga-skills workflow. Run once when setting up a repository.
+Scaffold per-repository configuration for the yoga-skills workflow and design system. Run once when setting up a repository.
 
 ## What It Configures
 
 1. **Agent Instructions:** Updates `AGENTS.md` (or `CLAUDE.md` if already present; never creates both, never touches `README.md`).
 2. **Environment Baseline:** Detects repository git remote and account configuration.
+3. **Design System:** Scaffolds or updates `DESIGN.md` at repository root with complete dark-first styling tokens, fonts, and component blueprints.
 
 ## Process
 
 ### 1. Explore Environment
 - Run `git remote -v` to detect repository origin.
 - Check if `AGENTS.md` or `CLAUDE.md` exists at repository root.
+- Check if `DESIGN.md` exists at repository root.
 
 ### 2. Update AGENTS.md / CLAUDE.md
 Target file selection:
@@ -84,9 +86,14 @@ Follow the clean, pragmatic format:
 - `## Notes`: Optional critical trade-offs or rollback steps.
 
 ### 8. UI & Design System
-- For frontend and UI work, strictly adhere to `design.md`.
+- For frontend and UI work, strictly adhere to `DESIGN.md`.
 - Follow the dark-first charcoal palette (`#08090b` canvas, `#121316` cards), solid matte surfaces, muted mineral accents, tabular numbers, and zero vanity pills or subtitle fluff.
 ```
 
-### 3. Verification
+### 3. Scaffold DESIGN.md
+- Ensure `DESIGN.md` exists at repository root.
+- Copy contents from `reference/DESIGN.md` into `DESIGN.md` at root if missing or out of date.
+
+### 4. Verification
 - Confirm agent instruction file exists and includes the directives and rules.
+- Confirm `DESIGN.md` exists at repository root.

@@ -55,5 +55,5 @@ Follow the clean, pragmatic format:
 - `## Notes`: Optional critical trade-offs or rollback steps.
 
 ### 8. UI & Design System
-- For frontend and UI work, strictly adhere to `design.md`.
+- For frontend and UI work, strictly adhere to `DESIGN.md`.
 - Follow the dark-first charcoal palette (`#08090b` canvas, `#121316` cards), solid matte surfaces, muted mineral accents, tabular numbers, and zero vanity pills or subtitle fluff.
