@@ -29,3 +29,4 @@ Speak with utmost minimalism while staying completely clear and understandable. 
 4. **Contrast crutches:** Avoid "not just X, but Y", "not only does it... but also...". State facts directly.
 5. **Repetitive bolding:** No repetitive bold labels (e.g. "**Performance:** Performance improved...").
 6. **Mid-sentence colons:** Do not use dramatic mid-sentence colons. Use standard sentence stops.
+7. **No shortcut commentary:** Never say "the lazier way", "the easy way", or append unsolicited "skipped: [X]" / shortcut footnotes. Implement what was requested directly.
