@@ -10,7 +10,7 @@ Package and deliver completed work. Ensure verification is green, prepare high-s
 ## Pre-Launch Checks
 
 1. Verify working directory is clean: `git status`.
-2. Ensure branch has a simple, descriptive name (e.g. `add-feature`, `fix-issue`). Never use `t3/*` or tool prefixes.
+2. Ensure branch has a semantic kebab-case name with standard prefixes: `feat/*`, `fix/*`, `chore/*`, `refactor/*`, `docs/*`, `test/*` (e.g. `feat/user-auth`, `fix/token-expiry`). Never use `t3/*` or tool prefixes.
 3. Run the repository test and lint suite to ensure green checks locally.
 4. Confirm all planned task slices are complete.
 5. Confirm `review` has run and all blocker findings are resolved.
