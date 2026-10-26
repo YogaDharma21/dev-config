@@ -33,10 +33,11 @@ I hate a lot of text and hate emojis so i prefer to use simple words when talkin
 
 ## Core Directives
 
-- Call skill tool with ID humanize before each reply.
+- On every user prompt, always execute this sequence before anything else:
+  1. Call skill tool with ID `command-center` first to inspect intent and route through the yoga-skills lifecycle.
+  2. Call skill tool with ID `humanize` immediately after `command-center`.
 - Always use my git and github account if you have anything being done in git / github.
 - Give important link in response if necessary.
-- When starting work, dispatch tasks via /command-center to route through the yoga-skills lifecycle (scout -> spec -> slice -> build -> test -> review -> launch).
 
 ## Rules
 

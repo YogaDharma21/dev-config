@@ -35,8 +35,13 @@ Assess the environment and current conversation in this order:
 ### 6. Session Continuity
 - **User wrapping up, switching machines, or handing over context:** Dispatch `checkpoint`.
 
+### 7. Direct / General Work
+- **Trigger:** Simple question, direct ad-hoc instruction, or general query not requiring a lifecycle stage.
+- **Action:** Proceed directly without dispatching additional skills.
+
 ## Execution
 
 1. State the detected task stage in one line.
-2. Call the chosen skill using the Skill tool.
-3. Proceed with the invoked skill's workflow.
+2. If a lifecycle skill is required, call the chosen skill using the Skill tool.
+3. Call skill tool with ID `humanize` immediately after `command-center`.
+4. Proceed with the invoked skill's workflow.
