@@ -1,22 +1,24 @@
 ---
 name: setup-yoga-skills
-description: "Configure repository for yoga-skills suite. Wires always-on humanize, command-center lifecycle, clean branch rules, and PR standards into AGENTS.md or CLAUDE.md."
+description: "Configure repository for yoga-skills suite. Wires always-on humanize, command-center lifecycle, clean semantic branch rules, PR standards, and DESIGN.md into repository root."
 ---
 
 # Setup Yoga Skills
 
-Scaffold per-repository configuration for the yoga-skills workflow. Run once when setting up a repository.
+Scaffold per-repository configuration for the yoga-skills workflow and design system. Run once when setting up a repository.
 
 ## What It Configures
 
 1. **Agent Instructions:** Updates `AGENTS.md` (or `CLAUDE.md` if already present; never creates both, never touches `README.md`).
 2. **Environment Baseline:** Detects repository git remote and account configuration.
+3. **Design System:** Scaffolds or updates `DESIGN.md` at repository root with complete dark-first styling tokens, fonts, and component blueprints.
 
 ## Process
 
 ### 1. Explore Environment
 - Run `git remote -v` to detect repository origin.
 - Check if `AGENTS.md` or `CLAUDE.md` exists at repository root.
+- Check if `DESIGN.md` exists at repository root.
 
 ### 2. Update AGENTS.md / CLAUDE.md
 Target file selection:
@@ -33,10 +35,11 @@ I hate a lot of text and hate emojis so i prefer to use simple words when talkin
 
 ## Core Directives
 
-- Call skill tool with ID humanize before each reply.
+- On every user prompt, always execute this sequence before anything else:
+  1. Call skill tool with ID `command-center` first to inspect intent and route through the yoga-skills lifecycle.
+  2. Call skill tool with ID `humanize` immediately after `command-center`.
 - Always use my git and github account if you have anything being done in git / github.
 - Give important link in response if necessary.
-- When starting work, dispatch tasks via /command-center to route through the yoga-skills lifecycle (scout -> spec -> slice -> build -> test -> review -> launch).
 
 ## Rules
 
@@ -47,7 +50,7 @@ I hate a lot of text and hate emojis so i prefer to use simple words when talkin
 
 ### 2. Branching & Worktree
 - Every task belongs to one working branch.
-- Use simple, self-explanatory kebab-case branch names (e.g. `fix-auth-token`, `add-user-profile`).
+- Use semantic kebab-case branch names with standard prefixes: `feat/*`, `fix/*`, `chore/*`, `refactor/*`, `docs/*`, `test/*` (e.g. `feat/session-store`, `fix/auth-token`, `chore/bump-deps`).
 - NEVER prefix branches with `t3/*` or random tool prefixes.
 - Do not work directly on default or protected branches.
 - Stay on the branch until the task is complete.
@@ -82,16 +85,15 @@ Follow the clean, pragmatic format:
 - `## Verification`: Exact tests or checks run and output.
 - `## Notes`: Optional critical trade-offs or rollback steps.
 
-### 8. Formatting & Anti-AI Tells
-- Zero emojis anywhere.
-- Zero em dashes (`—`) or en dashes (`–`). Use regular hyphens (`-`), commas, or periods.
-- Use forward slashes (`/`) for file paths in prose.
-- Wrap paths, commands, and code in backticks.
-
-### 9. UI & Design System
-- For frontend and UI work, strictly adhere to `design.md`.
+### 8. UI & Design System
+- For frontend and UI work, strictly adhere to `DESIGN.md`.
 - Follow the dark-first charcoal palette (`#08090b` canvas, `#121316` cards), solid matte surfaces, muted mineral accents, tabular numbers, and zero vanity pills or subtitle fluff.
 ```
 
-### 3. Verification
+### 3. Scaffold DESIGN.md
+- Ensure `DESIGN.md` exists at repository root.
+- Copy contents from `reference/DESIGN.md` into `DESIGN.md` at root if missing or out of date.
+
+### 4. Verification
 - Confirm agent instruction file exists and includes the directives and rules.
+- Confirm `DESIGN.md` exists at repository root.

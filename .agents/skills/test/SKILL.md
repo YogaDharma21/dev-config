@@ -14,6 +14,7 @@ Verify behavior test-first. Keep tests small, runnable, and tightly bound to ext
 - **Zero mock default:** Test with real data structures and real calls where possible. Use mocks only at genuine external boundaries (third-party network APIs, external auth providers).
 - **Edge cases first:** Include tests for invalid inputs, missing keys, boundary limits, and error paths.
 - **Runnable check:** Prefer the simplest runnable test file or assertion framework already installed in the repo.
+- **Process safety:** If a test runner or script hangs or times out, terminate only that specific test process by PID (`Stop-Process -Id <PID> -Force`). Never run blanket `Stop-Process -Name node` or touch port 20128.
 
 ## Process
 

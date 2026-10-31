@@ -29,3 +29,16 @@ Structured debugging workflow for defects, unexpected behavior, and performance 
 - Run the reproduction test and confirm it passes cleanly.
 - Run the full existing test suite to ensure zero regressions across the codebase.
 - Remove any temporary debug logs or scaffolding.
+
+## Thread Cleanliness and Sub-Agent Delegation
+
+- For complex diagnostic reproductions, test runs, or exploratory log tracing, dispatch a `subagent` (`agent: "general"` or `explore`) to do the heavy investigation.
+- Keep the primary thread clean: report only the confirmed root cause, proposed minimal patch, and verification status.
+
+## Process and Port Safety
+
+When diagnosing hung processes, port collisions, or restarting local servers:
+- **Protected services:** 9router runs on port 20128 (process: `node`). Never terminate port 20128 or its process.
+- **No blanket kills:** Never run `Stop-Process -Name node`, `Stop-Process -Name pnpm`, `taskkill /IM node.exe`, or `pkill node`.
+- **Targeted PID only:** Terminate only the specific process ID spawned by the failing command (`Stop-Process -Id <PID> -Force`).
+- **Port inspection:** Verify the owning process before freeing any application port. Never kill processes blindly.

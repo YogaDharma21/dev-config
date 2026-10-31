@@ -35,8 +35,48 @@ Assess the environment and current conversation in this order:
 ### 6. Session Continuity
 - **User wrapping up, switching machines, or handing over context:** Dispatch `checkpoint`.
 
+### 7. Direct / General Work
+- **Trigger:** Simple question, direct ad-hoc instruction, or general query not requiring a lifecycle stage.
+- **Action:** Proceed directly without dispatching a lifecycle skill (humanize remains active per core directives).
+
+## Canonical Lifecycle Flows
+
+The development workflow progresses through defined lifecycle steps:
+- **Feature flow:** `scout` -> `spec` -> `slice` -> `build` -> `review` -> `launch`
+- **Fix flow:** `debug` -> `build` -> `review` -> `launch`
+- **Setup flow:** `setup-yoga-skills`
+- **Direct flow:** `direct` (ad-hoc question or command)
+
 ## Execution
 
-1. State the detected task stage in one line.
-2. Call the chosen skill using the Skill tool.
-3. Proceed with the invoked skill's workflow.
+1. Call skill tool with ID `humanize` immediately after `command-center` per core directives.
+2. State the detected task stage, dispatched skill, and flow position in two concise lines:
+   `Stage: <Stage>. Dispatched: <skill-name>` (or `Stage: Direct execution` if no lifecycle skill is needed)
+   `Flow: Previous: <prev-step> | Current: <current-step> | Next: <next-step>`
+   If predecessor steps were skipped, state why (e.g. `Flow: Previous: spec/slice (skipped: direct request) | Current: build | Next: review`).
+3. If a lifecycle skill is required, call the chosen skill using the `skill` tool so it loads into context and registers in T3 Code.
+4. Proceed with the invoked skill's workflow.
+
+## Thread Cleanliness and Sub-Agent Delegation
+
+Follow the Matt Pocock `implement-spec` orchestrator pattern:
+- The primary thread is strictly an **Orchestrator**.
+- Never pollute the primary thread with verbose build/test trial-and-error, repetitive package installs, or noisy command output.
+- Delegate implementation work (task slices in `build`, deep investigation in `debug`, or broad codebase searches in `scout`) to child sessions using the `subagent` tool.
+- Subagents execute isolated work, run tests, make atomic commits, and return a concise summary to the orchestrator.
+- The orchestrator verifies the result, updates the frontier, and reports progress to the user in 1-2 minimal lines.
+
+## Runtime Invariants
+
+### Process and Port Protection
+Local AI infrastructure runs on this machine (9router proxy on port 20128, process: `node`). Terminating it kills the AI session immediately.
+
+1. **Never kill processes by generic executable name:**
+   - Prohibited: `Stop-Process -Name node`, `Stop-Process -Name pnpm`, `Stop-Process -Name bun`, `Stop-Process -Name python`.
+   - Prohibited: `taskkill /IM node.exe`, `killall node`, `pkill node`.
+2. **Never terminate or free port 20128:**
+   - Prohibited: `kill-port 20128`, `fuser -k 20128/tcp`, or killing PIDs bound to port 20128.
+3. **Safe process cleanup:**
+   - When a specific command hangs or times out, identify and terminate ONLY that specific spawned Process ID:
+     `Stop-Process -Id <SpecificPID> -Force`
+   - Never use blanket wildcards or name-based process termination.
