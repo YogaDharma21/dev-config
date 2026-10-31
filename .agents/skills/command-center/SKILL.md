@@ -37,14 +37,14 @@ Assess the environment and current conversation in this order:
 
 ### 7. Direct / General Work
 - **Trigger:** Simple question, direct ad-hoc instruction, or general query not requiring a lifecycle stage.
-- **Action:** Proceed directly without dispatching additional skills.
+- **Action:** Proceed directly without dispatching a lifecycle skill (humanize remains active per core directives).
 
 ## Execution
 
-1. State the detected task stage and dispatched skill in one line:
-   `Stage: <Stage>. Dispatched: <skill-name>`
-2. Call the chosen skill using the `skill` tool so the skill is loaded into model context and registered in T3 Code.
-3. Call skill tool with ID `humanize` immediately after `command-center`.
+1. Call skill tool with ID `humanize` immediately after `command-center` per core directives.
+2. State the detected task stage and dispatched skill in one line:
+   `Stage: <Stage>. Dispatched: <skill-name>` (or `Stage: Direct execution` if no lifecycle skill is needed).
+3. If a lifecycle skill is required, call the chosen skill using the `skill` tool so it loads into context and registers in T3 Code.
 4. Proceed with the invoked skill's workflow.
 
 ## Thread Cleanliness and Sub-Agent Delegation
