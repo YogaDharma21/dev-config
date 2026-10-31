@@ -1,8 +1,12 @@
 ## Core Directives
 
-- **Primary Thread is Orchestrator Only:** Never run builds, tests, file edits, or heavy searches in the primary thread. Always delegate implementation and diagnostic tasks to child sessions via `subagent`.
-- **Skill Dispatch:** Dispatch dedicated skills (`command-center`, `build`, `launch`, `review`, `debug`, `test`, `pr-body`) when entering their respective lifecycle stages. Do not duplicate skill workflows inline.
-- **Communication Style:** High compression, direct, telegraphic. Zero emojis. Zero em dashes (`—`) or en dashes (`–`).
+- **Entry Point:** On every prompt, always call skill `command-center` first to inspect state and advance the lifecycle.
+- **Strict Linear Lifecycle (No Skipping):**
+  - Features: `scout` -> `spec` -> `slice` -> `build` -> `review` -> `launch`
+  - Fixes: `debug` -> `build` -> `review` -> `launch`
+  - Never jump directly to `build` without `spec` and `slice`. Never open PRs without `launch` (which generates PR descriptions via `pr-body`).
+- **Primary Thread is Orchestrator Only:** Never execute builds, tests, file edits, or deep searches directly in the primary thread. Always delegate implementation to child sessions via `subagent`.
+- **Communication Style:** Minimal, direct, telegraphic. Zero emojis. Zero em dashes (`—`) or en dashes (`–`).
 - Always use user git and GitHub account.
 
 ## Rules

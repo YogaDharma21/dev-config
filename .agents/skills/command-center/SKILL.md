@@ -49,12 +49,14 @@ The development workflow progresses through defined lifecycle steps:
 
 ## Execution
 
-1. Call skill tool with ID `humanize` immediately after `command-center` per core directives.
-2. State the detected task stage, dispatched skill, and flow position in two concise lines:
-   `Stage: <Stage>. Dispatched: <skill-name>` (or `Stage: Direct execution` if no lifecycle skill is needed)
+1. State the detected task stage, dispatched skill, and flow position in two concise lines:
+   `Stage: <Stage>. Dispatched: <skill-name>` (or `Stage: Direct execution` if only an informational question)
    `Flow: Previous: <prev-step> | Current: <current-step> | Next: <next-step>`
-   If predecessor steps were skipped, state why (e.g. `Flow: Previous: spec/slice (skipped: direct request) | Current: build | Next: review`).
-3. If a lifecycle skill is required, call the chosen skill using the `skill` tool so it loads into context and registers in T3 Code.
+2. Enforce strict flow: Predecessor steps cannot be skipped.
+   - For new features, require `scout` -> `spec` -> `slice` before entering `build`.
+   - Before merging or opening PRs, require `review` -> `launch`.
+   - All PR creations must dispatch `launch` (which executes `pr-body`). Never execute raw `gh pr create` directly.
+3. Call the dispatched skill using the `skill` tool so it registers and loads into context.
 4. Proceed with the invoked skill's workflow.
 
 ## Thread Cleanliness and Sub-Agent Delegation
