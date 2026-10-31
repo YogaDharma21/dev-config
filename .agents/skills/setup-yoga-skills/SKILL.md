@@ -29,10 +29,6 @@ Target file selection:
 Write or ensure the following configuration is present:
 
 ```markdown
-Yoo.... I am yoga and we will work together let's understand each other
-I Like minimalist thing so i really love making things in clean and simple way
-I hate a lot of text and hate emojis so i prefer to use simple words when talking
-
 ## Core Directives
 
 - On every prompt, execute in order:
