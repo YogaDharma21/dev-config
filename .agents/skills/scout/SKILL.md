@@ -11,7 +11,10 @@ When an initiative is too large or ambiguous for a single session, chart the pat
 
 - **Grill the user (Matt Pocock Grill pattern):** Deeply inspect context and codebase first, then grill the user on architectural tradeoffs, state boundaries, what to build, and what to cut.
 - **Adaptive Question Count (No artificial limit):** Ask as many high-signal questions as needed to eliminate all ambiguity before writing code. Typically 3-6 questions (can be 6-8+ for complex initiatives with multiple subsystems). Never ask superficial or filler questions.
-- **Multi-select & Personal Custom Answers:** Always configure questions with `multiple: true` unless an option is strictly binary/mutually exclusive. With `multiple: true`, the UI displays checkboxes so the user can select multiple choices (e.g. options 1 and 2) AND type their own custom/personal answer in the provided freeform field simultaneously.
+- **Multi-select & Personal Custom Answers:**
+  - Always configure questions with `multiple: true` when choices can be combined.
+  - Prefix option labels with explicit numbers (e.g. `1. Client Router & UI`, `2. Full Proxy + UI`).
+  - When the user selects "Type your own answer" and writes freeform feedback (e.g. "I like 1 and 2 but adjust X"), cross-reference the numbered options and faithfully incorporate both presets along with their custom adjustments.
 - **Grill Depth Domains:**
   1. **Core Scope & Features:** Must-have features vs cuts.
   2. **Architecture & Seams:** Tech stack, state management, persistence, client vs server boundaries.
