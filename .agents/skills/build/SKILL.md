@@ -14,6 +14,7 @@ Implement the task graph incrementally. Never build entire features in one monol
 3. **Commit per slice:** Make atomic commits using your git and GitHub credentials. Keep commit messages concise and focused on what that slice enables. No emojis, no em dashes.
 4. **Semantic branch names:** Use semantic kebab-case branch names with standard prefixes: `feat/*`, `fix/*`, `chore/*`, `refactor/*`, `docs/*`, `test/*` (e.g. `feat/session-store`, `fix/login-redirect`). Never prefix branches with `t3/*` or tool names.
 5. **Clean seams:** Keep changes localized to planned module seams. Do not refactor unrelated code.
+6. **Process safety:** Never run blanket process kill commands (`Stop-Process -Name node`, `Stop-Process -Name pnpm`, `taskkill /IM node.exe`) when builds or package installs stall. If a command hangs, kill only its specific PID (`Stop-Process -Id <PID> -Force`). Never touch port 20128 (9router).
 
 ## Step-by-Step Flow
 

@@ -45,3 +45,18 @@ Assess the environment and current conversation in this order:
 2. If a lifecycle skill is required, call the chosen skill using the Skill tool.
 3. Call skill tool with ID `humanize` immediately after `command-center`.
 4. Proceed with the invoked skill's workflow.
+
+## Runtime Invariants
+
+### Process and Port Protection
+Local AI infrastructure runs on this machine (9router proxy on port 20128, process: `node`). Terminating it kills the AI session immediately.
+
+1. **Never kill processes by generic executable name:**
+   - Prohibited: `Stop-Process -Name node`, `Stop-Process -Name pnpm`, `Stop-Process -Name bun`, `Stop-Process -Name python`.
+   - Prohibited: `taskkill /IM node.exe`, `killall node`, `pkill node`.
+2. **Never terminate or free port 20128:**
+   - Prohibited: `kill-port 20128`, `fuser -k 20128/tcp`, or killing PIDs bound to port 20128.
+3. **Safe process cleanup:**
+   - When a specific command hangs or times out, identify and terminate ONLY that specific spawned Process ID:
+     `Stop-Process -Id <SpecificPID> -Force`
+   - Never use blanket wildcards or name-based process termination.
