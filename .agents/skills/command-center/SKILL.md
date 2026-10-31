@@ -39,11 +39,21 @@ Assess the environment and current conversation in this order:
 - **Trigger:** Simple question, direct ad-hoc instruction, or general query not requiring a lifecycle stage.
 - **Action:** Proceed directly without dispatching a lifecycle skill (humanize remains active per core directives).
 
+## Canonical Lifecycle Flows
+
+The development workflow progresses through defined lifecycle steps:
+- **Feature flow:** `scout` -> `spec` -> `slice` -> `build` -> `review` -> `launch`
+- **Fix flow:** `debug` -> `build` -> `review` -> `launch`
+- **Setup flow:** `setup-yoga-skills`
+- **Direct flow:** `direct` (ad-hoc question or command)
+
 ## Execution
 
 1. Call skill tool with ID `humanize` immediately after `command-center` per core directives.
-2. State the detected task stage and dispatched skill in one line:
-   `Stage: <Stage>. Dispatched: <skill-name>` (or `Stage: Direct execution` if no lifecycle skill is needed).
+2. State the detected task stage, dispatched skill, and flow position in two concise lines:
+   `Stage: <Stage>. Dispatched: <skill-name>` (or `Stage: Direct execution` if no lifecycle skill is needed)
+   `Flow: Previous: <prev-step> | Current: <current-step> | Next: <next-step>`
+   If predecessor steps were skipped, state why (e.g. `Flow: Previous: spec/slice (skipped: direct request) | Current: build | Next: review`).
 3. If a lifecycle skill is required, call the chosen skill using the `skill` tool so it loads into context and registers in T3 Code.
 4. Proceed with the invoked skill's workflow.
 
