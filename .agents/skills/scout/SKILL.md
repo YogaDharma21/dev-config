@@ -48,7 +48,7 @@ Maintain a concise map in conversation or at `.scratch/<initiative>/map.md`:
 
 1. Establish or read the map artifact.
 2. Identify the next unblocked ticket on the frontier.
-3. Work the ticket to a concrete decision.
+3. Work the ticket to a concrete decision. For deep code search or external research, delegate to an `explore` subagent to keep the primary thread clean.
 4. Record the decision on the map.
 5. Graduate newly specifiable items out of the fog into frontier tickets.
 6. When all decisions are locked, transition to `spec`.

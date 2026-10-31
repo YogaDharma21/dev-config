@@ -30,6 +30,11 @@ Structured debugging workflow for defects, unexpected behavior, and performance 
 - Run the full existing test suite to ensure zero regressions across the codebase.
 - Remove any temporary debug logs or scaffolding.
 
+## Thread Cleanliness and Sub-Agent Delegation
+
+- For complex diagnostic reproductions, test runs, or exploratory log tracing, dispatch a `subagent` (`agent: "general"` or `explore`) to do the heavy investigation.
+- Keep the primary thread clean: report only the confirmed root cause, proposed minimal patch, and verification status.
+
 ## Process and Port Safety
 
 When diagnosing hung processes, port collisions, or restarting local servers:

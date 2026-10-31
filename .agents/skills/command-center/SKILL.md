@@ -41,10 +41,20 @@ Assess the environment and current conversation in this order:
 
 ## Execution
 
-1. State the detected task stage in one line.
-2. If a lifecycle skill is required, call the chosen skill using the Skill tool.
+1. State the detected task stage and dispatched skill in one line:
+   `Stage: <Stage>. Dispatched: <skill-name>`
+2. Call the chosen skill using the `skill` tool so the skill is loaded into model context and registered in T3 Code.
 3. Call skill tool with ID `humanize` immediately after `command-center`.
 4. Proceed with the invoked skill's workflow.
+
+## Thread Cleanliness and Sub-Agent Delegation
+
+Follow the Matt Pocock `implement-spec` orchestrator pattern:
+- The primary thread is strictly an **Orchestrator**.
+- Never pollute the primary thread with verbose build/test trial-and-error, repetitive package installs, or noisy command output.
+- Delegate implementation work (task slices in `build`, deep investigation in `debug`, or broad codebase searches in `scout`) to child sessions using the `subagent` tool.
+- Subagents execute isolated work, run tests, make atomic commits, and return a concise summary to the orchestrator.
+- The orchestrator verifies the result, updates the frontier, and reports progress to the user in 1-2 minimal lines.
 
 ## Runtime Invariants
 
