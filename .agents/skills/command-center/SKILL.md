@@ -55,9 +55,12 @@ The development workflow progresses through defined lifecycle steps:
 2. Enforce strict flow with user confirmation gates:
    - For features: `scout` -> `spec` -> `slice` -> `build` -> `review` -> `launch`.
    - Never chain planning into `build` in the same turn.
-   - `scout` gate: Grill user on scope, trade-offs, and ambiguities. End turn and wait for user reply.
+   - `scout` gate: Grill user on scope, trade-offs, and ambiguities (use `question` tool with `multiple: true` where applicable). End turn and wait for user reply.
    - `spec` gate: Present technical specification. End turn and wait for user approval.
    - `slice` gate: Present task slice DAG. End turn and wait for user approval.
+   - **Feedback handling:**
+     - In-place adjustments: If user asks for changes to spec or slice, revise the document in-place and re-present for approval. Do not advance until approved.
+     - Backtracking: If user feedback invalidates architecture, backtrack to `spec`. If it changes core product goals, backtrack to `scout`.
    - `build` gate: Only start once slices are approved. Delegate slices via `subagent`.
    - All PR creations must dispatch `launch` (which executes `pr-body`). Never execute raw `gh pr create` directly.
 3. Call the dispatched skill using the `skill` tool so it registers and loads into context.

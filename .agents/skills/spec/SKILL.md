@@ -41,4 +41,9 @@ Synthesize requirements and codebase exploration into a concise technical specif
 [Explicit list of deferred work or adjacent areas intentionally not touched.]
 ```
 
+## Feedback & Revision Loop
+
+- **Refinements & Tweaks (Stay in `spec`):** If the user asks to modify schemas, tweak acceptance criteria, swap a library, or clarify data flow, update the spec in-place. Present the revised spec to the user and re-request approval. Do not advance to `slice`.
+- **Fundamental Pivots (Backtrack to `scout`):** If user feedback invalidates core requirements or changes the initiative's primary direction, backtrack to `scout` and re-grill before drafting a new spec.
+
 5. Save to `.scratch/<initiative>/spec.md` only if persistent notes are desired.

@@ -32,4 +32,7 @@ Each task carries:
    - Confirm dependency edges reflect genuine technical gates.
    - Do not create GitHub issues or local markdown files. Keep the plan lean and in-session.
 4. **Confirm with user (Mandatory Gate):** Stop turn immediately. Do not call `build` in the same turn. Await explicit user confirmation of the slice DAG.
-5. Once confirmed by the user in the next turn, hand off to `build` on the first unblocked slice.
+5. **Feedback & Revision Loop:**
+   - **Slice Adjustments (Stay in `slice`):** If user requests adding, removing, merging, or reordering slices, update the slice DAG in-place. Present the revised DAG and wait for confirmation.
+   - **Architectural Scope Changes (Backtrack to `spec`):** If slice feedback changes interface contracts, data models, or core integration seams, route back to `spec`.
+6. Once confirmed by the user in a subsequent turn, hand off to `build` on the first unblocked slice.
