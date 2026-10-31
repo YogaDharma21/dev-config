@@ -31,13 +31,10 @@ Write or ensure the following configuration is present:
 ```markdown
 ## Core Directives
 
-- On every prompt, execute in order:
-  1. Skill `command-center` (inspect and route).
-  2. Skill `humanize` (strip fluff and enforce minimal tone).
-- **Orchestrator Pattern:** The primary thread coordinates only. Delegate all execution (code edits, test runs, investigation) to child sessions via `subagent`.
-- **Skill-First:** Always dispatch and follow dedicated skills (`build`, `launch`, `review`, `debug`, `test`, `pr-body`). Do not duplicate skill workflows inline.
+- **Primary Thread is Orchestrator Only:** Never run builds, tests, file edits, or heavy searches in the primary thread. Always delegate implementation and diagnostic tasks to child sessions via `subagent`.
+- **Skill Dispatch:** Dispatch dedicated skills (`command-center`, `build`, `launch`, `review`, `debug`, `test`, `pr-body`) when entering their respective lifecycle stages. Do not duplicate skill workflows inline.
+- **Communication Style:** High compression, direct, telegraphic. Zero emojis. Zero em dashes (`—`) or en dashes (`–`).
 - Always use user git and GitHub account.
-- Zero emojis. Zero em dashes (`—`) or en dashes (`–`).
 
 ## Rules
 
