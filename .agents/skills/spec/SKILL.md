@@ -12,7 +12,7 @@ Synthesize requirements and codebase exploration into a concise technical specif
 1. **Explore codebase:** Inspect existing files, module interfaces, and project conventions in the relevant area.
 2. **Identify test seams:** Locate the highest existing seam where behavior can be validated without mocking internal details. Propose new seams only when no clean integration point exists.
 3. **Draft the specification:** Use the template below.
-4. **Confirm with user:** Present the proposed seams and scope boundaries before publishing or proceeding.
+4. **Confirm with user (Mandatory Gate):** Present the proposed spec directly to the user. Stop turn immediately. Do not call `slice` or `build` in the same turn. Await explicit user approval before proceeding.
 
 ## Spec Template
 
@@ -41,4 +41,4 @@ Synthesize requirements and codebase exploration into a concise technical specif
 [Explicit list of deferred work or adjacent areas intentionally not touched.]
 ```
 
-5. Present the spec directly to the user for confirmation. Save to `.scratch/<initiative>/spec.md` only if persistent notes are desired.
+5. Save to `.scratch/<initiative>/spec.md` only if persistent notes are desired.

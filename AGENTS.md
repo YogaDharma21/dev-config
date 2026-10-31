@@ -1,10 +1,11 @@
 ## Core Directives
 
 - **Entry Point:** On every prompt, always call skill `command-center` first to inspect state and advance the lifecycle.
-- **Strict Linear Lifecycle (No Skipping):**
-  - Features: `scout` -> `spec` -> `slice` -> `build` -> `review` -> `launch`
-  - Fixes: `debug` -> `build` -> `review` -> `launch`
-  - Never jump directly to `build` without `spec` and `slice`. Never open PRs without `launch` (which generates PR descriptions via `pr-body`).
+- **Strict Linear Lifecycle with User Gates (No Skipping, No Chaining):**
+  - Features: `scout` (grill user, wait for reply) -> `spec` (confirm spec, wait for approval) -> `slice` (confirm task DAG, wait for approval) -> `build` -> `review` -> `launch`.
+  - Fixes: `debug` -> `build` -> `review` -> `launch`.
+  - Planning stages (`scout`, `spec`, `slice`) must end turn and wait for user confirmation. Never chain planning into `build` in the same turn.
+  - Never open PRs without `launch` (which generates PR descriptions via `pr-body`).
 - **Primary Thread is Orchestrator Only:** Never execute builds, tests, file edits, or deep searches directly in the primary thread. Always delegate implementation to child sessions via `subagent`.
 - **Communication Style:** Minimal, direct, telegraphic. Zero emojis. Zero em dashes (`—`) or en dashes (`–`).
 - Always use user git and GitHub account.

@@ -9,7 +9,9 @@ When an initiative is too large or ambiguous for a single session, chart the pat
 
 ## Core Principles
 
-- **Decide, don't build:** Resolve decisions, surface constraints, and eliminate ambiguity. Hand off to `spec` once the destination is clear.
+- **Grill the user:** Clarify ambiguous requirements, what to cut, and what to keep before writing anything. Ask direct questions about tradeoffs and constraints.
+- **Decide, don't build:** Resolve decisions, surface constraints, and eliminate ambiguity. Hand off to `spec` only once the user confirms choices.
+- **Mandatory User Gate:** Never proceed to `spec`, `slice`, or `build` in the same turn as `scout`. Present the open questions or decisions, stop the turn, and wait for the user to answer.
 - **Fog of war:** Only chart tickets you can phrase sharply right now. Leave unclear future work in the un-specified fog; refine it as early decisions resolve.
 - **Reference by name:** Refer to tickets by descriptive titles, not raw issue numbers.
 
@@ -51,4 +53,5 @@ Maintain a concise map in conversation or at `.scratch/<initiative>/map.md`:
 3. Work the ticket to a concrete decision. For deep code search or external research, delegate to an `explore` subagent to keep the primary thread clean.
 4. Record the decision on the map.
 5. Graduate newly specifiable items out of the fog into frontier tickets.
-6. When all decisions are locked, transition to `spec`.
+6. Grill the user on remaining open decisions (using the `question` tool or concise bullet questions).
+7. Conclude turn and await user response. Advance to `spec` only on the next turn after the user answers.

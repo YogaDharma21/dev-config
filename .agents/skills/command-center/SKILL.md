@@ -52,9 +52,13 @@ The development workflow progresses through defined lifecycle steps:
 1. State the detected task stage, dispatched skill, and flow position in two concise lines:
    `Stage: <Stage>. Dispatched: <skill-name>` (or `Stage: Direct execution` if only an informational question)
    `Flow: Previous: <prev-step> | Current: <current-step> | Next: <next-step>`
-2. Enforce strict flow: Predecessor steps cannot be skipped.
-   - For new features, require `scout` -> `spec` -> `slice` before entering `build`.
-   - Before merging or opening PRs, require `review` -> `launch`.
+2. Enforce strict flow with user confirmation gates:
+   - For features: `scout` -> `spec` -> `slice` -> `build` -> `review` -> `launch`.
+   - Never chain planning into `build` in the same turn.
+   - `scout` gate: Grill user on scope, trade-offs, and ambiguities. End turn and wait for user reply.
+   - `spec` gate: Present technical specification. End turn and wait for user approval.
+   - `slice` gate: Present task slice DAG. End turn and wait for user approval.
+   - `build` gate: Only start once slices are approved. Delegate slices via `subagent`.
    - All PR creations must dispatch `launch` (which executes `pr-body`). Never execute raw `gh pr create` directly.
 3. Call the dispatched skill using the `skill` tool so it registers and loads into context.
 4. Proceed with the invoked skill's workflow.
