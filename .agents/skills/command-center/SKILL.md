@@ -55,7 +55,7 @@ The development workflow progresses through defined lifecycle steps:
 2. Enforce strict flow with user confirmation gates:
    - For features: `scout` -> `spec` -> `slice` -> `build` -> `review` -> `launch`.
    - Never chain planning into `build` in the same turn.
-   - `scout` gate: Grill user on scope, trade-offs, and ambiguities (use `question` tool with `multiple: true` where applicable). End turn and wait for user reply.
+   - `scout` gate: Grill user on scope, trade-offs, and ambiguities (use `question` tool with `multiple: true` so user can select multiple options and type custom answers). End turn and wait for user reply.
    - `spec` gate: Present technical specification. End turn and wait for user approval.
    - `slice` gate: Present task slice DAG. End turn and wait for user approval.
    - **Feedback handling:**
