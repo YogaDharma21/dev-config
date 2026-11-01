@@ -32,9 +32,20 @@ Write or ensure the following configuration is present:
 ## Core Directives
 
 - **Entry Point:** On every prompt, always call skill `command-center` first to inspect state and advance the lifecycle.
+- **Strict Single-Line Flow Header:** Enforce strict single-line flow header format on every response (remove separate overlapping `Stage:` line, prevent improvised formats):
+  - Feature: `Flow: Feature | Step: <current-step> | Next: <next-step>`
+  - Fix: `Flow: Fix | Step: <current-step> | Next: <next-step>`
+  - Discussion: `Flow: Discussion | Topic: <short-topic>`
+  - Setup: `Flow: Setup | Step: setup-yoga-skills`
+- **Discussion / Inquiries:**
+  - When prompt starts with or contains "just asking", "is this worth doing", "should we", or general feasibility/ROI inquiries: route to Discussion.
+  - NEVER dispatch `scout`. NEVER grill the user or use the `question` tool.
+  - Directly inspect codebase, state verdict (Yes / No / Partial), technical reasoning, and lazy alternative.
+  - Stop turn. Do NOT advance lifecycle to build or planning until user explicitly directs to proceed.
 - **Strict Linear Lifecycle with User Gates (No Skipping, No Chaining):**
   - Features: `scout` (grill user, wait for reply) -> `spec` (confirm spec, wait for approval) -> `slice` (confirm task DAG, wait for approval) -> `build` -> `review` -> `launch`.
-  - Fixes: `debug` -> `build` -> `review` -> `launch`.
+  - Fixes: `debug` -> `spec` (confirm spec, wait for approval) -> `slice` (confirm task DAG, wait for approval) -> `build` -> `review` -> `launch`.
+  - Both feature and fix flows require spec and slice approval before build.
   - Planning stages (`scout`, `spec`, `slice`) must end turn and wait for user confirmation. Never chain planning into `build` in the same turn.
   - Never open PRs without `launch` (which generates PR descriptions via `pr-body`).
 - **Primary Thread is Orchestrator Only:** Never execute builds, tests, file edits, or deep searches directly in the primary thread. Always delegate implementation to child sessions via `subagent`.

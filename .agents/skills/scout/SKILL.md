@@ -9,6 +9,7 @@ When an initiative is too large or ambiguous for a single session, chart the pat
 
 ## Core Principles
 
+- **Adversarial Sanity Check (Question Zero):** Before mapping tickets or drilling into architecture, question whether the initiative should exist at all. If the idea is stupid, over-engineered, or solves a non-problem, push back immediately, tell the user it is a bad idea, and recommend killing it before wasting time on tickets.
 - **Grill the user (Matt Pocock Grill pattern):** Deeply inspect context and codebase first, then grill the user on architectural tradeoffs, state boundaries, what to build, and what to cut.
 - **Adaptive Question Count (No artificial limit):** Ask as many high-signal questions as needed to eliminate all ambiguity before writing code. Typically 3-6 questions (can be 6-8+ for complex initiatives with multiple subsystems). Never ask superficial or filler questions.
 - **Multi-select & Personal Custom Answers:**

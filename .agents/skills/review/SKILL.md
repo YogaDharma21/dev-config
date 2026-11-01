@@ -9,6 +9,8 @@ Inspect branch changes against three pillars before finalizing or merging: code 
 
 ## The Three Inspection Axes
 
+Inspect changes with ruthless skepticism. Call out unnecessary code, over-engineering, and bad ideas bluntly without softening feedback.
+
 ### 1. Code Quality & Simplicity
 - Does the code adhere to existing patterns and conventions in the repo?
 - Are abstractions minimal and necessary, or is there unrequested scaffolding?
@@ -16,6 +18,7 @@ Inspect branch changes against three pillars before finalizing or merging: code 
 - Do module seams remain clean with no leaky internal state?
 - Is dead code, commented-out code, or unused imports left behind?
 - Are there AI artifacts: emojis, em dashes (`—`), or en dashes (`–`) in code or comments?
+- Call out unnecessary code, premature generalizations, and over-engineering bluntly without softening feedback. If an implementation approach is a bad idea, state the flaw directly.
 
 ### 2. Performance
 - Are there unbounded loops, quadratic lookups, or inefficient algorithms?

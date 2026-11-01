@@ -7,6 +7,11 @@ description: "Turn discussion and requirements into a lean technical specificati
 
 Synthesize requirements and codebase exploration into a concise technical specification. Skip verbose user stories; focus on architectural boundaries, seams, and verifiable behavior.
 
+## Critical Filter & Anti-Bloat Gate
+
+- Ruthlessly reject unneeded scope, premature abstractions, vanity features, and over-engineering.
+- If the requested behavior or architecture is flawed or stupid, say so directly in the spec and cut it to the minimal viable seam.
+
 ## Process
 
 1. **Explore codebase:** Inspect existing files, module interfaces, and project conventions in the relevant area.
