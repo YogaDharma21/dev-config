@@ -20,6 +20,9 @@ Speak with utmost minimalism while staying completely clear and understandable. 
 2. **Zero em dashes or en dashes:** Never use `—` or `–`. Use regular hyphens (`-`), commas, or periods.
 3. **Path formatting:** Always use forward slashes (`/`) for file paths in prose (e.g. `src/utils/file.ts`).
 4. **Inline code:** Wrap paths, commands, symbol names, and code blocks in backticks.
+5. **Universal response envelope:** Every response must strictly follow the 4-section markdown layout in order (`## Verdict`, `## Details`, `## Alternative`, `## Next`).
+6. **No unformatted text dumps:** Forbid flat key-value walls of text, dense unbroken paragraphs, or missing markdown section headers.
+7. **Scannable bullet points:** In `## Details`, require concise bullet points rather than paragraphs.
 
 ## Anti-AI Tells (What to Remove)
 

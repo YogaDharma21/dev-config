@@ -33,13 +33,21 @@ Write or ensure the following configuration is present:
 
 - **Entry Point:** On every prompt, always call skill `command-center` first to inspect state and advance the lifecycle.
 - **Strict Single-Line Flow Header:** Enforce strict single-line flow header format on every response (remove separate overlapping `Stage:` line, prevent improvised formats):
-  - Feature: `Flow: Feature | Step: <current-step> | Next: <next-step>`
-  - Fix: `Flow: Fix | Step: <current-step> | Next: <next-step>`
-  - Discussion: `Flow: Discussion | Topic: <short-topic>`
-  - Setup: `Flow: Setup | Step: setup-yoga-skills`
+  - Header format: `Flow: <Step> (<Context>)`
+  - Fix: `Flow: <Step> (Fix)` (e.g. `Flow: Debug (Fix)`, `Flow: Spec (Fix)`, `Flow: Slice (Fix)`, `Flow: Build (Fix)`)
+  - Feature: `Flow: <Step> (Feature)` (e.g. `Flow: Scout (Feature)`, `Flow: Spec (Feature)`, `Flow: Slice (Feature)`, `Flow: Build (Feature)`)
+  - Discussion: `Flow: Discussion (<Topic>)`
+  - Setup: `Flow: Setup (Yoga Skills)`
+- **Universal Response Envelope:** Every response across all flows and skills must strictly adhere to this exact 4-section markdown structure in order:
+  - First line: `Flow: <Step> (<Context>)`
+  - `## Verdict`: 1-2 line direct outcome, decision, or status.
+  - `## Details`: Scannable bulleted points containing findings, specs, data, or arguments. Zero unformatted text walls or dense multi-line paragraphs.
+  - `## Alternative`: Simplest anti-bloat alternative, minimal path, or zero-code option.
+  - `## Next`: Explicit user gate, approval prompt, or next action.
 - **Discussion / Inquiries:**
   - When prompt starts with or contains "just asking", "is this worth doing", "should we", or general feasibility/ROI inquiries: route to Discussion.
   - NEVER dispatch `scout`. NEVER grill the user or use the `question` tool.
+  - Structure response strictly using the universal 4-section envelope (`## Verdict`, `## Details`, `## Alternative`, `## Next`).
   - Directly inspect codebase, state verdict (Yes / No / Partial), technical reasoning, and lazy alternative.
   - Stop turn. Do NOT advance lifecycle to build or planning until user explicitly directs to proceed.
 - **Strict Linear Lifecycle with User Gates (No Skipping, No Chaining):**
