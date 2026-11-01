@@ -21,11 +21,15 @@ Assess the environment and current conversation in this order:
 - **Trigger:** Prompt starts with or contains "just asking", "is this worth doing", "should we", or general feasibility/ROI inquiries.
 - **Action:** Route to Discussion.
   - NEVER dispatch `scout`. NEVER grill the user or use the `question` tool.
-  - Directly inspect the codebase, state verdict (Yes / No / Partial), technical reasoning, and lazy alternative.
+  - Structure response strictly using the universal 4-section envelope:
+    - First line: `Flow: Discussion (<Topic>)`
+    - `## Verdict`: Yes / No / Partial direct verdict (1-2 lines).
+    - `## Details`: Scannable bulleted points of technical reasoning and codebase inspection findings. Zero unformatted text walls or dense multi-line paragraphs.
+    - `## Alternative`: Lazy, native, or zero-code alternative.
+    - `## Next`: Explicit user gate or next action.
   - Default posture is skeptical and adversarial. Assume any proposed feature is guilty of being unnecessary, over-engineered, or a bad idea until proven innocent.
   - Say NO bluntly when an idea is stupid, unnecessary, low ROI, introduces external platform liability (e.g. WhatsApp messaging, third-party auth bloat, vanity sharing), or solves a non-problem. Do not sugarcoat or soften the verdict.
   - If the idea is stupid, call it a stupid or bad idea directly. Explain why it is flawed, maintenance-heavy, or pointlessly complex.
-  - Provide the lazy, native, or zero-code alternative.
   - Stop turn. Do NOT advance lifecycle to build or planning until the user explicitly directs to proceed.
 
 ### 3. Diagnosis & Bugs
@@ -66,12 +70,19 @@ Both feature and fix flows require spec and slice approval before build.
 ## Execution
 
 1. Output the strict single-line flow header as the first line of the response:
-   - Feature: `Flow: Feature | Step: <current-step> | Next: <next-step>`
-   - Fix: `Flow: Fix | Step: <current-step> | Next: <next-step>`
-   - Discussion: `Flow: Discussion | Topic: <short-topic>`
-   - Setup: `Flow: Setup | Step: setup-yoga-skills`
+   - Header format: `Flow: <Step> (<Context>)`
+   - Feature: `Flow: <Step> (Feature)` (e.g. `Flow: Scout (Feature)`, `Flow: Spec (Feature)`, `Flow: Slice (Feature)`, `Flow: Build (Feature)`)
+   - Fix: `Flow: <Step> (Fix)` (e.g. `Flow: Debug (Fix)`, `Flow: Spec (Fix)`, `Flow: Slice (Fix)`, `Flow: Build (Fix)`)
+   - Discussion: `Flow: Discussion (<Topic>)`
+   - Setup: `Flow: Setup (Yoga Skills)`
    - Strict single line only. Remove separate overlapping `Stage:` line. Prevent improvised formats (e.g. `Flow: Assessment`, `Flow: evaluation`, `Flow: Direct execution`).
-2. Enforce strict flow with user confirmation gates:
+2. Enforce the universal 4-section markdown envelope on every response across all flows and skills:
+   - First line: `Flow: <Step> (<Context>)`
+   - `## Verdict`: 1-2 line direct outcome, decision, or status.
+   - `## Details`: Scannable bulleted points containing findings, specs, data, or arguments. Zero unformatted text walls or dense multi-line paragraphs.
+   - `## Alternative`: Simplest anti-bloat alternative, minimal path, or zero-code option.
+   - `## Next`: Explicit user gate, approval prompt, or next action.
+3. Enforce strict flow with user confirmation gates:
    - Features: `scout` -> `spec` -> `slice` -> `build` -> `review` -> `launch`.
    - Fixes: `debug` -> `spec` -> `slice` -> `build` -> `review` -> `launch`.
    - Both feature and fix flows require spec and slice approval before build.
@@ -85,8 +96,8 @@ Both feature and fix flows require spec and slice approval before build.
      - Backtracking: If user feedback invalidates architecture, backtrack to `spec`. If it changes core product goals, backtrack to `scout`.
    - `build` gate: Only start once slices are approved. Delegate slices via `subagent`.
    - All PR creations must dispatch `launch` (which executes `pr-body`). Never execute raw `gh pr create` directly.
-3. Call the dispatched skill using the `skill` tool so it registers and loads into context (when applicable).
-4. Proceed with the invoked skill's workflow.
+4. Call the dispatched skill using the `skill` tool so it registers and loads into context (when applicable).
+5. Proceed with the invoked skill's workflow.
 
 ## Thread Cleanliness and Sub-Agent Delegation
 
