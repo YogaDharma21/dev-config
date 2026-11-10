@@ -51,6 +51,10 @@ Unattended execution from initial prompt straight to PR:
 - Publishes PR via launch subagent.
 - Halts only on unrecoverable blockers (15 review iterations exceeded, git push failure, fatal test failure).
 
+### Standalone Shaping Skills
+
+- **prototype:** Reach for this when a state machine, edge case, or UI layout question cannot be settled by talking. Emits self-contained HTML harnesses (logic/state demos with pure modules, live inspectors, and walkthrough tabs) or structural UI variations on throwaway `prototype/<name>` branches. Never merges prototype code into default branches; extracts the settlement directly into `scout` or `spec`.
+
 ## Core Engineering Principles (Karpathy Guidelines)
 
 1. **Think Before Coding:** Never assume or hide confusion. Surface trade-offs in `scout` before writing code.
