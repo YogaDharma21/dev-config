@@ -1,44 +1,55 @@
 ---
 name: spec
-description: "Turn discussion and requirements into a lean technical specification with explicit test seams and acceptance criteria."
+description: "Combine technical specification and vertical slice DAG planning. Runs in a subagent, refines with user feedback, and hands off to build."
 ---
 
-# Spec
+# Spec (Spec & Slices)
 
-Synthesize requirements and codebase exploration into a concise technical specification. Skip verbose user stories; focus on architectural boundaries, seams, and verifiable behavior.
+Synthesize agreed requirements from `scout` into a lean technical specification and an actionable DAG of vertical task slices.
+
+## Execution Model
+
+The orchestrator delegates the creation and refinement of the spec and slice DAG to a child subagent (`subagent` tool with `agent: "general"`). The primary thread only displays the resulting plan and collects user feedback.
 
 ## Process
 
-1. **Explore codebase:** Inspect existing files, module interfaces, and project conventions in the relevant area.
-2. **Identify test seams:** Locate the highest existing seam where behavior can be validated without mocking internal details. Propose new seams only when no clean integration point exists.
-3. **Draft the specification:** Use the template below.
-4. **Confirm with user:** Present the proposed seams and scope boundaries before publishing or proceeding.
+1. **Dispatch subagent:**
+   - The orchestrator dispatches a `general` subagent with:
+     - Enforce `humanize` style: minimal words, zero fluff, zero emojis, zero em dashes.
+     - The settled destination, decisions, and constraints from `scout`.
+     - Relevant file paths and interfaces in the repository.
+     - Instruction to produce:
+       1. **Lean Technical Specification:** Problem statement, proposed solution, seams & interfaces, testing strategy, and out of scope.
+       2. **Vertical Slice DAG:** Ordered tracer bullets with explicit dependencies.
 
-## Spec Template
+2. **Subagent output format:**
+   The subagent returns a consolidated document:
 
-```markdown
-# Spec: [Feature / Initiative Name]
+   ```markdown
+   # Spec & Slices: [Task / Feature Name]
 
-## Problem Statement
-[Concise description of the user problem and current limitations.]
+   ## 1. Technical Specification
+   - **Problem:** [1-2 sentences on current state and requirement.]
+   - **Solution & Seams:** [Module seams, data flow, interface contracts.]
+   - **Verification Seam:** [Where and how external behavior is asserted.]
+   - **Out of Scope:** [Explicit exclusions.]
 
-## Proposed Solution
-[High-level solution design from the consumer perspective.]
+   ## 2. Vertical Slices DAG
+   - **Slice 1: [Title]**
+     - Blocked By: None
+     - Delivers: [Verifiable end-to-end behavior enabled by this slice.]
+     - Verification: [Test command or check.]
+   - **Slice 2: [Title]**
+     - Blocked By: Slice 1
+     - Delivers: [...]
+     - Verification: [...]
+   ```
 
-## Architecture & Seams
-- **Integration Points:** [Existing or new module seams being touched.]
-- **Data Flow:** [Control flow and state transitions across the seam.]
+3. **User confirmation & refinement:**
+   - The orchestrator presents the drafted spec and slice DAG in the main thread.
+   - The orchestrator asks the user if any changes or refinements are needed (using the `question` tool or a concise prompt).
+   - If user requests changes, dispatch the subagent to update the spec and slices.
+   - Repeat until the user approves the plan.
 
-## API & Interface Contracts
-[Interface definitions, schemas, or function signatures.]
-
-## Testing Strategy & Acceptance Criteria
-- [Criteria 1: Expected behavior on valid inputs.]
-- [Criteria 2: Handling of edge cases and error states.]
-- [Seam verification: How external behavior will be asserted.]
-
-## Out of Scope
-[Explicit list of deferred work or adjacent areas intentionally not touched.]
-```
-
-5. Present the spec directly to the user for confirmation. Save to `.scratch/<initiative>/spec.md` only if persistent notes are desired.
+4. **Handoff:**
+   - Once approved, transition directly to `build`.

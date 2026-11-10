@@ -1,42 +1,55 @@
 ---
 name: review
-description: "Inspect code changes along three critical axes: code quality, performance issues, and security vulnerabilities before landing."
+description: "Inspect branch changes in a subagent combining test suite verification and code review (quality, performance, security) with a bounded fix loop."
 ---
 
 # Review
 
-Inspect branch changes against three pillars before finalizing or merging: code quality, runtime performance, and security.
+Inspect code changes across four pillars before merging: test suite verification, code quality, performance, and security. Review runs inside a subagent immediately following `build`, with `humanize` enforced.
 
-## The Three Inspection Axes
+## Inspection Pillars
 
-### 1. Code Quality & Simplicity
-- Does the code adhere to existing patterns and conventions in the repo?
-- Are abstractions minimal and necessary, or is there unrequested scaffolding?
-- Are variable and function names self-documenting?
-- Do module seams remain clean with no leaky internal state?
-- Is dead code, commented-out code, or unused imports left behind?
-- Are there AI artifacts: emojis, em dashes (`—`), or en dashes (`–`) in code or comments?
+### 1. Test Verification & Seam Coverage
+- Verify all existing test suites in the repository pass green.
+- Confirm tests assert against public module seams and API boundaries, not private internals.
+- Enforce zero-mock default: real calls and data structures where possible; mocks only at true external boundaries.
+- Check edge case coverage: invalid inputs, boundary limits, and error paths.
 
-### 2. Performance
-- Are there unbounded loops, quadratic lookups, or inefficient algorithms?
-- Are database queries batch-friendly or do they trigger N+1 query waterfalls?
-- Are large objects duplicated or repeatedly serialized in memory?
-- Are async operations chained sequentially where they could run concurrently?
+### 2. Code Quality & Simplicity
+- Adheres to existing patterns and conventions.
+- Minimal code: zero speculative abstractions, zero dead code.
+- Zero AI artifacts: no emojis, no em dashes (`—`), no en dashes (`–`).
 
-### 3. Security
-- Are all inputs at trust boundaries validated and sanitized?
-- Are SQL queries, shell commands, or HTML templates susceptible to injection?
-- Are authentication and authorization checks enforced at every exposed seam?
-- Are secrets, tokens, or private keys exposed in source code, logs, or errors?
-- Are error messages leaking internal stack traces or database structures?
+### 3. Performance
+- No unbounded loops, N+1 query waterfalls, or quadratic algorithms.
+- No redundant object allocations or repeated serializations.
 
-## Process
+### 4. Security
+- Strict input validation at trust boundaries.
+- Injection prevention (SQL, shell, HTML).
+- No exposed secrets, tokens, or credentials.
 
-1. Run `git diff` against the base branch (e.g. `main`).
-2. Evaluate every changed hunk across the three axes.
-3. Structure review findings:
-   - **Severity:** Blocker (must fix), Warning (should fix), or Suggestion (optional cleanup).
-   - **Axis:** Quality, Performance, or Security.
-   - **Location:** File path and line numbers.
-   - **Finding & Fix:** State the issue clearly and provide the exact replacement code.
-4. If blockers are found, resolve them and re-verify tests before proceeding to launch.
+## Subagent Execution & Bounded Loop
+
+Review and any necessary fixes run in subagents to keep the main thread clean. A hard iteration limit prevents infinite loops.
+
+1. **Dispatch review subagent:**
+   - Enforce `humanize` in subagent prompt.
+   - Run tests and `git diff origin/main...HEAD`.
+   - Categorize findings: Blocker, Warning, or Suggestion.
+   - Return finding counts and specific patches needed.
+
+2. **Loop guard (Hard cap: 15 iterations):**
+   - Run autonomous build-review fix loops as needed to converge on green checks.
+   - Track iteration count (`loop_count = 1..15`).
+   - If blocker findings exist and `loop_count < 15`:
+     - Dispatch a `general` subagent to apply the targeted surgical fix, run verification tests, and make an atomic fix commit.
+     - Increment `loop_count` and re-run review subagent.
+   - If blocker findings remain after 15 iterations:
+     - Stop the loop to prevent runaway execution.
+     - Report remaining blockers directly to the user in the main thread for guidance.
+
+3. **Pass & transition:**
+   - When 0 blocker findings remain:
+     - Orchestrator reports one line: `Review passed: 0 blockers`.
+     - Transition immediately to `launch` in a subagent.

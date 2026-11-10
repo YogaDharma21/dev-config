@@ -1,54 +1,41 @@
 ---
 name: scout
-description: "Map ambiguous, multi-session initiatives into a shared decision graph before writing code. Clears the fog of war one decision ticket at a time."
+description: "Interview the user to lock destination, domain concepts, and architectural decisions before planning. Inspired by grill-with-docs and wayfinder."
 ---
 
 # Scout
 
-When an initiative is too large or ambiguous for a single session, chart the path as a decision map. Resolve open decisions before jumping to implementation.
+Scout is the mandatory entry point for every task (features, bug fixes, refactors, and chores). It establishes shared understanding between user and agent before any spec is drafted or code is written.
 
 ## Core Principles
 
-- **Decide, don't build:** Resolve decisions, surface constraints, and eliminate ambiguity. Hand off to `spec` once the destination is clear.
-- **Fog of war:** Only chart tickets you can phrase sharply right now. Leave unclear future work in the un-specified fog; refine it as early decisions resolve.
-- **Reference by name:** Refer to tickets by descriptive titles, not raw issue numbers.
+1. **Read before asking:** Inspect the codebase first. Never ask the user questions that existing code or configuration can answer directly.
+2. **Interactive interview:** Use the `question` tool to probe requirements, constraints, trade-offs, and edge cases.
+3. **Structured choices:** Provide clear multiple-choice options with descriptions. Place the recommended option first appended with `(Recommended)`. The user can select choices or type their own answer.
+4. **Focused rounds:** Ask 1-3 high-signal questions per turn. Avoid question walls and decision fatigue.
+5. **Decide, don't build:** Lock the destination and key decisions. Do not write production code or create full task DAGs here.
+6. **Subagent exploration:** For deep codebase tracing or external documentation research during scouting, dispatch an `explore` subagent to keep the main thread clean.
 
-## Map Structure
+## Interview Process
 
-Maintain a concise map in conversation or at `.scratch/<initiative>/map.md`:
+1. **Inspect context:**
+   - Scan relevant files, dependencies, and git history in the workspace.
+   - Formulate specific, non-obvious questions on user intent, boundary conditions, and trade-offs.
 
-```markdown
-## Destination
-[One or two lines defining what done looks like.]
+2. **Conduct the interview (`question` tool):**
+   - Call the `question` tool with:
+     - `header`: Concise topic tag (max 30 characters).
+     - `question`: Precise question providing necessary technical context.
+     - `options`: Curated choices with `label` and `description`.
+     - `(Recommended)` appended to the first option's label.
+     - `multiple`: `true` if multiple selections apply, `false` otherwise.
+   - Continue interviewing until all ambiguity, edge cases, and scope boundaries are resolved.
 
-## Notes
-[Constraints, key assumptions, relevant skills.]
+3. **Lock destination & decisions:**
+   - Synthesize agreed points in the main thread:
+     - **Destination:** 1-2 sentences on what done looks like.
+     - **Decisions Made:** Key choices, domain terms, and trade-offs settled.
+     - **Constraints & Out of Scope:** Clear boundaries for this task.
 
-## Decisions Made
-- [Decision Title](link): [One-line summary of outcome.]
-
-## Frontier (Next Open Decisions)
-- [Ticket Title](link): [Core question to resolve.]
-
-## Not Yet Specified (Fog)
-[Suspected upcoming areas that depend on unresolved decisions.]
-
-## Out of Scope
-[Work consciously excluded from this effort.]
-```
-
-## Decision Ticket Types
-
-- **Research:** Check third-party documentation, libraries, or external systems for facts.
-- **Prototype:** Build a throwaway spike to evaluate an interface or state machine.
-- **Discussion:** Clarify domain models, tradeoffs, or user preferences directly with the user.
-- **Task:** Perform prerequisite operational work (provisioning, environment setup) needed to answer a question.
-
-## Process
-
-1. Establish or read the map artifact.
-2. Identify the next unblocked ticket on the frontier.
-3. Work the ticket to a concrete decision. For deep code search or external research, delegate to an `explore` subagent to keep the primary thread clean.
-4. Record the decision on the map.
-5. Graduate newly specifiable items out of the fog into frontier tickets.
-6. When all decisions are locked, transition to `spec`.
+4. **Handoff:**
+   - Transition immediately to `spec` (executed in a subagent).

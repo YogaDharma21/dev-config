@@ -1,32 +1,39 @@
 ---
 name: launch
-description: "Finalize completed work, verify tests and git state, invoke pr-body, and publish pull requests using GitHub CLI."
+description: "Publish pull requests via subagent, verifying tests, pushing branch, and managing GitHub PR descriptions."
 ---
 
 # Launch
 
-Package and deliver completed work. Ensure verification is green, prepare high-signal pull request evidence via `pr-body`, and push changes to remote.
+Package and deliver completed work. Launch runs in a subagent immediately after `review` passes, ensuring the main thread stays clean and receives only the final pull request link.
 
-## Pre-Launch Checks
+## Execution Model
 
-1. Verify working directory is clean: `git status`.
-2. Ensure branch has a semantic kebab-case name with standard prefixes: `feat/*`, `fix/*`, `chore/*`, `refactor/*`, `docs/*`, `test/*` (e.g. `feat/user-auth`, `fix/token-expiry`). Never use `t3/*` or tool prefixes.
-3. Run the repository test and lint suite to ensure green checks locally.
-4. Confirm all planned task slices are complete.
-5. Confirm `review` has run and all blocker findings are resolved.
+The orchestrator dispatches a child subagent (`agent: "general"`) with `humanize` enforced to perform all pre-flight checks, push to remote, and manage the GitHub PR.
 
-## Publishing Steps
+## Subagent Process
 
-1. Push the branch using your configured git and GitHub account:
+1. **Pre-flight verification:**
+   - Confirm working tree is clean (`git status`).
+   - Confirm branch uses semantic naming (`feat/*`, `fix/*`, `chore/*`, `refactor/*`, `test/*`, `docs/*`). Never use `t3/*`.
+   - Run repository test and lint suites. Stop if anything fails.
+
+2. **Push to remote:**
    ```bash
    git push -u origin HEAD
    ```
-2. Call the `pr-body` skill to generate the PR description:
-   - Follow the pragmatic template: Overview, Key Changes, Verification, Notes.
-   - Zero emojis, zero em dashes (`—`) or en dashes (`–`).
-   - Write the content to `.pr_description.md` (UTF-8).
-3. PR Creation and Update (PowerShell safe):
-   - Check if a PR already exists for the current branch:
+
+3. **Prepare PR description:**
+   - Follow standard PR format:
+     - `## Overview`: 1-2 concise sentences.
+     - `## Key Changes`: Bulleted architectural and behavioral changes.
+     - `## Verification`: Exact tests run and results.
+     - `## Notes`: Optional operational notes or trade-offs.
+   - Zero emojis, zero em dashes.
+   - Write content to `.pr_description.md` (UTF-8) to avoid PowerShell escaping errors.
+
+4. **Create or update PR:**
+   - Check if PR exists:
      ```bash
      gh pr view --json url,number
      ```
@@ -34,11 +41,16 @@ Package and deliver completed work. Ensure verification is green, prepare high-s
      ```bash
      gh pr create --title "<Title>" --body-file .pr_description.md
      ```
-   - If a PR already exists:
+   - If PR already exists:
      ```bash
      gh pr edit --title "<Title>" --body-file .pr_description.md
      ```
-   - Never create a duplicate or draft PR for the same branch.
-4. Clean up temporary file:
-   - Remove `.pr_description.md` once the PR is created or updated.
-5. Output the PR link to the user.
+
+5. **Clean up & return:**
+   - Remove `.pr_description.md`.
+   - Return only the resulting PR URL.
+
+## Main Thread Output
+
+Upon subagent completion, the orchestrator outputs a single line with the PR link:
+`PR launched: <PR URL>`
