@@ -19,6 +19,7 @@ Inspect code changes across four pillars before merging: test suite verification
 - Adheres to existing patterns and conventions.
 - Minimal code: zero speculative abstractions, zero dead code.
 - Zero AI artifacts: no emojis, no em dashes (`—`), no en dashes (`–`).
+- Pass Portability Test: zero boilerplate comments that state generic truisms or could belong in any codebase. Comments must explain concrete project-specific invariants or be removed.
 
 ### 3. Performance
 - No unbounded loops, N+1 query waterfalls, or quadratic algorithms.
@@ -39,10 +40,10 @@ Review and any necessary fixes run in subagents to keep the main thread clean. A
    - Categorize findings: Blocker, Warning, or Suggestion.
    - Return finding counts and specific patches needed.
 
-2. **Loop guard (Hard cap: 15 iterations):**
-   - Run autonomous build-review fix loops as needed to converge on green checks.
-   - Track iteration count (`loop_count = 1..15`).
-   - If blocker findings exist and `loop_count < 15`:
+2. **Loop guard (Hard cap: 15 iterations) & Debug Spiral Guard:**
+   - Track iteration count (`loop_count = 1..15`) and failure seam signature.
+   - **Debug spiral circuit breaker:** If 3 consecutive iterations fail on the identical failure seam (same test assertion, stack trace, or compiler error), stop autonomous patching immediately. Do not burn remaining iterations. Isolate the invalid architectural assumption and report the blocker directly to the user in the main thread for guidance.
+   - If blocker findings exist, `loop_count < 15`, and the failure seam is not in a debug spiral:
      - Dispatch a `general` subagent to apply the targeted surgical fix, run verification tests, and make an atomic fix commit.
      - Increment `loop_count` and re-run review subagent.
    - If blocker findings remain after 15 iterations:

@@ -45,8 +45,10 @@ Execute tasks end-to-end from user prompt to published pull request without paus
 
 ### Step 4: Autonomous Review & Fix Loop
 - Dispatch review subagent to inspect test suite verification, code quality, performance, and security across `git diff origin/main...HEAD`.
-- Loop guard (hard cap: 15 iterations):
-  - If blocker findings exist and iteration count < 15:
+- Enforce Portability Test: strip tautological or generic comments.
+- Loop guard (hard cap: 15 iterations) & Debug Spiral Guard:
+  - If 3 consecutive iterations fail on the identical failure seam, halt immediately, isolate the flawed assumption, and report to the user.
+  - If blocker findings exist, iteration count < 15, and not in a debug spiral:
     - Dispatch general subagent to apply targeted surgical fix, run verification tests, and make atomic fix commit.
     - Increment iteration count and re-run review subagent.
   - If blocker findings remain after 15 iterations:

@@ -10,11 +10,13 @@ Scout is the mandatory entry point for every task (features, bug fixes, refactor
 ## Core Principles
 
 1. **Read before asking:** Inspect the codebase first. Never ask the user questions that existing code or configuration can answer directly.
-2. **Interactive interview:** Use the `question` tool to probe requirements, constraints, trade-offs, and edge cases.
-3. **Structured choices:** Provide clear multiple-choice options with descriptions. Place the recommended option first appended with `(Recommended)`. The user can select choices or type their own answer.
-4. **Focused rounds:** Ask 1-3 high-signal questions per turn. Avoid question walls and decision fatigue.
-5. **Decide, don't build:** Lock the destination and key decisions. Do not write production code or create full task DAGs here.
-6. **Subagent exploration:** For deep codebase tracing or external documentation research during scouting, dispatch an `explore` subagent to keep the main thread clean.
+2. **Interactive interview:** Use the `ask_question` tool to probe requirements, constraints, trade-offs, and edge cases.
+3. **Structured choices:** Provide clear multiple-choice options with descriptions (maximum 5 options). Place the recommended option first appended with `(Recommended)`.
+4. **Always allow multi-selection:** Set `is_multi_select: true` so the user is never locked into single-select radio buttons and can choose multiple paths.
+5. **Always allow custom answers:** Always support typing personal thoughts. Provide a clear option for custom input (e.g. `Custom / specify personal thoughts`) so the user is never blocked from typing their own answer if the UI restricts freeform text.
+6. **Focused rounds:** Ask 1-3 high-signal questions per turn. Avoid question walls and decision fatigue.
+7. **Decide, don't build:** Lock the destination and key decisions. Do not write production code or create full task DAGs here.
+8. **Subagent exploration:** For deep codebase tracing or external documentation research during scouting, dispatch an `explore` subagent to keep the main thread clean.
 
 ## Interview Process
 
@@ -22,13 +24,11 @@ Scout is the mandatory entry point for every task (features, bug fixes, refactor
    - Scan relevant files, dependencies, and git history in the workspace.
    - Formulate specific, non-obvious questions on user intent, boundary conditions, and trade-offs.
 
-2. **Conduct the interview (`question` tool):**
-   - Call the `question` tool with:
-     - `header`: Concise topic tag (max 30 characters).
+2. **Conduct the interview (`ask_question` tool):**
+   - Call the `ask_question` tool with:
      - `question`: Precise question providing necessary technical context.
-     - `options`: Curated choices with `label` and `description`.
-     - `(Recommended)` appended to the first option's label.
-     - `multiple`: `true` if multiple selections apply, `false` otherwise.
+     - `options`: Curated choices (maximum 5 items) with `(Recommended)` on the top choice, and an explicit option for personal input (e.g., `Custom (specify own answer)`).
+     - `is_multi_select`: `true` to ensure the user can select multiple options and is never locked to single-choice.
    - Continue interviewing until all ambiguity, edge cases, and scope boundaries are resolved.
 
 3. **Lock destination & decisions:**

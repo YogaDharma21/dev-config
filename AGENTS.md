@@ -2,6 +2,7 @@
 
 - Always apply humanize style: minimal words, zero fluff, zero emojis, zero em dashes.
 - On every prompt, call skill tool with ID `humanize` before answering.
+- Lead with the action: line 1 gives command, file path, code diff, or concrete answer.
 - Every subagent prompt must call or enforce `humanize` from the start.
 - Always use my git and github account for git and github operations.
 - Give important links in response when necessary.
@@ -15,8 +16,10 @@ Default interactive flow for tasks:
 
 #### 1. scout (Main Thread)
 - Think before coding: inspect codebase first; never ask questions the code already answers.
-- Interview user via `question` tool with high-signal questions.
-- Multi-choice with `(Recommended)` on the top option. User can type custom answers.
+- Interview user via `ask_question` tool with high-signal questions.
+- Always set `is_multi_select: true` to allow multiple selections. Never force single-select radio buttons.
+- Always support custom input: include an option for personal thoughts (e.g. `Custom (specify own answer)`) so the user can always type custom direction.
+- Cap multiple-choice options at 5 items, placing `(Recommended)` on the top option.
 - Settle destination, trade-offs, and scope boundaries before moving forward.
 
 #### 2. spec (Subagent)
@@ -33,11 +36,13 @@ Default interactive flow for tasks:
 #### 4. review (Subagent)
 - Runs in a child subagent (`general`) immediately after build with `humanize` enforced.
 - Combines test verification (seams, edge cases, green suite) and code review (quality, performance, security).
-- Loops with build autonomously on findings. Hard cap of 15 iterations to prevent runaway infinite loops.
+- Loops with build autonomously on findings. Hard cap of 15 iterations.
+- Debug spiral circuit breaker: halt immediately and report if 3 consecutive iterations fail on identical failure seam.
 
 #### 5. launch (Subagent)
 - Runs in a child subagent (`general`) once review passes with 0 blockers.
 - Verifies tests and git status, pushes branch, manages PR via `.pr_description.md` (UTF-8).
+- Enforces Portability Test on PR notes (zero generic boilerplate bullets).
 - Reports only the final PR link to the main thread.
 
 ### YOLO Autonomous Lifecycle

@@ -47,7 +47,8 @@ The orchestrator delegates the creation and refinement of the spec and slice DAG
 
 3. **User confirmation & refinement:**
    - The orchestrator presents the drafted spec and slice DAG in the main thread.
-   - The orchestrator asks the user if any changes or refinements are needed (using the `question` tool or a concise prompt).
+   - The orchestrator asks the user if any changes or refinements are needed (using the `ask_question` tool with `is_multi_select: true`, capped at 5 options, or a concise prompt).
+   - Always allow the user to select multiple items or provide custom thoughts.
    - If user requests changes, dispatch the subagent to update the spec and slices.
    - Repeat until the user approves the plan.
 
