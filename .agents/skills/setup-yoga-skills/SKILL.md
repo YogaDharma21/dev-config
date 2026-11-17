@@ -10,7 +10,7 @@ Scaffold per-repository configuration for the yoga-skills workflow and design sy
 ## What It Configures
 
 1. **Agent Instructions:** Scaffolds or updates `AGENTS.md` (or `CLAUDE.md` if already present; never creates both, never touches `README.md`).
-2. **Design System:** Scaffolds `DESIGN.md` and `BLUEPRINTS.md` for repositories containing user interfaces. Non-UI projects are exempt.
+2. **Design System:** Scaffolds `DESIGN.md` for repositories containing user interfaces. Non-UI projects are exempt.
 
 ## Process
 
@@ -26,10 +26,9 @@ Scaffold per-repository configuration for the yoga-skills workflow and design sy
   - Never modify `README.md`.
 - Copy or synchronize directives from `reference/AGENTS.md` into the target file.
 
-### 3. Scaffold DESIGN.md & BLUEPRINTS.md (UI Projects Only)
+### 3. Scaffold DESIGN.md (UI Projects Only)
 - For projects with user interfaces:
   - Copy `reference/DESIGN.md` to repository root if missing or out of date.
-  - Copy `reference/BLUEPRINTS.md` to repository root if missing or out of date.
 - For non-UI projects (CLI, backend, configs), skip `DESIGN.md` scaffolding.
 
 ### 4. Verification

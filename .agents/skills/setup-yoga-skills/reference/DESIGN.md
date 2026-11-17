@@ -355,8 +355,3 @@ Clean vertical rhythm with centered max-width containers (`max-w-md`, `max-w-2xl
   }
 }
 ```
-
-### Component Blueprints
-
-Full TSX component implementations and markup examples are located in [BLUEPRINTS.md](file:///C:/Users/YogaDharma/Documents/_PROJECT/_dev-config/BLUEPRINTS.md).
-

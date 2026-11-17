@@ -6,7 +6,6 @@ Development environment configurations, editor settings, and agent workflows.
 
 - **`AGENTS.md`**: Core agent instructions, rules, and canonical 5-step lifecycle.
 - **`DESIGN.md`**: Dark-first UI design system and styling tokens.
-- **`BLUEPRINTS.md`**: Component TSX blueprints and markup implementations.
 - **`.agents/skills/`**: Custom agent skills suite.
 - **`vscode/settings.json`**: Visual Studio Code configuration.
 - **`zed/settings.json`**: Zed editor configuration.
