@@ -39,9 +39,10 @@ Execute tasks end-to-end from user prompt to published pull request without paus
   - Enforce humanize style.
   - Apply minimal implementation and test-first verification at seams.
   - Create atomic commit: `git commit -m "<type>(<scope>): <description>"`.
-  - Maintain process safety: kill only specific hung PIDs, never kill port 20128 or use blanket process kills.
-- Main thread logs single line per slice:
+  - Maintain process safety: kill only specific hung PIDs, never use blanket process kills.
+- Main thread logs concise summary per slice:
   `Slice complete: <Slice Name> (<Commit SHA>)`
+  `Modified: <files>` | `Verification: <status>`
 
 ### Step 4: Autonomous Review & Fix Loop
 - Dispatch review subagent to inspect test suite verification, code quality, performance, and security across `git diff origin/main...HEAD`.

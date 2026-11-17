@@ -6,6 +6,7 @@ Development environment configurations, editor settings, and agent workflows.
 
 - **`AGENTS.md`**: Core agent instructions, rules, and canonical 5-step lifecycle.
 - **`DESIGN.md`**: Dark-first UI design system and styling tokens.
+- **`BLUEPRINTS.md`**: Component TSX blueprints and markup implementations.
 - **`.agents/skills/`**: Custom agent skills suite.
 - **`vscode/settings.json`**: Visual Studio Code configuration.
 - **`zed/settings.json`**: Zed editor configuration.
@@ -27,7 +28,7 @@ For non-trivial features and multi-slice architecture:
 
 1. **`scout` (Main Thread):** Inspects codebase, interviews user via `ask_question` tool with multi-choice options, locks destination and trade-offs before planning.
 2. **`spec` (Subagent):** Drafts lean technical specification and vertical slice DAG. Collects user feedback in main thread.
-3. **`build` (Subagents):** Implements slices sequentially with minimal code, seam test verification, and atomic commits. Main thread reports only 1 line per slice.
+3. **`build` (Subagents):** Implements slices sequentially with minimal code, seam test verification, and atomic commits. Main thread reports concise 2-3 line slice summary.
 4. **`review` (Subagent):** Verifies full test suite and inspects code along quality, performance, and security. Autonomous fix loop with build up to hard cap of 4 iterations.
 5. **`launch` (Subagent):** Verifies tests, pushes branch, and manages PR via `.pr_description.md` (UTF-8). Outputs PR URL to main thread.
 

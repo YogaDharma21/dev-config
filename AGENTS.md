@@ -1,7 +1,7 @@
 ## Core Directives
 
 - Always apply humanize style: minimal words, zero fluff, zero emojis, zero em dashes.
-- Lead with the action: line 1 gives command, file path, code diff, or concrete answer.
+- Lead with the action: line 1 gives concrete answer, file path, code diff, or command.
 - Every subagent prompt must enforce `humanize` from the start.
 - Always use my git and github account for git and github operations.
 - Give important links in response when necessary.
@@ -23,8 +23,8 @@ Default interactive flow for tasks:
 #### 1. scout (Main Thread)
 - Think before coding: inspect codebase first; never ask questions the code already answers.
 - Interview user via `ask_question` tool with high-signal questions.
-- Always set `is_multi_select: true` to allow multiple selections. Never force single-select radio buttons.
-- Always support custom input: include an option for personal thoughts (e.g. `Custom (specify own answer)`) so the user can always type custom direction.
+- Always set `is_multi_select: true` to allow multiple selections.
+- Do NOT add a manual 'Custom' or 'Other' option; the UI provides a write-in input by default.
 - Cap multiple-choice options at 5 items, placing `(Recommended)` on the top option.
 - Settle destination, trade-offs, and scope boundaries before moving forward.
 
@@ -37,7 +37,7 @@ Default interactive flow for tasks:
 - Runs in child subagents (`general`) per slice with `humanize` enforced.
 - Simplicity first and surgical changes: implement minimal code, write test-first checks at seams, touch only what is needed.
 - Creates atomic commits: `<type>(<scope>): <what this enables>`.
-- Main thread stays clean: outputs only 1 line per slice (`Slice complete: <Name> (<SHA>)`).
+- Main thread reporting: output a concise 2-3 line slice summary (slice name, commit SHA, modified files, verification status).
 
 #### 4. review (Subagent)
 - Runs in a child subagent (`general`) immediately after build with `humanize` enforced.
@@ -94,8 +94,7 @@ Unattended execution from initial prompt straight to PR:
 - Format: `## Overview`, `## Key Changes`, `## Verification`, `## Notes`.
 - Delete `.pr_description.md` immediately after PR creation or update.
 
-### 5. Process & Port Safety
-- 9router runs on port 20128 (`node`). Never terminate port 20128 or its process.
+### 5. Process Safety
 - Never run blanket process kills (`Stop-Process -Name node`, `pkill node`). Kill only specific hung PIDs.
 
 ### 6. UI & Design System
