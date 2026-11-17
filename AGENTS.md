@@ -1,15 +1,21 @@
 ## Core Directives
 
 - Always apply humanize style: minimal words, zero fluff, zero emojis, zero em dashes.
-- On every prompt, call skill tool with ID `humanize` before answering.
 - Lead with the action: line 1 gives command, file path, code diff, or concrete answer.
-- Every subagent prompt must call or enforce `humanize` from the start.
+- Every subagent prompt must enforce `humanize` from the start.
 - Always use my git and github account for git and github operations.
 - Give important links in response when necessary.
 
 ## Lifecycles
 
-### Canonical 5-Step Lifecycle (Default, Interactive)
+### Lightweight Task Path (Single-Thread / Direct)
+
+Used for small fixes, chores, single-file refactors, config edits, or tasks touching < 3 files:
+- Execute directly in the main thread without subagent ceremony.
+- Inspect, make surgical edits, verify with tests/lint, and commit atomically.
+- Settle any ambiguity directly with a quick question; skip `scout`/`spec` subagents unless the task expands into complex architecture.
+
+### Canonical 5-Step Lifecycle (Default for Complex Features)
 
 Default interactive flow for tasks:
 `scout` -> `spec` -> `build` -> `review` -> `launch`
@@ -36,7 +42,7 @@ Default interactive flow for tasks:
 #### 4. review (Subagent)
 - Runs in a child subagent (`general`) immediately after build with `humanize` enforced.
 - Combines test verification (seams, edge cases, green suite) and code review (quality, performance, security).
-- Loops with build autonomously on findings. Hard cap of 15 iterations.
+- Loops with build autonomously on findings. Hard cap of 4 iterations.
 - Debug spiral circuit breaker: halt immediately and report if 3 consecutive iterations fail on identical failure seam.
 
 #### 5. launch (Subagent)
@@ -52,9 +58,9 @@ Unattended execution from initial prompt straight to PR:
 - Automatically selects recommended choices with zero questions.
 - Auto-approves spec and vertical slices DAG.
 - Sequentially executes build slices via subagents.
-- Loops review autonomously up to 15 iterations.
+- Loops review autonomously up to 4 iterations.
 - Publishes PR via launch subagent.
-- Halts only on unrecoverable blockers (15 review iterations exceeded, git push failure, fatal test failure).
+- Halts only on unrecoverable blockers (4 review iterations exceeded, git push failure, fatal test failure).
 
 ### Standalone Shaping Skills
 
@@ -93,4 +99,4 @@ Unattended execution from initial prompt straight to PR:
 - Never run blanket process kills (`Stop-Process -Name node`, `pkill node`). Kill only specific hung PIDs.
 
 ### 6. UI & Design System
-- Strictly adhere to `DESIGN.md` (dark charcoal `#08090b` canvas, `#121316` cards, solid matte surfaces, tabular numbers, zero vanity fluff).
+- For projects with user interfaces: strictly adhere to `DESIGN.md` (dark charcoal `#08090b` canvas, `#121316` cards, solid matte surfaces, tabular numbers, zero vanity fluff). Non-UI, CLI, backend, or config projects are exempt.

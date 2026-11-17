@@ -11,16 +11,24 @@ Development environment configurations, editor settings, and agent workflows.
 - **`zed/settings.json`**: Zed editor configuration.
 - **`powershell/powershell.ps1`**: PowerShell profile and theme customization.
 
-## The Canonical 5-Step Lifecycle
+## Lifecycles
 
-All development tasks follow a strict sequence:
+### 1. Lightweight Task Path (Single-Thread / Direct)
+
+For small fixes, chores, config changes, or tasks touching < 3 files:
+- Executed directly in the main thread with zero subagent ceremony.
+- Inspect, surgically edit, verify with tests, and commit atomically.
+
+### 2. The Canonical 5-Step Lifecycle (Complex Features)
+
+For non-trivial features and multi-slice architecture:
 
 `scout` -> `spec` -> `build` -> `review` -> `launch`
 
-1. **`scout` (Main Thread):** Inspects codebase, interviews user via `question` tool with multi-choice options, locks destination and trade-offs before planning.
+1. **`scout` (Main Thread):** Inspects codebase, interviews user via `ask_question` tool with multi-choice options, locks destination and trade-offs before planning.
 2. **`spec` (Subagent):** Drafts lean technical specification and vertical slice DAG. Collects user feedback in main thread.
 3. **`build` (Subagents):** Implements slices sequentially with minimal code, seam test verification, and atomic commits. Main thread reports only 1 line per slice.
-4. **`review` (Subagent):** Verifies full test suite and inspects code along quality, performance, and security. Autonomous fix loop with build up to hard cap of 15 iterations.
+4. **`review` (Subagent):** Verifies full test suite and inspects code along quality, performance, and security. Autonomous fix loop with build up to hard cap of 4 iterations.
 5. **`launch` (Subagent):** Verifies tests, pushes branch, and manages PR via `.pr_description.md` (UTF-8). Outputs PR URL to main thread.
 
 ## Core Engineering Principles

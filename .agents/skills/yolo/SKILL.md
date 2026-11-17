@@ -12,10 +12,10 @@ Execute tasks end-to-end from user prompt to published pull request without paus
 1. **Zero questions:** Never invoke interactive question tools or prompt the user for clarification. Inspect the codebase directly and automatically select the top recommended architecture and technical decisions.
 2. **Unattended spec handoff:** Draft the lean technical specification and vertical slice DAG in a subagent, then immediately hand off to build without a confirmation pause.
 3. **Sequential build:** Implement vertical slices sequentially via child subagents with atomic commits and quiet main thread reporting.
-4. **Autonomous review:** Inspect changes via review subagent. Automatically dispatch fix subagents for any blocker findings up to a hard cap of 15 iterations.
+4. **Autonomous review:** Inspect changes via review subagent. Automatically dispatch fix subagents for any blocker findings up to a hard cap of 4 iterations.
 5. **Autonomous launch:** Run pre-flight checks, push semantic branch to remote, publish PR via `.pr_description.md` (UTF-8), and output only the final PR link.
 6. **Strict halt criteria:** Halt execution and prompt the user only under fatal conditions:
-   - Review loop hard cap of 15 iterations exceeded with unresolved blocker findings.
+   - Review loop hard cap of 4 iterations exceeded with unresolved blocker findings.
    - Remote git push failure (for example, authentication or network failure).
    - Fatal test environment or harness failure preventing execution.
 
@@ -46,12 +46,12 @@ Execute tasks end-to-end from user prompt to published pull request without paus
 ### Step 4: Autonomous Review & Fix Loop
 - Dispatch review subagent to inspect test suite verification, code quality, performance, and security across `git diff origin/main...HEAD`.
 - Enforce Portability Test: strip tautological or generic comments.
-- Loop guard (hard cap: 15 iterations) & Debug Spiral Guard:
+- Loop guard (hard cap: 4 iterations) & Debug Spiral Guard:
   - If 3 consecutive iterations fail on the identical failure seam, halt immediately, isolate the flawed assumption, and report to the user.
-  - If blocker findings exist, iteration count < 15, and not in a debug spiral:
+  - If blocker findings exist, iteration count < 4, and not in a debug spiral:
     - Dispatch general subagent to apply targeted surgical fix, run verification tests, and make atomic fix commit.
     - Increment iteration count and re-run review subagent.
-  - If blocker findings remain after 15 iterations:
+  - If blocker findings remain after 4 iterations:
     - Halt and report remaining blockers in main thread.
 - When 0 blocker findings remain:
   - Log `Review passed: 0 blockers`.
