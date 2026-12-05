@@ -19,8 +19,9 @@ The orchestrator delegates the creation and refinement of the spec and slice DAG
      - The settled destination, decisions, and constraints from `scout`.
      - Relevant file paths and interfaces in the repository.
      - Instruction to produce:
-       1. **Lean Technical Specification:** Problem statement, proposed solution, seams & interfaces, testing strategy, and out of scope.
-       2. **Vertical Slice DAG:** Ordered tracer bullets with explicit dependencies.
+       1. **Visual Overview:** A simple 3-6 node Mermaid/ASCII flow or `Before -> After` diagram showing how data/UI moves.
+       2. **Lean Technical Specification:** Problem statement, proposed solution, seams & interfaces, risk-scoped testing strategy, and out of scope.
+       3. **Vertical Slice DAG:** Right-sized ordered tracer bullets (avoid splitting tightly coupled edits into tiny serial subagents) with explicit dependencies and targeted verification commands.
 
 2. **Subagent output format:**
    The subagent returns a consolidated document:
@@ -28,17 +29,20 @@ The orchestrator delegates the creation and refinement of the spec and slice DAG
    ```markdown
    # Spec & Slices: [Task / Feature Name]
 
-   ## 1. Technical Specification
+   ## 1. Visual Overview
+   [3-6 node Mermaid/ASCII flow or Before -> After table]
+
+   ## 2. Technical Specification
    - **Problem:** [1-2 sentences on current state and requirement.]
    - **Solution & Seams:** [Module seams, data flow, interface contracts.]
-   - **Verification Seam:** [Where and how external behavior is asserted.]
+   - **Verification Seam:** [Fast targeted check; note if high-risk seam requires broader run.]
    - **Out of Scope:** [Explicit exclusions.]
 
-   ## 2. Vertical Slices DAG
+   ## 3. Vertical Slices DAG
    - **Slice 1: [Title]**
      - Blocked By: None
      - Delivers: [Verifiable end-to-end behavior enabled by this slice.]
-     - Verification: [Test command or check.]
+     - Verification: [Targeted test/lint command.]
    - **Slice 2: [Title]**
      - Blocked By: Slice 1
      - Delivers: [...]

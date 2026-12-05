@@ -2,6 +2,8 @@
 
 - Always apply humanize style: minimal words, zero fluff, zero emojis, zero em dashes.
 - Lead with the action: line 1 gives concrete answer, file path, code diff, or command.
+- Visual-first clarity: when explaining flows, architecture, bug causes, or UI changes, lead with a simple visual (3-6 node Mermaid/ASCII diagram, `Before -> After` view, or `html_render` / screenshot when UI tools apply).
+- Speed with quality guard: take the fastest safe path by default (targeted tests, warm daemons, direct edits on `< 3` files); slow down and broaden checks only when speed risks bugs or incomplete results.
 - Every subagent prompt must enforce `humanize` from the start.
 - Always use my git and github account for git and github operations.
 - Give important links in response when necessary.
@@ -30,24 +32,25 @@ Default interactive flow for tasks:
 
 #### 2. spec (Subagent)
 - Runs in a child subagent (`general`) with `humanize` enforced.
-- Produces lean technical specification and vertical slice DAG with verifiable success criteria.
+- Produces lean technical specification, a simple visual flow or `Before -> After` diagram, and coarse-enough vertical slice DAG with verifiable success criteria.
 - Displays plan to user in main thread; refines with user feedback until approved.
 
 #### 3. build (Subagents)
 - Runs in child subagents (`general`) per slice with `humanize` enforced.
-- Simplicity first and surgical changes: implement minimal code, write test-first checks at seams, touch only what is needed.
+- Simplicity first and surgical changes: implement minimal code, run fast targeted checks scoped to touched files/modules (avoid `--rerun-tasks`, `--no-daemon`, or repo-wide suites per slice), touch only what is needed.
 - Creates atomic commits: `<type>(<scope>): <what this enables>`.
 - Main thread reporting: output a concise 2-3 line slice summary (slice name, commit SHA, modified files, verification status).
 
 #### 4. review (Subagent)
 - Runs in a child subagent (`general`) immediately after build with `humanize` enforced.
-- Combines test verification (seams, edge cases, green suite) and code review (quality, performance, security).
+- Combines test verification (seams, edge cases, green suite) and code review (quality, performance, security). Run scoped tests/lint first; broaden to full-suite checks only on high-risk seams (shared state, navigation, DB/migrations, concurrency, security, public APIs).
 - Loops with build autonomously on findings. Hard cap of 4 iterations.
 - Debug spiral circuit breaker: halt immediately and report if 3 consecutive iterations fail on identical failure seam.
+- Records `Verified at: <SHA>` on pass so `launch` avoids duplicate full runs.
 
 #### 5. launch (Subagent)
 - Runs in a child subagent (`general`) once review passes with 0 blockers.
-- Verifies tests and git status, pushes branch, manages PR via `.pr_description.md` (UTF-8).
+- Verifies git status and branch; skips re-running full tests/lint if `HEAD` matches the `review` verified SHA, pushes branch, manages PR via `.pr_description.md` (UTF-8).
 - Enforces Portability Test on PR notes (zero generic boilerplate bullets).
 - Reports only the final PR link to the main thread.
 
@@ -94,8 +97,10 @@ Unattended execution from initial prompt straight to PR:
 - Format: `## Overview`, `## Key Changes`, `## Verification`, `## Notes`.
 - Delete `.pr_description.md` immediately after PR creation or update.
 
-### 5. Process Safety
+### 5. Process & Hang Safety
 - Never run blanket process kills (`Stop-Process -Name node`, `pkill node`). Kill only specific hung PIDs.
+- Bound slow commands: never let a build, test, or lint command stall indefinitely. If silent/stalled (> 5-10 min with no progress), inspect process/locks, kill only the hung PID, narrow scope or clear the lock, or halt and report.
 
-### 6. UI & Design System
+### 6. UI, Visuals & Design System
 - For projects with user interfaces: strictly adhere to `DESIGN.md` (dark charcoal `#08090b` canvas, `#121316` cards, solid matte surfaces, tabular numbers, zero vanity fluff). Non-UI, CLI, backend, or config projects are exempt.
+- When resolving UI changes or visual bugs (and preview/device/HTML tools apply), provide a screenshot or rendered visual preview alongside the summary.

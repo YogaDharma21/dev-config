@@ -16,7 +16,9 @@ The orchestrator dispatches a child subagent (`agent: "general"`) with `humanize
 1. **Pre-flight verification:**
    - Confirm working tree is clean (`git status`).
    - Confirm branch uses semantic naming (`feat/*`, `fix/*`, `chore/*`, `refactor/*`, `test/*`, `docs/*`). Never use `t3/*`.
-   - Run repository test and lint suites. Stop if anything fails.
+   - Check if `HEAD` matches the exact commit SHA verified by `review`:
+     - If unchanged since `review` passed: skip re-running test and lint suites to avoid duplicate build time.
+     - If commits changed after `review`: run targeted tests/lint for the changed files (or full suite only on high-risk seams), obeying the 5-10 min hang guard. Stop if anything fails.
 
 2. **Push to remote:**
    ```bash

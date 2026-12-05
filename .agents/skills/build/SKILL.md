@@ -11,13 +11,19 @@ Implement task slices from the approved DAG using focused subagents. The primary
 
 1. **Subagent isolation:** Every slice is implemented in a fresh child subagent (`subagent` tool with `agent: "general"`).
 2. **Concise main thread reporting:** Never dump full test outputs, diffs, or build logs into the main thread. Log a concise 2-3 line summary when each slice finishes (slice name, commit SHA, modified files, verification status).
-3. **Work the frontier:** Implement one unblocked slice at a time. Complete, verify, and commit before taking the next.
-4. **Minimal implementation:** Write only the code and tests needed for the slice. No speculative scaffolding or unrequested abstractions.
-5. **Atomic commits:** Each slice produces exactly one atomic commit:
+3. **Work the frontier:** Implement one unblocked slice at a time. Complete, verify, and commit before taking the next. Combine tightly coupled edits on the same seam instead of spawning tiny serial subagents.
+4. **Speed with quality guard:** Run the fastest verification that proves the slice works:
+   - Scope compile, unit tests, and formatter checks strictly to touched files/modules.
+   - Never pass `--rerun-tasks`, `--no-daemon`, or run repo-wide `check` / full lint suites per slice unless a shared core seam requires it or the daemon is broken.
+   - Slow down and widen checks only when speed risks missed regressions (shared state, navigation, DB/migrations, concurrency, or public API contracts).
+5. **Minimal implementation:** Write only the code and tests needed for the slice. No speculative scaffolding or unrequested abstractions.
+6. **Atomic commits:** Each slice produces exactly one atomic commit:
    `git commit -m "<type>(<scope>): <what this slice enables>"`
    Zero emojis, zero em dashes.
-6. **Process safety:** Every subagent brief must enforce runtime safety: never run blanket process kills (`Stop-Process -Name node`, `pkill node`). Kill only specific hung PIDs.
-7. **Semantic branch:** Stay on the active semantic kebab-case branch (`feat/*`, `fix/*`, `chore/*`, `refactor/*`, `test/*`, `docs/*`).
+7. **Process & hang safety:** Every subagent brief must enforce runtime safety:
+   - Never run blanket process kills (`Stop-Process -Name node`, `pkill node`). Kill only specific hung PIDs.
+   - Bound every build/test command: if silent or stalled (> 5-10 min with no progress), inspect running processes/locks, kill only the hung PID, recover lock or narrow scope, or halt and report.
+8. **Semantic branch:** Stay on the active semantic kebab-case branch (`feat/*`, `fix/*`, `chore/*`, `refactor/*`, `test/*`, `docs/*`).
 
 ## Orchestrator Loop
 
@@ -25,9 +31,9 @@ Implement task slices from the approved DAG using focused subagents. The primary
 2. Dispatch a `general` subagent with:
    - Enforce `humanize` style: minimal words, zero fluff, zero emojis, zero em dashes.
    - Slice goal, acceptance criteria, and target files.
-   - Verification command to run.
+   - Targeted verification command (scoped to changed files/modules; no `--rerun-tasks` or full-repo suites unless required).
    - Atomic commit command.
-   - Process safety rules.
+   - Process and hang safety rules (5-10 min stall guard, kill only specific hung PID).
    - Instruction to return ONLY a 3-line summary: modified files, verification status, commit SHA + message.
 3. Subagent executes changes, runs tests, commits, and returns summary.
 4. Orchestrator logs a concise summary in the main thread:

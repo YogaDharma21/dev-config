@@ -25,11 +25,11 @@ For non-trivial features and multi-slice architecture:
 
 `scout` -> `spec` -> `build` -> `review` -> `launch`
 
-1. **`scout` (Main Thread):** Inspects codebase, interviews user via `ask_question` tool with multi-choice options, locks destination and trade-offs before planning.
-2. **`spec` (Subagent):** Drafts lean technical specification and vertical slice DAG. Collects user feedback in main thread.
-3. **`build` (Subagents):** Implements slices sequentially with minimal code, seam test verification, and atomic commits. Main thread reports concise 2-3 line slice summary.
-4. **`review` (Subagent):** Verifies full test suite and inspects code along quality, performance, and security. Autonomous fix loop with build up to hard cap of 4 iterations.
-5. **`launch` (Subagent):** Verifies tests, pushes branch, and manages PR via `.pr_description.md` (UTF-8). Outputs PR URL to main thread.
+1. **`scout` (Main Thread):** Inspects codebase, interviews user via `ask_question` tool with multi-choice options, locks destination, visual flow, and trade-offs before planning.
+2. **`spec` (Subagent):** Drafts lean technical specification, simple visual diagram, and right-sized vertical slice DAG. Collects user feedback in main thread.
+3. **`build` (Subagents):** Implements slices sequentially with minimal code, fast targeted verification (bounded against hangs), and atomic commits. Main thread reports concise 2-3 line slice summary.
+4. **`review` (Subagent):** Verifies scoped/risk-adjusted tests and inspects code along quality, performance, and security. Autonomous fix loop with build up to hard cap of 4 iterations; records verified SHA.
+5. **`launch` (Subagent):** Checks git status, skips redundant test re-runs if `HEAD` already passed `review`, pushes branch, and manages PR via `.pr_description.md` (UTF-8). Outputs PR URL to main thread.
 
 ## Core Engineering Principles
 

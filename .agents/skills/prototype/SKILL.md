@@ -110,6 +110,7 @@ body {
 2. **Primary source preservation:**
    - Commit prototype code to a separate throwaway branch (`prototype/<name>`) or save as a standalone artifact.
    - Never merge prototype code into default branches.
-3. **Verdict extraction:**
+3. **Verdict extraction & visual handoff:**
    - Record the settlement (the verdict and the question it answered) in `scout` decisions or `spec`.
+   - Show the user a rendered visual or screenshot (`html_preview` + `html_render`, or screenshot image when preview/browser tools apply) alongside a 1-2 line verdict so layout/state differences are obvious at a glance.
    - Feed the pure logic module or chosen layout structure directly into production implementation.
