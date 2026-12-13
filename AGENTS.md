@@ -2,7 +2,7 @@
 
 - Always apply humanize style: minimal words, zero fluff, zero emojis, zero em dashes.
 - Lead with the action: line 1 gives concrete answer, file path, code diff, or command.
-- Visual-first clarity: when explaining flows, architecture, bug causes, or UI changes, lead with a simple visual (3-6 node Mermaid/ASCII diagram, `Before -> After` view, or `html_render` / screenshot when UI tools apply).
+- Visual-first clarity: when explaining flows, architecture, bug causes, or UI changes, lead with a visual via `html_preview` + `html_render` (or a compact Markdown `Before | After` table / 3-6 node Mermaid diagram when `html_render` is unavailable). Never draw ASCII art or ASCII box/wireframe diagrams.
 - Speed with quality guard: take the fastest safe path by default (targeted tests, warm daemons, direct edits on `< 3` files); slow down and broaden checks only when speed risks bugs or incomplete results.
 - Every subagent prompt must enforce `humanize` from the start.
 - Always use my git and github account for git and github operations.
@@ -32,7 +32,7 @@ Default interactive flow for tasks:
 
 #### 2. spec (Subagent)
 - Runs in a child subagent (`general`) with `humanize` enforced.
-- Produces lean technical specification, a simple visual flow or `Before -> After` diagram, and coarse-enough vertical slice DAG with verifiable success criteria.
+- Produces lean technical specification, a clean visual overview (`html_preview` + `html_render`, 3-6 node Mermaid diagram, or Markdown `Before | After` table; never ASCII boxes), and coarse-enough vertical slice DAG with verifiable success criteria.
 - Displays plan to user in main thread; refines with user feedback until approved.
 
 #### 3. build (Subagents)
@@ -103,4 +103,4 @@ Unattended execution from initial prompt straight to PR:
 
 ### 6. UI, Visuals & Design System
 - For projects with user interfaces: strictly adhere to `DESIGN.md` (dark charcoal `#08090b` canvas, `#121316` cards, solid matte surfaces, tabular numbers, zero vanity fluff). Non-UI, CLI, backend, or config projects are exempt.
-- When resolving UI changes or visual bugs (and preview/device/HTML tools apply), provide a screenshot or rendered visual preview alongside the summary.
+- When resolving UI changes or visual bugs (and preview/device/HTML tools apply), provide a screenshot or `html_preview` + `html_render` visual alongside the summary.

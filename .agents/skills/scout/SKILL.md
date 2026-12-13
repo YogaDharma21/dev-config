@@ -32,8 +32,8 @@ Scout is the mandatory entry point for every task (features, bug fixes, refactor
    - Continue interviewing until all ambiguity, edge cases, and scope boundaries are resolved.
 
 3. **Lock destination & decisions:**
-   - Synthesize agreed points in the main thread with a simple visual first (3-6 node Mermaid/ASCII flow or `Before -> After` comparison):
-     - **Visual Flow:** Compact diagram or `Before -> After` sketch of the chosen design.
+   - Synthesize agreed points in the main thread with a clean visual first (`html_preview` + `html_render`, small 3-6 node Mermaid diagram, or Markdown `Before | After` table; never ASCII boxes):
+     - **Visual Flow:** Rendered HTML visual (`html_preview` + `html_render`) or compact diagram/table of the chosen design.
      - **Destination:** 1-2 sentences on what done looks like.
      - **Decisions Made:** Key choices, domain terms, and trade-offs settled.
      - **Constraints & Out of Scope:** Clear boundaries for this task.

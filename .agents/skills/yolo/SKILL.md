@@ -13,7 +13,7 @@ Execute tasks end-to-end from user prompt to published pull request without paus
 2. **Unattended spec handoff:** Draft the lean technical specification and vertical slice DAG in a subagent, then immediately hand off to build without a confirmation pause.
 3. **Fast-by-default sequential build:** Implement right-sized vertical slices sequentially via child subagents with targeted slice verification, bounded command waits, atomic commits, and quiet main thread reporting.
 4. **Autonomous risk-scoped review:** Inspect changes via review subagent using risk-scoped tests/lint (expanding to full suite only on high-risk seams). Automatically dispatch fix subagents for any blocker findings up to a hard cap of 4 iterations.
-5. **Autonomous launch:** Run light pre-flight checks (skip re-running tests/lint when `HEAD` matches the `review` verified SHA), push semantic branch to remote, publish PR via `.pr_description.md` (UTF-8), and output only the final PR link (plus a simple `Before -> After` or screenshot summary if visual UI changed).
+5. **Autonomous launch:** Run light pre-flight checks (skip re-running tests/lint when `HEAD` matches the `review` verified SHA), push semantic branch to remote, publish PR via `.pr_description.md` (UTF-8), and output only the final PR link (plus an `html_preview` + `html_render` visual or screenshot if visual UI changed; never ASCII boxes).
 6. **Strict halt criteria:** Halt execution and prompt the user only under fatal conditions:
    - Review loop hard cap of 4 iterations exceeded with unresolved blocker findings.
    - A build/test command repeatedly hangs (> 5-10 min stall) even after killing the hung PID and narrowing scope.

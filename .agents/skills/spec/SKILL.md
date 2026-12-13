@@ -19,7 +19,7 @@ The orchestrator delegates the creation and refinement of the spec and slice DAG
      - The settled destination, decisions, and constraints from `scout`.
      - Relevant file paths and interfaces in the repository.
      - Instruction to produce:
-       1. **Visual Overview:** A simple 3-6 node Mermaid/ASCII flow or `Before -> After` diagram showing how data/UI moves.
+       1. **Visual Overview:** A small 3-6 node Mermaid flow, Markdown `Before | After` table, or HTML visual snippet for `html_preview` + `html_render` (never ASCII boxes or ASCII wireframes).
        2. **Lean Technical Specification:** Problem statement, proposed solution, seams & interfaces, risk-scoped testing strategy, and out of scope.
        3. **Vertical Slice DAG:** Right-sized ordered tracer bullets (avoid splitting tightly coupled edits into tiny serial subagents) with explicit dependencies and targeted verification commands.
 
@@ -30,7 +30,7 @@ The orchestrator delegates the creation and refinement of the spec and slice DAG
    # Spec & Slices: [Task / Feature Name]
 
    ## 1. Visual Overview
-   [3-6 node Mermaid/ASCII flow or Before -> After table]
+   [3-6 node Mermaid flow, Markdown Before | After table, or HTML rendered via html_preview + html_render; no ASCII boxes]
 
    ## 2. Technical Specification
    - **Problem:** [1-2 sentences on current state and requirement.]
