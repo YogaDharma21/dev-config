@@ -15,9 +15,10 @@ Scaffold per-repository configuration for the yoga-skills workflow and design sy
 ## Process
 
 ### 1. Explore Environment
-- Run `git remote -v` to detect repository origin and account settings.
-- Check if `AGENTS.md` or `CLAUDE.md` exists at repository root.
+- Check if `AGENTS.md` or `CLAUDE.md` exists at the workspace root.
+- If inside a git repository, run `git remote -v` to detect origin and account settings.
 - Detect whether the project has a frontend or user interface (e.g. web, mobile, UI components).
+- **Empty / non-git fallback:** If the workspace has no `.git` directory or no project files, skip `git remote -v` and proceed directly to step 2 in the current workspace instead of halting.
 
 ### 2. Scaffold AGENTS.md / CLAUDE.md
 - Target file selection:
@@ -27,10 +28,10 @@ Scaffold per-repository configuration for the yoga-skills workflow and design sy
 - Copy or synchronize directives from `reference/AGENTS.md` into the target file.
 
 ### 3. Scaffold DESIGN.md (UI Projects Only)
-- For projects with user interfaces:
-  - Copy `reference/DESIGN.md` to repository root if missing or out of date.
-- For non-UI projects (CLI, backend, configs), skip `DESIGN.md` scaffolding.
+- Detected UI project: copy `reference/DESIGN.md` to root if missing or out of date.
+- Detected non-UI project (CLI, backend, configs): skip `DESIGN.md` scaffolding.
+- **Empty / unclear workspace fallback:** If no project files exist to detect UI presence, ask via the active host's question tool (multi-select enabled where supported, or a concise inline choice) whether to include `DESIGN.md`, with `Include DESIGN.md (Recommended)` as the top option, then scaffold accordingly.
 
 ### 4. Verification
 - Confirm `AGENTS.md` (or `CLAUDE.md`) exists and matches directives.
-- Confirm `DESIGN.md` exists only if the project includes a user interface.
+- Confirm `DESIGN.md` exists only if the project includes a UI or the user selected it.
