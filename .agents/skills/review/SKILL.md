@@ -54,5 +54,5 @@ Review and any necessary fixes run in subagents to keep the main thread clean. A
 
 3. **Pass & transition:**
    - When 0 blocker findings remain:
-     - Orchestrator reports one line: `Review passed: 0 blockers (verified at <SHA>)`.
+     - Orchestrator reports one line: `Review passed: 0 blockers, verified at <SHA>`.
      - Transition immediately to `launch` in a subagent, passing the verified `HEAD` SHA so `launch` skips duplicate full-suite re-runs.

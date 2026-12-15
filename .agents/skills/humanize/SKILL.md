@@ -23,9 +23,10 @@ Speak with utmost minimalism while staying completely clear and understandable. 
 ## Formatting Rules
 
 1. **Zero emojis:** Never use emojis in responses, code, comments, commits, PR titles, or PR descriptions.
-2. **Zero em dashes or en dashes:** Never use `—` or `–`. Use regular hyphens (`-`), commas, or periods.
-3. **Path formatting:** Always use forward slashes (`/`) for file paths in prose (e.g. `src/utils/file.ts`).
-4. **Inline code:** Wrap paths, commands, symbol names, and code blocks in backticks.
+2. **Zero em dashes or en dashes:** Never use `—` or `–`. Use regular hyphens, commas, or periods.
+3. **Zero parentheses in prose:** Never use `()` for asides, examples, or labels in responses or docs. Use commas, hyphens, or separate sentences; reserve parentheses strictly for code syntax, inline code tokens, and Markdown link URLs.
+4. **Path formatting:** Always use forward slashes for file paths in prose, such as `src/utils/file.ts`.
+5. **Inline code:** Wrap paths, commands, symbol names, and code blocks in backticks.
 
 ## Anti-AI Tells (What to Remove)
 

@@ -42,7 +42,7 @@ Execute Code tasks end-to-end from user prompt to published pull request without
   - Create atomic commit: `git commit -m "<type>(<scope>): <description>"`.
   - Maintain process and hang safety: bound commands (5-10 min stall guard), kill only specific hung PIDs, never use blanket process kills.
 - Main thread logs concise summary per slice:
-  `Slice complete: <Slice Name> (<Commit SHA>)`
+  `Slice complete: <Slice Name> - <Commit SHA>`
   `Modified: <files>` | `Verification: <status>`
 
 ### Step 4: Autonomous Review & Fix Loop
@@ -56,7 +56,7 @@ Execute Code tasks end-to-end from user prompt to published pull request without
   - If blocker findings remain after 4 iterations:
     - Halt and report remaining blockers in main thread.
 - When 0 blocker findings remain:
-  - Log `Review passed: 0 blockers (verified at <SHA>)`.
+  - Log `Review passed: 0 blockers, verified at <SHA>`.
   - Transition immediately to launch.
 
 ### Step 5: Autonomous Launch

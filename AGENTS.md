@@ -1,6 +1,6 @@
 ## Core Directives
 
-- **Style:** Always apply `humanize` (minimal words, zero fluff, zero emojis, zero em/en dashes, zero outside attributions).
+- **Style:** Always apply `humanize`: minimal words, zero fluff, zero emojis, zero em/en dashes, zero parentheses in prose, zero outside attributions.
 - **Visuals:** Never draw ASCII art or ASCII box diagrams. Lead explanations, plans, comparisons, and UI reviews with interactive inline HTML via the active host's HTML renderer when available; use compact Markdown tables or short Mermaid only in text-only contexts.
 - **Host-Native Tools:** Resolve questions, exploration, subagents, HTML rendering, browser preview, and PR operations using the active host's native tools (for example T3 Code, Codex, or CLI fallbacks) rather than hardcoded harness names.
 - **Engineering Principles:** Clarify intent before acting, ship minimum code that solves the problem, make surgical edits only, and verify against concrete criteria.

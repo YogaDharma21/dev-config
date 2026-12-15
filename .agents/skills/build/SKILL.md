@@ -37,7 +37,7 @@ Implement task slices from the approved DAG using focused subagents. The primary
    - Instruction to return ONLY a 3-line summary: modified files, verification status, commit SHA + message.
 3. Subagent executes changes, runs tests, commits, and returns summary.
 4. Orchestrator logs a concise summary in the main thread:
-   `Slice complete: <Slice Name> (<Commit SHA>)`
+   `Slice complete: <Slice Name> - <Commit SHA>`
    `Modified: <files>` | `Verification: <status>`
 5. Repeat until all slices in the DAG are complete.
 6. When all slices are done, transition immediately to `review`.
