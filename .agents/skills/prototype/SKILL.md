@@ -104,13 +104,32 @@ body {
 }
 ```
 
+## Live Netlify Publishing
+
+Publish every interactive HTML prototype to Netlify when `netlify` CLI is available and authenticated so the user can test it on any device, and redeploy in place whenever the prototype changes.
+
+1. **Auth check:** Run `netlify status` first. If `netlify` CLI is missing or unauthenticated, report the missing setup and fall back to local HTML + inline host render without bypassing auth.
+2. **Isolated publish directory:** Place the deployable files with `index.html` at the root of an isolated publish directory outside the main repo root, such as the session scratch/artifact folder or a dedicated subfolder on `prototype/<name>`. Never run `netlify link` at the main repository root so production project configs stay untouched.
+3. **First publish, create site once:**
+   ```bash
+   netlify deploy --prod --no-build --dir "<proto-dir>" --site-name "proto-<slug>" --json
+   ```
+   - If the global subdomain `proto-<slug>` is taken, append a short random suffix and retry once.
+   - Save the returned `site_id` and `ssl_url` in `<proto-dir>/.netlify-prototype.json` and note the `site_id` in the session summary.
+4. **Prototype updates, same live URL:**
+   - Update `index.html` and assets in `<proto-dir>`, then redeploy to the stored `site_id`:
+   ```bash
+   netlify deploy --prod --no-build --dir "<proto-dir>" --site "<site_id>" --message "Update prototype <name>" --json
+   ```
+   - The existing `https://<site>.netlify.app` URL updates in place across all devices.
+
 ## Prototype Discipline
 
 1. **Throwaway code:** No unit tests, no persistence, no defensive abstractions, no database bindings.
 2. **Primary source preservation:**
-   - Commit prototype code to a separate throwaway branch (`prototype/<name>`) or save as a standalone artifact.
-   - Never merge prototype code into default branches.
+   - Commit prototype code to a separate throwaway branch `prototype/<name>` or save as a standalone artifact.
+   - Never merge prototype code or `.netlify-prototype.json` into default branches.
 3. **Verdict extraction & visual handoff:**
-   - Record the settlement (the verdict and the question it answered) in `scout` decisions or `spec`.
-   - Show the user an interactive HTML render or screenshot via the active host's HTML/preview tools (for example T3 Code's `html_preview` + `html_render`, or browser preview/file path in other hosts) alongside a 1-2 line verdict so layout or state differences are obvious at a glance.
+   - Record the settlement in `scout` decisions or `spec`.
+   - Show the user an interactive HTML render via the active host's HTML/preview tools alongside the live Netlify URL when published and a 1-2 line verdict so layout or state differences are obvious at a glance.
    - Feed the pure logic module or chosen layout structure directly into production implementation.
