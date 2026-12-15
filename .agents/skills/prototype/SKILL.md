@@ -112,5 +112,5 @@ body {
    - Never merge prototype code into default branches.
 3. **Verdict extraction & visual handoff:**
    - Record the settlement (the verdict and the question it answered) in `scout` decisions or `spec`.
-   - Show the user a rendered visual or screenshot (`html_preview` + `html_render`, or screenshot image when preview/browser tools apply) alongside a 1-2 line verdict so layout/state differences are obvious at a glance.
+   - Show the user an interactive HTML render or screenshot via the active host's HTML/preview tools (for example T3 Code's `html_preview` + `html_render`, or browser preview/file path in other hosts) alongside a 1-2 line verdict so layout or state differences are obvious at a glance.
    - Feed the pure logic module or chosen layout structure directly into production implementation.

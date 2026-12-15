@@ -46,7 +46,7 @@ Review and any necessary fixes run in subagents to keep the main thread clean. A
    - Track iteration count (`loop_count = 1..4`) and failure seam signature.
    - **Debug spiral circuit breaker:** If 3 consecutive iterations fail on the identical failure seam (same test assertion, stack trace, or compiler error), stop autonomous patching immediately. Do not burn remaining iterations. Isolate the invalid architectural assumption and report the blocker directly to the user in the main thread for guidance.
    - If blocker findings exist, `loop_count < 4`, and the failure seam is not in a debug spiral:
-     - Dispatch a `general` subagent to apply the targeted surgical fix, run verification tests, and make an atomic fix commit.
+     - Dispatch a child subagent via the host's delegation tool to apply the targeted surgical fix, run verification tests, and make an atomic fix commit.
      - Increment `loop_count` and re-run review subagent.
    - If blocker findings remain after 4 iterations:
      - Stop the loop to prevent runaway execution.

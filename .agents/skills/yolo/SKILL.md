@@ -5,7 +5,7 @@ description: "Autonomous end-to-end execution from initial prompt to PR with zer
 
 # YOLO (Autonomous End-to-End Pipeline)
 
-Execute tasks end-to-end from user prompt to published pull request without pausing for confirmation or asking interactive questions. Always enforce humanize style: minimal words, zero fluff, zero emojis, zero em dashes.
+Execute Code tasks end-to-end from user prompt to published pull request without pausing for confirmation or asking interactive questions. Always enforce `humanize` style: minimal words, zero fluff, zero emojis, zero em/en dashes, zero ASCII diagrams. Resolve subagents, HTML rendering, and PR operations using the active host's native tools first.
 
 ## Core Rules
 
@@ -13,7 +13,7 @@ Execute tasks end-to-end from user prompt to published pull request without paus
 2. **Unattended spec handoff:** Draft the lean technical specification and vertical slice DAG in a subagent, then immediately hand off to build without a confirmation pause.
 3. **Fast-by-default sequential build:** Implement right-sized vertical slices sequentially via child subagents with targeted slice verification, bounded command waits, atomic commits, and quiet main thread reporting.
 4. **Autonomous risk-scoped review:** Inspect changes via review subagent using risk-scoped tests/lint (expanding to full suite only on high-risk seams). Automatically dispatch fix subagents for any blocker findings up to a hard cap of 4 iterations.
-5. **Autonomous launch:** Run light pre-flight checks (skip re-running tests/lint when `HEAD` matches the `review` verified SHA), push semantic branch to remote, publish PR via `.pr_description.md` (UTF-8), and output only the final PR link (plus an `html_preview` + `html_render` visual or screenshot if visual UI changed; never ASCII boxes).
+5. **Autonomous launch:** Run light pre-flight checks (skip re-running tests/lint when `HEAD` matches the `review` verified SHA), push semantic branch to remote, publish PR via host PR tools or `.pr_description.md` (UTF-8) + `gh`, and output only the final PR link (plus an interactive HTML visual via the host HTML renderer or screenshot if visual UI changed; never ASCII boxes).
 6. **Strict halt criteria:** Halt execution and prompt the user only under fatal conditions:
    - Review loop hard cap of 4 iterations exceeded with unresolved blocker findings.
    - A build/test command repeatedly hangs (> 5-10 min stall) even after killing the hung PID and narrowing scope.
@@ -51,7 +51,7 @@ Execute tasks end-to-end from user prompt to published pull request without paus
 - Loop guard (hard cap: 4 iterations) & Debug Spiral Guard:
   - If 3 consecutive iterations fail on the identical failure seam, halt immediately, isolate the flawed assumption, and report to the user.
   - If blocker findings exist, iteration count < 4, and not in a debug spiral:
-    - Dispatch general subagent to apply targeted surgical fix, run targeted verification tests, and make atomic fix commit.
+    - Dispatch a child subagent via the host's delegation tool to apply targeted surgical fix, run targeted verification tests, and make atomic fix commit.
     - Increment iteration count and re-run review subagent.
   - If blocker findings remain after 4 iterations:
     - Halt and report remaining blockers in main thread.

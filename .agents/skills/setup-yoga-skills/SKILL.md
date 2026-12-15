@@ -1,6 +1,6 @@
 ---
 name: setup-yoga-skills
-description: "Configure repository for yoga-skills suite. Sets up lightweight and 5-step lifecycles, humanize style, PR standards, and DESIGN.md."
+description: "Configure repository for yoga-skills suite. Sets up 2-lane task routing, skill directory, humanize style, PR standards, and DESIGN.md."
 ---
 
 # Setup Yoga Skills

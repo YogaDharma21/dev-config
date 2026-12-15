@@ -213,13 +213,6 @@ Clean vertical rhythm with centered max-width containers (`max-w-md`, `max-w-2xl
 - Headings: Geist/Inter 500/600. All numbers and timers: tabular-nums with tight tracking.
 - Radii: outer cards 24px, inner cards 16px, buttons 12px, inputs 10px, pills 9999px.
 
-## Similar Brands
-
-- **Linear:** Charcoal canvas, solid matte surfaces, muted mineral accents, tight tracking
-- **Raycast:** High information density, dark charcoal foundations, tabular data alignments
-- **Vercel:** Clean utilitarian typography, hairline 1px borders, subtle monochrome hierarchy
-- **Cron / Notion Calendar:** Tabular figures, focused minimalist scheduling, mineral categorization
-
 ## Quick Start
 
 ### CSS Custom Properties

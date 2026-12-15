@@ -1,60 +1,66 @@
 ---
 name: spec
-description: "Combine technical specification and vertical slice DAG planning. Runs in a subagent, refines with user feedback, and hands off to build."
+description: "Combine technical specification and vertical slice DAG planning (or structured General plans). Runs in a subagent, refines with user feedback, and hands off."
 ---
 
-# Spec (Spec & Slices)
+# Spec
 
-Synthesize agreed requirements from `scout` into a lean technical specification and an actionable DAG of vertical task slices.
+Synthesize settled decisions from `scout` into either a lean technical specification and vertical slice DAG (Code tasks) or a structured action/decision plan (General tasks).
 
 ## Execution Model
 
-The orchestrator delegates the creation and refinement of the spec and slice DAG to a child subagent (`subagent` tool with `agent: "general"`). The primary thread only displays the resulting plan and collects user feedback.
+The orchestrator delegates spec drafting and refinement to a child subagent using the active host's native delegation tool (for example `invoke_subagent`, `delegate_task`, `spawn_agent`, or `Agent`; run directly only if the host lacks subagents). The primary thread displays the plan, renders the interactive visual, and collects user feedback.
 
 ## Process
 
 1. **Dispatch subagent:**
-   - The orchestrator dispatches a `general` subagent with:
-     - Enforce `humanize` style: minimal words, zero fluff, zero emojis, zero em dashes.
-     - The settled destination, decisions, and constraints from `scout`.
-     - Relevant file paths and interfaces in the repository.
-     - Instruction to produce:
-       1. **Visual Overview:** A small 3-6 node Mermaid flow, Markdown `Before | After` table, or HTML visual snippet for `html_preview` + `html_render` (never ASCII boxes or ASCII wireframes).
-       2. **Lean Technical Specification:** Problem statement, proposed solution, seams & interfaces, risk-scoped testing strategy, and out of scope.
-       3. **Vertical Slice DAG:** Right-sized ordered tracer bullets (avoid splitting tightly coupled edits into tiny serial subagents) with explicit dependencies and targeted verification commands.
+   - Enforce `humanize` style: minimal words, zero fluff, zero emojis, zero em/en dashes, zero ASCII diagrams.
+   - Pass settled destination, decisions, constraints, and relevant context/files from `scout`.
+   - Specify task lane:
+     - **Code Mode:** Produce an interactive HTML visual overview (or structured data for the host's HTML renderer), a lean technical specification (problem, seams, risk-scoped verification, out of scope), and a right-sized vertical slice DAG with targeted verification commands.
+     - **General Mode:** Produce an interactive HTML visual overview (comparison, decision matrix, or phased plan), structured deliverables, criteria, and out of scope. Omit git branches, code slices, and test commands.
 
 2. **Subagent output format:**
-   The subagent returns a consolidated document:
 
-   ```markdown
-   # Spec & Slices: [Task / Feature Name]
+   - **Code Mode:**
+     ```markdown
+     # Spec & Slices: [Task / Feature Name]
 
-   ## 1. Visual Overview
-   [3-6 node Mermaid flow, Markdown Before | After table, or HTML rendered via html_preview + html_render; no ASCII boxes]
+     ## 1. Visual Overview
+     [Interactive HTML via host HTML renderer when available; else Markdown table or 3-6 node Mermaid; never ASCII]
 
-   ## 2. Technical Specification
-   - **Problem:** [1-2 sentences on current state and requirement.]
-   - **Solution & Seams:** [Module seams, data flow, interface contracts.]
-   - **Verification Seam:** [Fast targeted check; note if high-risk seam requires broader run.]
-   - **Out of Scope:** [Explicit exclusions.]
+     ## 2. Technical Specification
+     - **Problem:** [1-2 sentences on current state and requirement.]
+     - **Solution & Seams:** [Module seams, data flow, interface contracts.]
+     - **Verification Seam:** [Fast targeted check; note if high-risk seam requires broader run.]
+     - **Out of Scope:** [Explicit exclusions.]
 
-   ## 3. Vertical Slices DAG
-   - **Slice 1: [Title]**
-     - Blocked By: None
-     - Delivers: [Verifiable end-to-end behavior enabled by this slice.]
-     - Verification: [Targeted test/lint command.]
-   - **Slice 2: [Title]**
-     - Blocked By: Slice 1
-     - Delivers: [...]
-     - Verification: [...]
-   ```
+     ## 3. Vertical Slices DAG
+     - **Slice 1: [Title]**
+       - Blocked By: None
+       - Delivers: [Verifiable end-to-end behavior enabled by this slice.]
+       - Verification: [Targeted test/lint command.]
+     ```
+
+   - **General Mode:**
+     ```markdown
+     # Plan: [Topic / Goal]
+
+     ## 1. Visual Overview
+     [Interactive HTML via host HTML renderer when available; else Markdown table or 3-6 node Mermaid; never ASCII]
+
+     ## 2. Plan & Criteria
+     - **Goal:** [1-2 sentences on target outcome.]
+     - **Deliverables / Steps:** [Ordered milestones with concrete outputs.]
+     - **Trade-offs & Assumptions:** [Key choices made.]
+     - **Out of Scope:** [Explicit exclusions.]
+     ```
 
 3. **User confirmation & refinement:**
-   - The orchestrator presents the drafted spec and slice DAG in the main thread.
-   - The orchestrator asks the user if any changes or refinements are needed (using the `ask_question` tool with `is_multi_select: true`, capped at 5 options, or a concise prompt).
-   - Always allow the user to select multiple items or provide custom thoughts.
-   - If user requests changes, dispatch the subagent to update the spec and slices.
-   - Repeat until the user approves the plan.
+   - Present the interactive HTML visual and plan summary in the main thread.
+   - Ask for approval or changes using the host's question tool (multi-select enabled, capped at 5 options) or a concise inline prompt.
+   - If changes are requested, dispatch the subagent to revise and repeat until approved.
 
 4. **Handoff:**
-   - Once approved, transition directly to `build`.
+   - **Code Mode:** Transition directly to `build`.
+   - **General Mode:** Execute or deliver the final output directly using `humanize` and interactive HTML visuals.

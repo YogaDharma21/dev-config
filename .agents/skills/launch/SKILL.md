@@ -9,7 +9,7 @@ Package and deliver completed work. Launch runs in a subagent immediately after 
 
 ## Execution Model
 
-The orchestrator dispatches a child subagent (`agent: "general"`) with `humanize` enforced to perform all pre-flight checks, push to remote, and manage the GitHub PR.
+The orchestrator dispatches a child subagent via the active host's native delegation tool with `humanize` enforced to perform all pre-flight checks, push to remote, and manage the GitHub PR.
 
 ## Subagent Process
 
@@ -25,31 +25,31 @@ The orchestrator dispatches a child subagent (`agent: "general"`) with `humanize
    git push -u origin HEAD
    ```
 
-3. **Prepare PR description:**
-   - Follow standard PR format:
-     - `## Overview`: 1-2 concise sentences.
-     - `## Key Changes`: Bulleted architectural and behavioral changes.
-     - `## Verification`: Exact tests run and results.
-     - `## Notes`: Optional operational notes or trade-offs.
-   - Zero emojis, zero em dashes.
-   - Write content to `.pr_description.md` (UTF-8) to avoid PowerShell escaping errors.
+3. **Create or update PR (host-native first, `gh` CLI fallback):**
+   - When the host provides native PR tools (for example `pull_request_*`), use them first and link the PR if required by the host.
+   - Otherwise use GitHub CLI:
+     - Follow standard PR format:
+       - `## Overview`: 1-2 concise sentences.
+       - `## Key Changes`: Bulleted architectural and behavioral changes.
+       - `## Verification`: Exact tests run and results.
+       - `## Notes`: Optional operational notes or trade-offs.
+     - Zero emojis, zero em dashes.
+     - Write content to `.pr_description.md` (UTF-8) to avoid PowerShell escaping errors.
+     - Check if PR exists:
+       ```bash
+       gh pr view --json url,number
+       ```
+     - If no PR exists:
+       ```bash
+       gh pr create --title "<Title>" --body-file .pr_description.md
+       ```
+     - If PR already exists:
+       ```bash
+       gh pr edit --title "<Title>" --body-file .pr_description.md
+       ```
+     - Remove `.pr_description.md`.
 
-4. **Create or update PR:**
-   - Check if PR exists:
-     ```bash
-     gh pr view --json url,number
-     ```
-   - If no PR exists:
-     ```bash
-     gh pr create --title "<Title>" --body-file .pr_description.md
-     ```
-   - If PR already exists:
-     ```bash
-     gh pr edit --title "<Title>" --body-file .pr_description.md
-     ```
-
-5. **Clean up & return:**
-   - Remove `.pr_description.md`.
+4. **Return:**
    - Return only the resulting PR URL.
 
 ## Main Thread Output

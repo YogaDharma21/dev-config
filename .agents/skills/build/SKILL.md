@@ -9,7 +9,7 @@ Implement task slices from the approved DAG using focused subagents. The primary
 
 ## Core Rules
 
-1. **Subagent isolation:** Every slice is implemented in a fresh child subagent (`subagent` tool with `agent: "general"`).
+1. **Subagent isolation:** Implement each slice in a fresh child subagent using the active host's native delegation tool (for example `invoke_subagent`, `delegate_task`, `spawn_agent`, or `Agent`; run directly only if the host lacks subagents).
 2. **Concise main thread reporting:** Never dump full test outputs, diffs, or build logs into the main thread. Log a concise 2-3 line summary when each slice finishes (slice name, commit SHA, modified files, verification status).
 3. **Work the frontier:** Implement one unblocked slice at a time. Complete, verify, and commit before taking the next. Combine tightly coupled edits on the same seam instead of spawning tiny serial subagents.
 4. **Speed with quality guard:** Run the fastest verification that proves the slice works:
@@ -28,7 +28,7 @@ Implement task slices from the approved DAG using focused subagents. The primary
 ## Orchestrator Loop
 
 1. Select the next unblocked slice from the DAG.
-2. Dispatch a `general` subagent with:
+2. Dispatch a child subagent via the host's delegation tool with:
    - Enforce `humanize` style: minimal words, zero fluff, zero emojis, zero em dashes.
    - Slice goal, acceptance criteria, and target files.
    - Targeted verification command (scoped to changed files/modules; no `--rerun-tasks` or full-repo suites unless required).

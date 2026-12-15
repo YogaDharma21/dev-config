@@ -1,42 +1,35 @@
 ---
 name: scout
-description: "Interview the user to lock destination, domain concepts, and architectural decisions before planning. Inspired by grill-with-docs and wayfinder."
+description: "Interview the user to lock destination, domain concepts, and key decisions before planning."
 ---
 
 # Scout
 
-Scout is the mandatory entry point for every task (features, bug fixes, refactors, and chores). It establishes shared understanding between user and agent before any spec is drafted or code is written.
+Scout establishes shared understanding between user and agent before any plan is drafted or work begins. It is mandatory for all Code tasks and optional for General (non-code) tasks that are ambiguous or multi-step.
 
 ## Core Principles
 
-1. **Read before asking:** Inspect the codebase first. Never ask the user questions that existing code or configuration can answer directly.
-2. **Interactive interview:** Use the `ask_question` tool to probe requirements, constraints, trade-offs, and edge cases.
-3. **Structured choices:** Provide clear multiple-choice options with descriptions (maximum 5 options). Place the recommended option first appended with `(Recommended)`.
-4. **Always allow multi-selection:** Set `is_multi_select: true` so the user is never locked into single-select radio buttons and can choose multiple paths.
-5. **No redundant custom option:** Do not add a manual 'Custom' or 'Other' option to the choices; the UI modal provides a default write-in input.
-6. **Focused rounds:** Ask 1-3 high-signal questions per turn. Avoid question walls and decision fatigue.
-7. **Decide, don't build:** Lock the destination and key decisions. Do not write production code or create full task DAGs here.
-8. **Subagent exploration:** For deep codebase tracing or external documentation research during scouting, dispatch an `explore` subagent to keep the main thread clean.
+1. **Inspect before asking:** For Code tasks, read relevant files, dependencies, and git history first; never ask what the codebase already answers. For General tasks, gather any local context or references first and skip repo/git checks when none apply.
+2. **Host-native interview:** Use the active host's structured question tool when available (for example `ask_question` with `is_multi_select: true`, maximum 5 options, `(Recommended)` on the top choice, and no manual 'Custom' or 'Other' option). In hosts without a question modal (such as CLI environments), present 1-3 concise numbered questions with multi-choice options inline.
+3. **Focused rounds:** Ask 1-3 high-signal questions per turn. Avoid question walls and decision fatigue.
+4. **Decide, don't build:** Lock the destination and key decisions. Do not write production code or draft full plans here.
+5. **Host-native discovery:** For deep codebase tracing or broad research during scouting, dispatch the host's read-only/research subagent (when available) to keep the main thread clean.
 
 ## Interview Process
 
 1. **Inspect context:**
-   - Scan relevant files, dependencies, and git history in the workspace.
-   - Formulate specific, non-obvious questions on user intent, boundary conditions, and trade-offs.
+   - Code tasks: scan relevant files, interfaces, and git state.
+   - General tasks: clarify domain, audience, format, and success criteria.
+   - Formulate specific, non-obvious questions on intent, boundary conditions, and trade-offs.
 
-2. **Conduct the interview (`ask_question` tool):**
-   - Call the `ask_question` tool with:
-     - `question`: Precise question providing necessary technical context.
-     - `options`: Curated choices (maximum 5 items) with `(Recommended)` on the top choice. Do not add manual 'Custom' or 'Other' options.
-     - `is_multi_select`: `true` to ensure the user can select multiple options.
-   - Continue interviewing until all ambiguity, edge cases, and scope boundaries are resolved.
+2. **Conduct the interview:**
+   - Probe requirements, constraints, and scope boundaries until ambiguity is resolved.
 
 3. **Lock destination & decisions:**
-   - Synthesize agreed points in the main thread with a clean visual first (`html_preview` + `html_render`, small 3-6 node Mermaid diagram, or Markdown `Before | After` table; never ASCII boxes):
-     - **Visual Flow:** Rendered HTML visual (`html_preview` + `html_render`) or compact diagram/table of the chosen design.
+   - Lead with an interactive HTML visual via the active host's HTML renderer when supported (falling back to a compact Markdown table or 3-6 node Mermaid flow in text-only hosts; never ASCII boxes), then state concisely:
      - **Destination:** 1-2 sentences on what done looks like.
      - **Decisions Made:** Key choices, domain terms, and trade-offs settled.
      - **Constraints & Out of Scope:** Clear boundaries for this task.
 
 4. **Handoff:**
-   - Transition immediately to `spec` (executed in a subagent).
+   - Transition to `spec` (Code Slice DAG for repo work, or General Plan for non-code work).
