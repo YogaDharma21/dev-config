@@ -1,46 +1,43 @@
 ---
 name: build
-description: "Incrementally implement tasks from the frontier DAG using test-first verification and atomic commits."
+description: "Implement vertical slices sequentially via subagents with atomic commits and quiet main-thread reporting."
 ---
 
 # Build
 
-Implement the task graph incrementally using the Matt Pocock `implement-spec` subagent pattern. The primary thread acts strictly as an **Orchestrator**, maintaining a clean conversation state while delegating slice implementation to focused subagents.
+Implement task slices from the approved DAG using focused subagents. The primary thread coordinates quietly and never prints noisy command outputs, compilation logs, or test traces.
 
 ## Core Rules
 
-1. **Clean thread orchestration:** The main thread coordinates; it never runs repetitive build/lint/test trial-and-error loops directly. Implementation of each slice belongs to a child subagent (`subagent` tool with `agent: "general"`).
-2. **Work the frontier:** Select one open, unblocked slice from the task graph at a time.
-3. **Never batch-deliver:** Complete, verify, and atomically commit one slice before starting the next.
-4. **Isolated execution:** Each subagent operates on a single slice: writes minimal tests, implements minimal code, runs checks, and creates an atomic commit.
-5. **Process safety:** Every subagent brief must inherit the runtime invariant: never kill generic process names (`node`, `pnpm`), never touch port 20128 (9router), target only specific PIDs.
-6. **Semantic branch names:** Stay on the active semantic kebab-case branch (`feat/*`, `fix/*`, `chore/*`, `refactor/*`, `docs/*`, `test/*`).
-7. **Clean seams:** Keep changes localized to planned module seams. Do not refactor unrelated code.
+1. **Subagent isolation:** Implement each slice in a fresh child subagent using the active host's native delegation tool (for example `invoke_subagent`, `delegate_task`, `spawn_agent`, or `Agent`; run directly only if the host lacks subagents).
+2. **Concise main thread reporting:** Never dump full test outputs, diffs, or build logs into the main thread. Log a concise 2-3 line summary when each slice finishes (slice name, commit SHA, modified files, verification status).
+3. **Work the frontier:** Implement unblocked slices one at a time, or dispatch disjoint unblocked slices touching separate files and seams in one parallel wave when safe. Verify and commit each slice atomically before starting dependent slices. Combine tightly coupled edits on the same seam instead of spawning tiny serial subagents.
+4. **Speed with quality guard:** Run the fastest verification that proves the slice works:
+   - Scope compile, unit tests, and formatter checks strictly to touched files/modules.
+   - Never pass `--rerun-tasks`, `--no-daemon`, or run repo-wide `check` / full lint suites per slice unless a shared core seam requires it or the daemon is broken.
+   - Slow down and widen checks only when speed risks missed regressions (shared state, navigation, DB/migrations, concurrency, or public API contracts).
+5. **Minimal implementation and fresh proof:** Write only the code and tests needed for the slice. Never claim a slice passes from memory; each subagent must run its targeted verification command after its final edit and observe fresh passing output before committing.
+6. **Atomic commits:** Each slice produces exactly one atomic commit:
+   `git commit -m "<type>(<scope>): <what this slice enables>"`
+   Zero emojis, zero em dashes.
+7. **Process & hang safety:** Every subagent brief must enforce runtime safety:
+   - Never run blanket process kills (`Stop-Process -Name node`, `pkill node`). Kill only specific hung PIDs.
+   - Bound every build/test command: if silent or stalled (> 5-10 min with no progress), inspect running processes/locks, kill only the hung PID, recover lock or narrow scope, or halt and report.
+8. **Semantic branch:** Stay on the active semantic kebab-case branch (`feat/*`, `fix/*`, `chore/*`, `refactor/*`, `test/*`, `docs/*`).
 
-## Step-by-Step Flow (Orchestrator Loop)
+## Orchestrator Loop
 
-1. Review active spec and open task slices from conversation context.
-2. Pick the next unblocked slice on the frontier.
-3. Announce the active slice in one line:
-   `Starting slice: <Slice Name>`
-4. Dispatch the slice to a subagent using the `subagent` tool:
-   - `agent`: `"general"`
-   - `description`: 3-5 word concise task title (e.g. `Implement task duration utils`)
-   - `prompt`: Self-contained brief containing:
-     - Target slice requirements and acceptance criteria.
-     - Files to inspect and modify.
-     - Test seam and verification command to run.
-     - Atomic commit instruction:
-       ```bash
-       git add <modified-files>
-       git commit -m "<type>(<scope>): <what this slice enables>"
-       ```
-       Zero emojis, zero em dashes.
-     - Process safety rule: never run `Stop-Process -Name node` or touch port 20128; kill only specific PIDs if a command hangs.
-     - Output contract: return ONLY a concise 3-line summary: files modified, verification status, commit SHA and message.
-5. Receive the subagent's completion summary.
-6. Verify the commit on the branch (`git log -n 1 --oneline`).
-7. Report completion to the user in 1-2 lines:
-   `Slice complete: <Slice Name> (<Commit SHA>)`
-8. If unblocked slices remain on the frontier, repeat from step 2.
-9. When all slices are complete, invoke `review` to inspect the full branch before merge.
+1. Select the next unblocked slice from the DAG.
+2. Dispatch a child subagent via the host's delegation tool with:
+   - Enforce `humanize` style: minimal words, zero fluff, zero emojis, zero em dashes.
+   - Slice goal, acceptance criteria, and target files.
+   - Targeted verification command (scoped to changed files/modules; no `--rerun-tasks` or full-repo suites unless required).
+   - Atomic commit command.
+   - Process and hang safety rules (5-10 min stall guard, kill only specific hung PID).
+   - Instruction to return ONLY a 3-line summary: modified files, verification status, commit SHA + message.
+3. Subagent executes changes, runs tests, commits, and returns summary.
+4. Orchestrator logs a concise summary in the main thread:
+   `Slice complete: <Slice Name> - <Commit SHA>`
+   `Modified: <files>` | `Verification: <status>`
+5. Repeat until all slices in the DAG are complete.
+6. When all slices are done, transition immediately to `review`.

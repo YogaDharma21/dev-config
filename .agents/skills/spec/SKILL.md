@@ -1,44 +1,68 @@
 ---
 name: spec
-description: "Turn discussion and requirements into a lean technical specification with explicit test seams and acceptance criteria."
+description: "Combine technical specification and vertical slice DAG planning (or structured General plans). Runs in a subagent, refines with user feedback, and hands off."
 ---
 
 # Spec
 
-Synthesize requirements and codebase exploration into a concise technical specification. Skip verbose user stories; focus on architectural boundaries, seams, and verifiable behavior.
+Synthesize settled decisions from `scout` into either a lean technical specification and vertical slice DAG (Code tasks) or a structured action/decision plan (General tasks).
+
+## Execution Model
+
+The orchestrator delegates spec drafting and refinement to a child subagent using the active host's native delegation tool (for example `invoke_subagent`, `delegate_task`, `spawn_agent`, or `Agent`; run directly only if the host lacks subagents). The primary thread displays the plan, renders the interactive visual, and collects user feedback.
 
 ## Process
 
-1. **Explore codebase:** Inspect existing files, module interfaces, and project conventions in the relevant area.
-2. **Identify test seams:** Locate the highest existing seam where behavior can be validated without mocking internal details. Propose new seams only when no clean integration point exists.
-3. **Draft the specification:** Use the template below.
-4. **Confirm with user:** Present the proposed seams and scope boundaries before publishing or proceeding.
+1. **Dispatch subagent:**
+   - Enforce `humanize` style: minimal words, zero fluff, zero emojis, zero em/en dashes, zero ASCII diagrams.
+   - Pass settled destination, decisions, constraints, and relevant context/files from `scout`.
+   - For multi-slice or high-risk epics, save sharded slice context and `.agents/state.md` so each `build` subagent loads only its active slice instead of a monolithic plan.
+   - When touching auth, migrations, concurrency, or shared UI state, run a brief multi-perspective risk check across architecture, security, and UX edge cases inside the spec subagent.
+   - Specify task lane:
+     - **Code Mode:** Produce an interactive HTML visual overview (or structured data for the host's HTML renderer), a lean technical specification (problem, seams, risk-scoped verification, out of scope), and a right-sized vertical slice DAG with targeted verification commands.
+     - **General Mode:** Produce an interactive HTML visual overview (comparison, decision matrix, or phased plan), structured deliverables, criteria, and out of scope. Omit git branches, code slices, and test commands.
 
-## Spec Template
+2. **Subagent output format:**
 
-```markdown
-# Spec: [Feature / Initiative Name]
+   - **Code Mode:**
+     ```markdown
+     # Spec & Slices: [Task / Feature Name]
 
-## Problem Statement
-[Concise description of the user problem and current limitations.]
+     ## 1. Visual Overview
+     [Interactive HTML via host HTML renderer when available; else Markdown table or 3-6 node Mermaid; never ASCII]
 
-## Proposed Solution
-[High-level solution design from the consumer perspective.]
+     ## 2. Technical Specification
+     - **Problem:** [1-2 sentences on current state and requirement.]
+     - **Solution & Seams:** [Module seams, data flow, interface contracts.]
+     - **Verification Seam:** [Fast targeted check; note if high-risk seam requires broader run.]
+     - **Out of Scope:** [Explicit exclusions.]
 
-## Architecture & Seams
-- **Integration Points:** [Existing or new module seams being touched.]
-- **Data Flow:** [Control flow and state transitions across the seam.]
+     ## 3. Vertical Slices DAG
+     - **Slice 1: [Title]**
+       - Blocked By: None
+       - Delivers: [Verifiable end-to-end behavior enabled by this slice.]
+       - Verification: [Targeted test/lint command.]
+     ```
 
-## API & Interface Contracts
-[Interface definitions, schemas, or function signatures.]
+   - **General Mode:**
+     ```markdown
+     # Plan: [Topic / Goal]
 
-## Testing Strategy & Acceptance Criteria
-- [Criteria 1: Expected behavior on valid inputs.]
-- [Criteria 2: Handling of edge cases and error states.]
-- [Seam verification: How external behavior will be asserted.]
+     ## 1. Visual Overview
+     [Interactive HTML via host HTML renderer when available; else Markdown table or 3-6 node Mermaid; never ASCII]
 
-## Out of Scope
-[Explicit list of deferred work or adjacent areas intentionally not touched.]
-```
+     ## 2. Plan & Criteria
+     - **Goal:** [1-2 sentences on target outcome.]
+     - **Deliverables / Steps:** [Ordered milestones with concrete outputs.]
+     - **Trade-offs & Assumptions:** [Key choices made.]
+     - **Out of Scope:** [Explicit exclusions.]
+     ```
 
-5. Present the spec directly to the user for confirmation. Save to `.scratch/<initiative>/spec.md` only if persistent notes are desired.
+3. **User confirmation & refinement:**
+   - Present the interactive HTML visual and plan summary in the main thread.
+   - Ask for approval or changes using the host's question tool (multi-select enabled, capped at 5 options) or a concise inline prompt.
+   - If changes are requested, dispatch the subagent to revise and repeat until approved.
+
+4. **Handoff:**
+   - **Code Mode:** Transition directly to `build`.
+   - **General Mode:** Execute or deliver the final output directly using `humanize` and interactive HTML visuals.

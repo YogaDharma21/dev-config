@@ -1,99 +1,41 @@
 ---
 name: setup-yoga-skills
-description: "Configure repository for yoga-skills suite. Wires always-on humanize, command-center lifecycle, clean semantic branch rules, PR standards, and DESIGN.md into repository root."
+description: "Configure repository for yoga-skills suite. Sets up 2-lane task routing, skill directory, humanize style, PR standards, and DESIGN.md."
 ---
 
 # Setup Yoga Skills
 
 Scaffold per-repository configuration for the yoga-skills workflow and design system. Run once when setting up a repository.
 
+## Execution Model
+
+Run workspace inspection and file scaffolding inside a child subagent using the host's native delegation tool with `humanize` enforced, keeping the main thread limited to the final scaffold summary or empty-workspace confirmation.
+
 ## What It Configures
 
-1. **Agent Instructions:** Updates `AGENTS.md` (or `CLAUDE.md` if already present; never creates both, never touches `README.md`).
-2. **Environment Baseline:** Detects repository git remote and account configuration.
-3. **Design System:** Scaffolds or updates `DESIGN.md` at repository root with complete dark-first styling tokens, fonts, and component blueprints.
+1. **Agent Instructions:** Scaffolds or updates `AGENTS.md` (or `CLAUDE.md` if already present; never creates both, never touches `README.md`).
+2. **Design System:** Scaffolds `DESIGN.md` for repositories containing user interfaces. Non-UI projects are exempt.
 
 ## Process
 
 ### 1. Explore Environment
-- Run `git remote -v` to detect repository origin.
-- Check if `AGENTS.md` or `CLAUDE.md` exists at repository root.
-- Check if `DESIGN.md` exists at repository root.
+- Check if `AGENTS.md` or `CLAUDE.md` exists at the workspace root.
+- If inside a git repository, run `git remote -v` to detect origin and account settings.
+- Detect whether the project has a frontend or user interface (e.g. web, mobile, UI components).
+- **Empty / non-git fallback:** If the workspace has no `.git` directory or no project files, skip `git remote -v` and proceed directly to step 2 in the current workspace instead of halting.
 
-### 2. Update AGENTS.md / CLAUDE.md
-Target file selection:
-- If `CLAUDE.md` exists: edit `CLAUDE.md`.
-- Else: create or edit `AGENTS.md`.
-- Never modify `README.md`.
+### 2. Scaffold AGENTS.md / CLAUDE.md
+- Target file selection:
+  - If `CLAUDE.md` exists: update `CLAUDE.md`.
+  - Else: create or update `AGENTS.md`.
+  - Never modify `README.md`.
+- Copy or synchronize directives from `reference/AGENTS.md` into the target file.
 
-Write or ensure the following configuration is present:
-
-```markdown
-Yoo.... I am yoga and we will work together let's understand each other
-I Like minimalist thing so i really love making things in clean and simple way
-I hate a lot of text and hate emojis so i prefer to use simple words when talking
-
-## Core Directives
-
-- On every user prompt, always execute this sequence before anything else:
-  1. Call skill tool with ID `command-center` first to inspect intent and route through the yoga-skills lifecycle.
-  2. Call skill tool with ID `humanize` immediately after `command-center`.
-- Always use my git and github account if you have anything being done in git / github.
-- Give important link in response if necessary.
-
-## Rules
-
-### 1. Inspect & Baseline
-- Inspect code, repository structure, and conventions before making changes.
-- Run baseline checks when practical to spot pre-existing failures.
-- Do not fix unrelated pre-existing issues unless explicitly asked.
-
-### 2. Branching & Worktree
-- Every task belongs to one working branch.
-- Use semantic kebab-case branch names with standard prefixes: `feat/*`, `fix/*`, `chore/*`, `refactor/*`, `docs/*`, `test/*` (e.g. `feat/session-store`, `fix/auth-token`, `chore/bump-deps`).
-- NEVER prefix branches with `t3/*` or random tool prefixes.
-- Do not work directly on default or protected branches.
-- Stay on the branch until the task is complete.
-
-### 3. Protect Existing Work
-- Do not overwrite, reset, or stash uncommitted changes without explicit approval.
-- Never use destructive git commands (`git reset --hard`, force-push, branch deletion).
-- Preserve unrelated changes in the working directory.
-
-### 4. Implement & Verify
-- Implement the requested task with minimal, working code.
-- Prefer existing patterns and dependencies over new ones.
-- No dead code, speculative scaffolding, or excessive comments.
-- Verify changes with relevant tests, linting, or builds. Never claim a check passed without running it.
-
-### 5. Commits
-- Make atomic commits per vertical slice.
-- Concise, clear commit messages.
-- Zero emojis. Zero em dashes (`—`) or en dashes (`–`).
-
-### 6. PR Lifecycle & PowerShell Safety
-- At most one PR per task. Check if a PR already exists before creating a new one.
-- Write PR description to `.pr_description.md` (UTF-8) to avoid PowerShell multi-line string escaping errors.
-- If no PR exists: `gh pr create --title "<title>" --body-file .pr_description.md`.
-- If PR already exists: `gh pr edit --title "<title>" --body-file .pr_description.md`.
-- Delete `.pr_description.md` immediately after creating or editing the PR.
-
-### 7. PR Description Format
-Follow the clean, pragmatic format:
-- `## Overview`: 1-2 sentences on what and why.
-- `## Key Changes`: Grouped bullet points on behavior and architecture.
-- `## Verification`: Exact tests or checks run and output.
-- `## Notes`: Optional critical trade-offs or rollback steps.
-
-### 8. UI & Design System
-- For frontend and UI work, strictly adhere to `DESIGN.md`.
-- Follow the dark-first charcoal palette (`#08090b` canvas, `#121316` cards), solid matte surfaces, muted mineral accents, tabular numbers, and zero vanity pills or subtitle fluff.
-```
-
-### 3. Scaffold DESIGN.md
-- Ensure `DESIGN.md` exists at repository root.
-- Copy contents from `reference/DESIGN.md` into `DESIGN.md` at root if missing or out of date.
+### 3. Scaffold DESIGN.md (UI Projects Only)
+- Detected UI project: copy `reference/DESIGN.md` to root if missing or out of date.
+- Detected non-UI project (CLI, backend, configs): skip `DESIGN.md` scaffolding.
+- **Empty / unclear workspace fallback:** If no project files exist to detect UI presence, ask via the active host's question tool (multi-select enabled where supported, or a concise inline choice) whether to include `DESIGN.md`, with `Include DESIGN.md (Recommended)` as the top option, then scaffold accordingly.
 
 ### 4. Verification
-- Confirm agent instruction file exists and includes the directives and rules.
-- Confirm `DESIGN.md` exists at repository root.
+- Confirm `AGENTS.md` (or `CLAUDE.md`) exists and matches directives.
+- Confirm `DESIGN.md` exists only if the project includes a UI or the user selected it.

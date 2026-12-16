@@ -1,42 +1,64 @@
 ---
 name: review
-description: "Inspect code changes along three critical axes: code quality, performance issues, and security vulnerabilities before landing."
+description: "Inspect branch changes in a subagent combining test suite verification and code review (quality, performance, security) with a bounded fix loop."
 ---
 
 # Review
 
-Inspect branch changes against three pillars before finalizing or merging: code quality, runtime performance, and security.
+Inspect code changes across two sequential stages inside a subagent immediately following `build`, with `humanize` enforced.
 
-## The Three Inspection Axes
+## Inspection Stages
 
-### 1. Code Quality & Simplicity
-- Does the code adhere to existing patterns and conventions in the repo?
-- Are abstractions minimal and necessary, or is there unrequested scaffolding?
-- Are variable and function names self-documenting?
-- Do module seams remain clean with no leaky internal state?
-- Is dead code, commented-out code, or unused imports left behind?
-- Are there AI artifacts: emojis, em dashes (`—`), or en dashes (`–`) in code or comments?
+### Stage 1: Spec Alignment
+- Verify every requirement, seam contract, and acceptance criterion from `scout` or `spec` is implemented.
+- Flag missing edge behavior or unrequested scope creep before evaluating style.
 
-### 2. Performance
-- Are there unbounded loops, quadratic lookups, or inefficient algorithms?
-- Are database queries batch-friendly or do they trigger N+1 query waterfalls?
-- Are large objects duplicated or repeatedly serialized in memory?
-- Are async operations chained sequentially where they could run concurrently?
+### Stage 2: Engineering Verification
 
-### 3. Security
-- Are all inputs at trust boundaries validated and sanitized?
-- Are SQL queries, shell commands, or HTML templates susceptible to injection?
-- Are authentication and authorization checks enforced at every exposed seam?
-- Are secrets, tokens, or private keys exposed in source code, logs, or errors?
-- Are error messages leaking internal stack traces or database structures?
+### 1. Test Verification & Seam Coverage
+- Default to fast, risk-scoped verification: run tests and lint/format checks covering changed modules and affected seams first.
+- Slow down and expand to broader or full-suite checks only when speed risks missed defects (shared core/navigation/state seams, DB/migrations, concurrency, security boundaries, or pre-existing baseline failures that obscure regressions).
+- Never pass `--rerun-tasks` or `--no-daemon` unless recovering a corrupted cache or dead daemon.
+- Confirm tests assert against public module seams and API boundaries, not private internals.
+- Enforce zero-mock default: real calls and data structures where possible; mocks only at true external boundaries.
+- Check edge case coverage: invalid inputs, boundary limits, and error paths.
 
-## Process
+### 2. Code Quality & Simplicity
+- Adheres to existing patterns and conventions.
+- Minimal code: zero speculative abstractions, zero dead code.
+- Zero AI artifacts: no emojis, no em dashes (`—`), no en dashes (`–`).
+- Pass Portability Test: zero boilerplate comments that state generic truisms or could belong in any codebase. Comments must explain concrete project-specific invariants or be removed.
 
-1. Run `git diff` against the base branch (e.g. `main`).
-2. Evaluate every changed hunk across the three axes.
-3. Structure review findings:
-   - **Severity:** Blocker (must fix), Warning (should fix), or Suggestion (optional cleanup).
-   - **Axis:** Quality, Performance, or Security.
-   - **Location:** File path and line numbers.
-   - **Finding & Fix:** State the issue clearly and provide the exact replacement code.
-4. If blockers are found, resolve them and re-verify tests before proceeding to launch.
+### 3. Performance
+- No unbounded loops, N+1 query waterfalls, or quadratic algorithms.
+- No redundant object allocations or repeated serializations.
+
+### 4. Security
+- Strict input validation at trust boundaries.
+- Injection prevention (SQL, shell, HTML).
+- No exposed secrets, tokens, or credentials.
+
+## Subagent Execution & Bounded Loop
+
+Review and any necessary fixes run in subagents to keep the main thread clean. A hard iteration limit prevents infinite loops.
+
+1. **Dispatch review subagent:**
+   - Enforce `humanize` in subagent prompt and enforce hang/process safety (5-10 min stall guard; kill only specific hung PID).
+   - Inspect `git diff origin/main...HEAD` (or active base branch) and run risk-scoped tests and lint.
+   - Categorize findings: Blocker, Warning, or Suggestion.
+   - Return finding counts, `Verified at: <HEAD SHA>`, and specific patches needed.
+
+2. **Loop guard (Hard cap: 4 iterations) & Debug Spiral Guard:**
+   - Track iteration count (`loop_count = 1..4`) and failure seam signature.
+   - **Debug spiral circuit breaker:** If 3 consecutive iterations fail on the identical failure seam (same test assertion, stack trace, or compiler error), stop autonomous patching immediately. Do not burn remaining iterations. Isolate the invalid architectural assumption and report the blocker directly to the user in the main thread for guidance.
+   - If blocker findings exist, `loop_count < 4`, and the failure seam is not in a debug spiral:
+     - Dispatch a child subagent via the host's delegation tool to apply the targeted surgical fix, run verification tests, and make an atomic fix commit.
+     - Increment `loop_count` and re-run review subagent.
+   - If blocker findings remain after 4 iterations:
+     - Stop the loop to prevent runaway execution.
+     - Report remaining blockers directly to the user in the main thread for guidance.
+
+3. **Pass & transition:**
+   - When 0 blocker findings remain:
+     - Orchestrator reports one line: `Review passed: 0 blockers, verified at <SHA>`.
+     - Run `qa` in a subagent if live web UI flows changed; otherwise transition immediately to `launch` in a subagent, passing the verified `HEAD` SHA so `launch` skips duplicate full-suite re-runs.

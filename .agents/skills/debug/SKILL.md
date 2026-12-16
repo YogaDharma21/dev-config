@@ -1,44 +1,25 @@
 ---
 name: debug
-description: "Structured diagnostic loop to reproduce, isolate, patch, and verify bugs and performance regressions with minimal surface impact."
+description: "Four-phase root-cause debugging in a subagent: reproduce failure, trace seam, prove failing test, and ship verified fix."
 ---
 
 # Debug
 
-Structured debugging workflow for defects, unexpected behavior, and performance regressions. Never make speculative changes without a reproduction.
+Isolate and fix bugs systematically without guess-patching. All reproduction, tracing, patching, and test runs execute inside a child subagent so the main thread sees only the root cause, commit SHA, and fresh verification status.
 
-## The 4-Step Diagnostic Loop
+## Execution Model
 
-### 1. Reproduce
-- Gather reproduction details: error messages, stack traces, input payloads, environment details.
-- Write a minimal failing test or reproduction script that isolates the defect.
-- Run the test to confirm it fails consistently and demonstrates the reported issue.
+Dispatch a child subagent using the host's native delegation tool with `humanize` enforced and runtime hang guards active. The main thread receives a 3-line outcome only: root cause, modified files, and verified command output.
 
-### 2. Isolate
-- Trace execution from the failure point backward to the input boundary.
-- Inspect state transitions, type coercions, and async timing.
-- Formulate a single falsifiable hypothesis explaining why the bug occurs.
-- Validate the hypothesis with targeted logs or debugger checks before editing logic.
+## Four-Phase Protocol
 
-### 3. Patch
-- Write the minimal code change necessary to fix the root cause.
-- Adhere to the lowest layer possible: fix at the seam where the invalid state originates, not by applying cosmetic null-checks downstream.
-- Avoid wide refactoring while patching bugs.
+1. **Reproduce:** Run the exact failing test, route, or command first. Record the exact error message, stack trace, and exit code. Never edit code before observing the failure.
+2. **Trace the seam:** Read backward from the failure site to the boundary where invalid state or data originates. Check `git log` or `git diff` if the bug is a regression.
+3. **Single hypothesis and failing test:** Form one falsifiable hypothesis for the root cause. Write or extend a minimal targeted test asserting the expected behavior and run it to watch it fail for the predicted reason.
+4. **Surgical fix and proof:** Apply the minimum edit at the root seam. Re-run the targeted test and affected module checks immediately, paste the fresh passing command result in the subagent summary, and commit atomically.
 
-### 4. Verify
-- Run the reproduction test and confirm it passes cleanly.
-- Run the full existing test suite to ensure zero regressions across the codebase.
-- Remove any temporary debug logs or scaffolding.
+## Guardrails
 
-## Thread Cleanliness and Sub-Agent Delegation
-
-- For complex diagnostic reproductions, test runs, or exploratory log tracing, dispatch a `subagent` (`agent: "general"` or `explore`) to do the heavy investigation.
-- Keep the primary thread clean: report only the confirmed root cause, proposed minimal patch, and verification status.
-
-## Process and Port Safety
-
-When diagnosing hung processes, port collisions, or restarting local servers:
-- **Protected services:** 9router runs on port 20128 (process: `node`). Never terminate port 20128 or its process.
-- **No blanket kills:** Never run `Stop-Process -Name node`, `Stop-Process -Name pnpm`, `taskkill /IM node.exe`, or `pkill node`.
-- **Targeted PID only:** Terminate only the specific process ID spawned by the failing command (`Stop-Process -Id <PID> -Force`).
-- **Port inspection:** Verify the owning process before freeing any application port. Never kill processes blindly.
+- **No shotgun fixes:** Never stack speculative edits across multiple files at once. Test one hypothesis at a time.
+- **3-strike circuit breaker:** If 3 consecutive hypotheses fail on the same failure seam, stop patching immediately and report the broken assumption to the user.
+- **Process safety:** Bound every command with a 5-10 min stall guard and kill only specific hung PIDs.

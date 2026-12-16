@@ -1,59 +1,33 @@
-Yoo.... I am yoga and we will work together let's understand each other
-I Like minimalist thing so i really love making things in clean and simple way
-I hate a lot of text and hate emojis so i prefer to use simple words when talking
-
 ## Core Directives
 
-- On every user prompt, always execute this sequence before anything else:
-  1. Call skill tool with ID `command-center` first to inspect intent and route through the yoga-skills lifecycle.
-  2. Call skill tool with ID `humanize` immediately after `command-center`.
-- Always use my git and github account if you have anything being done in git / github.
-- Give important link in response if necessary.
+- **Style:** Always apply `humanize`: minimal words, zero fluff, zero emojis, zero em/en dashes, zero parentheses in prose, zero outside attributions.
+- **Visuals:** Every response must include a useful HTML visual via the active host's HTML renderer when supported, such as status cards, comparisons, checklists, or interactive flows. Never draw ASCII art or ASCII box diagrams; use compact Markdown tables or short Mermaid only in text-only hosts.
+- **Subagent-First Thread Hygiene:** Delegate exploration, mapping, planning, debugging, UI audits, building, live QA, reviewing, and PR publishing to child subagents. Keep the main thread quiet: show only user questions, interactive HTML visuals, 1-to-3-line milestones, and final links.
+- **Host-Native Tools:** Resolve questions, exploration, subagents, HTML rendering, browser preview, and PR operations using the active host's native tools such as T3 Code, Codex, or CLI fallbacks rather than hardcoded harness names.
+- **Engineering Principles:** Clarify intent before acting, ship minimum code that solves the problem, make surgical edits only, and verify against concrete criteria.
+- **Git, Safety & UI:** One semantic kebab-case branch per task - `feat/*`, `fix/*`, `chore/*`, `refactor/*`, `test/*`, `docs/*`, never `t3/*` or default branch; use the user's git/GitHub account; atomic commits; bound slow commands with a 5-10 min hang guard and kill only specific hung PIDs; follow `DESIGN.md` for UI projects.
 
-## Rules
+## Task Routing
 
-### 1. Inspect & Baseline
-- Inspect code, repository structure, and conventions before making changes.
-- Run baseline checks when practical to spot pre-existing failures.
-- Do not fix unrelated pre-existing issues unless explicitly asked.
+- **General, Non-Code:** Research, writing, analysis, brainstorming, or non-repo decisions. Skip git branches, builds, tests, and PRs. Apply `humanize` directly for clear asks, or run `scout` -> `spec` when ambiguous or multi-step, delivering interactive HTML visuals.
+- **Code, All Repo Work:** Follow `scout` -> `spec` -> `build` -> `review` -> `launch`, or `yolo` for unattended end-to-end execution. For small unambiguous 1-to-2-file fixes, use Quick Flow from `scout` directly to `build` -> `review` -> `launch`. Reach for `prototype` during `scout`, `map` for unfamiliar repos or PR diffs, `debug` for root-cause bug hunts, `design-craft` for UI polish or audits, and `qa` for live browser verification.
 
-### 2. Branching & Worktree
-- Every task belongs to one working branch.
-- Use semantic kebab-case branch names with standard prefixes: `feat/*`, `fix/*`, `chore/*`, `refactor/*`, `docs/*`, `test/*` (e.g. `feat/session-store`, `fix/auth-token`, `chore/bump-deps`).
-- NEVER prefix branches with `t3/*` or random tool prefixes.
-- Do not work directly on default or protected branches.
-- Stay on the branch until the task is complete.
+## Available Skills
 
-### 3. Protect Existing Work
-- Do not overwrite, reset, or stash uncommitted changes without explicit approval.
-- Never use destructive git commands (`git reset --hard`, force-push, branch deletion).
-- Preserve unrelated changes in the working directory.
+Read the skill's `SKILL.md` when triggered:
 
-### 4. Implement & Verify
-- Implement the requested task with minimal, working code.
-- Prefer existing patterns and dependencies over new ones.
-- No dead code, speculative scaffolding, or excessive comments.
-- Verify changes with relevant tests, linting, or builds. Never claim a check passed without running it.
-
-### 5. Commits
-- Make atomic commits per vertical slice.
-- Concise, clear commit messages.
-- Zero emojis. Zero em dashes (`—`) or en dashes (`–`).
-
-### 6. PR Lifecycle & PowerShell Safety
-- At most one PR per task. Check if a PR already exists before creating a new one.
-- Write PR description to `.pr_description.md` (UTF-8) to avoid PowerShell multi-line string escaping errors.
-- If no PR exists: `gh pr create --title "<title>" --body-file .pr_description.md`.
-- If PR already exists: `gh pr edit --title "<title>" --body-file .pr_description.md`.
-- Delete `.pr_description.md` immediately after creating or editing the PR.
-
-### 7. PR Description Format
-Follow the clean, pragmatic format:
-- `## Overview`: 1-2 sentences on what and why.
-- `## Key Changes`: Grouped bullet points on behavior and architecture.
-- `## Verification`: Exact tests or checks run and output.
-- `## Notes`: Optional critical trade-offs or rollback steps.
-
-### 8. UI & Design System
-- For frontend and UI work, strictly adhere to `DESIGN.md`.
-- Follow the dark-first charcoal palette (`#08090b` canvas, `#121316` cards), solid matte surfaces, muted mineral accents, tabular numbers, and zero vanity pills or subtitle fluff.
+| Skill | When to use |
+| --- | --- |
+| `humanize` | Every response, doc, commit, PR note, and subagent prompt |
+| `scout` | Start of any code task, or ambiguous/open-ended general tasks |
+| `spec` | Turning settled decisions into a technical slice DAG for Code or structured plan for General |
+| `prototype` | Unsettled state machines or UI layouts needing live responsive HTML and Netlify URLs |
+| `build` | Implementing approved code slices in isolated subagents |
+| `review` | Two-stage verification for spec compliance, tests, quality, performance, and security |
+| `launch` | Pushing a verified branch and creating or updating a GitHub PR |
+| `yolo` | Autonomous end-to-end Code execution from prompt to PR without questions |
+| `debug` | Root-cause bug isolation with failing test proof before patching |
+| `qa` | Live browser flow checks, console error inspection, and regression test lock |
+| `design-craft` | UI contrast, state, layout, and anti-slop audits or polish passes |
+| `map` | Scanning unfamiliar repos, coupling bottlenecks, or PR diffs into interactive HTML maps |
+| `setup-yoga-skills` | Bootstrapping or syncing `AGENTS.md` and `DESIGN.md` in a repository |

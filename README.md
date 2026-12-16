@@ -1,37 +1,64 @@
-# Development Environment Configuration Review
-This repository is the collection of the settings and configurations I used in my development environment.
+# Dev Config
 
-Current Setup
+Development environment configurations, editor settings, and agent workflows.
 
-### 1. VSCode
-Settings folder for my Visual Studio Code settings can be found in vscode/settings.json.
+## Contents
 
-### 2. PowerShell with Oh-My-Posh
-Oh-My-Posh config PowerShell with theme customization settings can be found in powershell/profile.ps1.
-Usage
+- **`AGENTS.md`**: Core directives, 2-lane task router, and skill directory.
+- **`DESIGN.md`**: Dark-first UI design system and styling tokens.
+- **`.agents/skills/`**: Portable agent skills suite (host-native tools, interactive HTML visuals).
+- **`vscode/settings.json`**: Visual Studio Code configuration.
+- **`zed/settings.json`**: Zed editor configuration.
+- **`powershell/powershell.ps1`**: PowerShell profile and theme customization.
 
-##### 1. Prepare the Environment.
-```bash
-git clone https://github.com/yourusername/your-repo-name.git
-cd your-repo-name
+## Task Routing
+
+### 1. General (Non-Code)
+
+For research, writing, analysis, brainstorming, or non-repo decisions:
+- Skips git branches, builds, tests, and PRs.
+- Applies `humanize` directly for clear asks, or runs `scout` -> `spec` when ambiguous or multi-step, outputting interactive HTML visuals when supported by the host.
+
+### 2. Code (All Repo Work)
+
+For all repository changes:
+
+`scout` -> `spec` -> `build` -> `review` -> `launch`
+
+1. **`scout` (Main Thread):** Inspects codebase, interviews user via the host's question tool with multi-choice options, locks destination, visual flow, and trade-offs before planning.
+2. **`spec` (Subagent):** Drafts lean technical specification, interactive HTML visual, and right-sized vertical slice DAG. Collects user feedback in main thread.
+3. **`build` (Subagents):** Implements slices sequentially with minimal code, fast targeted verification (bounded against hangs), and atomic commits. Main thread reports concise 2-3 line slice summary.
+4. **`review` (Subagent):** Verifies scoped/risk-adjusted tests and inspects code along quality, performance, and security. Autonomous fix loop with build up to hard cap of 4 iterations; records verified SHA.
+5. **`launch` (Subagent):** Checks git status, skips redundant test re-runs if `HEAD` already passed `review`, pushes branch, and manages PR via host PR tools or `gh` CLI (`.pr_description.md`). Outputs PR URL to main thread.
+
+Use `yolo` to run the Code flow unattended, Quick Flow from `scout` to `build` for tiny single-seam fixes, `prototype` during `scout` for throwaway responsive HTML hosted on Netlify, `debug` for root-cause bug isolation, `design-craft` for UI audits and polish, `map` for interactive repo diagrams, and `qa` for live browser verification. Heavy work runs in subagents so the main thread stays clean.
+
+## Core Engineering Principles
+
+1. **Think Before Acting:** Settle assumptions, domain terms, and trade-offs in `scout` before implementing.
+2. **Simplicity First:** Minimum solution that solves the problem. No speculative scaffolding or unrequested abstractions.
+3. **Surgical Changes:** Touch only what you must. No drive-by refactoring of unrelated code. Clean up your own mess.
+4. **Goal-Driven Execution:** Transform tasks into verifiable criteria and verify before finishing.
+
+## Setup & Usage
+
+### 1. Editor Configurations
+
+- **VS Code:** Copy `vscode/settings.json` to:
+  - Windows: `%APPDATA%\Code\User\settings.json`
+  - macOS/Linux: `~/.config/Code/User/settings.json`
+- **Zed:** Copy `zed/settings.json` to:
+  - Windows: `%APPDATA%\Zed\settings.json`
+  - macOS/Linux: `~/.config/zed/settings.json`
+
+### 2. PowerShell Profile
+
+Copy `powershell/powershell.ps1` into your PowerShell profile path:
+
+```powershell
+Copy-Item powershell/powershell.ps1 $PROFILE -Force
 ```
 
-##### 2. Setup VSCode Configuration
-Go to your VSCode settings folder and replace the contents of the
+### 3. Agent Skills Suite
 
- - **Windows**: `C:\Users\YourUsername\AppData\Roaming\Code\User\settings.json`
-  - **Mac/Linux**: `~/.config/Code/User/settings.json`
-
-### 3. Apply PowerShell with Oh-My-Posh Settings
-   - Copy the `powershell/profile.ps1` file to your PowerShell profile location:
-     - Run the following in PowerShell to find your profile location:
-       ```powershell
-       $PROFILE
-       ```
-
-     - Copy the file contents into your profile script located at the path output from `$PROFILE`.
-   
-   - Make sure Oh-My-Posh is installed and configured correctly. You can follow the instructions from [Oh-My-Posh](https://ohmyposh.dev/docs/installation).
-
-### 4. Customize as Needed
-   Feel free to modify the configurations to suit your development environment.
+Run `setup-yoga-skills` in any repository to scaffold `AGENTS.md` directives and `DESIGN.md`.
