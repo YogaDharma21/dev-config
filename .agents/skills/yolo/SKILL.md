@@ -34,11 +34,12 @@ Execute Code tasks end-to-end from user prompt to published pull request without
 - Log spec summary quietly to main thread.
 - Transition immediately to build without user confirmation.
 
-### Step 3: Sequential Slice Build
-- Work the DAG frontier sequentially, implementing one slice at a time.
+### Step 3: Slice Build Waves
+- Work the DAG frontier, implementing one slice at a time or disjoint unblocked slices touching separate files in one parallel wave.
 - For each slice, dispatch a child subagent:
   - Enforce humanize style.
   - Apply minimal implementation and fast targeted verification scoped to touched files/modules (avoid `--rerun-tasks`, `--no-daemon`, or full-repo suites per slice unless speed risks regressions).
+  - Observe fresh passing test output after the final edit before committing.
   - Create atomic commit: `git commit -m "<type>(<scope>): <description>"`.
   - Maintain process and hang safety: bound commands (5-10 min stall guard), kill only specific hung PIDs, never use blanket process kills.
 - Main thread logs concise summary per slice:
@@ -46,7 +47,7 @@ Execute Code tasks end-to-end from user prompt to published pull request without
   `Modified: <files>` | `Verification: <status>`
 
 ### Step 4: Autonomous Review & Fix Loop
-- Dispatch review subagent to inspect risk-scoped tests/lint, code quality, performance, and security across `git diff origin/main...HEAD`. Broaden to full suite only when touching high-risk seams (shared state, navigation, DB/migrations, concurrency, security, public APIs).
+- Dispatch review subagent for Stage 1 spec alignment then Stage 2 risk-scoped tests/lint, code quality, performance, and security across `git diff origin/main...HEAD`. Broaden to full suite only when touching high-risk seams (shared state, navigation, DB/migrations, concurrency, security, public APIs).
 - Enforce Portability Test: strip tautological or generic comments.
 - Loop guard (hard cap: 4 iterations) & Debug Spiral Guard:
   - If 3 consecutive iterations fail on the identical failure seam, halt immediately, isolate the flawed assumption, and report to the user.

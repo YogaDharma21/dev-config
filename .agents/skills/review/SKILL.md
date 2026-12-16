@@ -5,9 +5,15 @@ description: "Inspect branch changes in a subagent combining test suite verifica
 
 # Review
 
-Inspect code changes across four pillars before merging: test suite verification, code quality, performance, and security. Review runs inside a subagent immediately following `build`, with `humanize` enforced.
+Inspect code changes across two sequential stages inside a subagent immediately following `build`, with `humanize` enforced.
 
-## Inspection Pillars
+## Inspection Stages
+
+### Stage 1: Spec Alignment
+- Verify every requirement, seam contract, and acceptance criterion from `scout` or `spec` is implemented.
+- Flag missing edge behavior or unrequested scope creep before evaluating style.
+
+### Stage 2: Engineering Verification
 
 ### 1. Test Verification & Seam Coverage
 - Default to fast, risk-scoped verification: run tests and lint/format checks covering changed modules and affected seams first.
@@ -55,4 +61,4 @@ Review and any necessary fixes run in subagents to keep the main thread clean. A
 3. **Pass & transition:**
    - When 0 blocker findings remain:
      - Orchestrator reports one line: `Review passed: 0 blockers, verified at <SHA>`.
-     - Transition immediately to `launch` in a subagent, passing the verified `HEAD` SHA so `launch` skips duplicate full-suite re-runs.
+     - Run `qa` in a subagent if live web UI flows changed; otherwise transition immediately to `launch` in a subagent, passing the verified `HEAD` SHA so `launch` skips duplicate full-suite re-runs.

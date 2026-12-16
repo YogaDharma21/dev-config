@@ -9,16 +9,19 @@ Scout establishes shared understanding between user and agent before any plan is
 
 ## Core Principles
 
-1. **Inspect before asking:** For Code tasks, read relevant files, dependencies, and git history first; never ask what the codebase already answers. For General tasks, gather any local context or references first and skip repo/git checks when none apply.
+1. **Inspect in a subagent first:** For Code tasks, dispatch a read-only research subagent to inspect relevant files, interfaces, and git history; never dump raw search results into the main thread and never ask what the codebase already answers. For General tasks, gather any local context or references first and skip repo/git checks when none apply.
 2. **Host-native interview:** Use the active host's structured question tool when available (for example `ask_question` with `is_multi_select: true`, maximum 5 options, `(Recommended)` on the top choice, and no manual 'Custom' or 'Other' option). In hosts without a question modal (such as CLI environments), present 1-3 concise numbered questions with multi-choice options inline.
 3. **Focused rounds:** Ask 1-3 high-signal questions per turn. Avoid question walls and decision fatigue.
 4. **Decide, don't build:** Lock the destination and key decisions. Do not write production code or draft full plans here.
-5. **Host-native discovery:** For deep codebase tracing or broad research during scouting, dispatch the host's read-only/research subagent (when available) to keep the main thread clean.
+5. **Scale-adaptive handoff and state:**
+   - **Quick Flow:** When a Code task is small, clear, and confined to 1-2 files on one seam, skip `spec` and transition directly to `build`.
+   - **Multi-session state:** For multi-slice or multi-day tasks, persist settled destination, decisions, and scope boundaries to `.agents/state.md` so fresh threads retain context.
 
 ## Interview Process
 
 1. **Inspect context:**
-   - Code tasks: scan relevant files, interfaces, and git state.
+   - Code tasks: scan relevant files, interfaces, and git state via subagent; use `map` first when onboarding an unfamiliar repo.
+   - Greenfield features: probe real user demand and the narrowest useful slice alongside technical trade-offs.
    - General tasks: clarify domain, audience, format, and success criteria.
    - Formulate specific, non-obvious questions on intent, boundary conditions, and trade-offs.
 
@@ -32,4 +35,5 @@ Scout establishes shared understanding between user and agent before any plan is
      - **Constraints & Out of Scope:** Clear boundaries for this task.
 
 4. **Handoff:**
-   - Transition to `spec` (Code Slice DAG for repo work, or General Plan for non-code work).
+   - Small clear single-seam fixes: transition directly to `build`.
+   - Multi-slice Code or structured General work: transition to `spec`.

@@ -7,6 +7,10 @@ description: "Configure repository for yoga-skills suite. Sets up 2-lane task ro
 
 Scaffold per-repository configuration for the yoga-skills workflow and design system. Run once when setting up a repository.
 
+## Execution Model
+
+Run workspace inspection and file scaffolding inside a child subagent using the host's native delegation tool with `humanize` enforced, keeping the main thread limited to the final scaffold summary or empty-workspace confirmation.
+
 ## What It Configures
 
 1. **Agent Instructions:** Scaffolds or updates `AGENTS.md` (or `CLAUDE.md` if already present; never creates both, never touches `README.md`).

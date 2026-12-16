@@ -31,7 +31,7 @@ For all repository changes:
 4. **`review` (Subagent):** Verifies scoped/risk-adjusted tests and inspects code along quality, performance, and security. Autonomous fix loop with build up to hard cap of 4 iterations; records verified SHA.
 5. **`launch` (Subagent):** Checks git status, skips redundant test re-runs if `HEAD` already passed `review`, pushes branch, and manages PR via host PR tools or `gh` CLI (`.pr_description.md`). Outputs PR URL to main thread.
 
-Use `yolo` to run the Code flow unattended, and `prototype` during `scout` when state or UI layout questions need throwaway HTML verification.
+Use `yolo` to run the Code flow unattended, Quick Flow from `scout` to `build` for tiny single-seam fixes, `prototype` during `scout` for throwaway responsive HTML hosted on Netlify, `debug` for root-cause bug isolation, `design-craft` for UI audits and polish, `map` for interactive repo diagrams, and `qa` for live browser verification. Heavy work runs in subagents so the main thread stays clean.
 
 ## Core Engineering Principles
 

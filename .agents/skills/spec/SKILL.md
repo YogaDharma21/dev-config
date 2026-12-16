@@ -16,6 +16,8 @@ The orchestrator delegates spec drafting and refinement to a child subagent usin
 1. **Dispatch subagent:**
    - Enforce `humanize` style: minimal words, zero fluff, zero emojis, zero em/en dashes, zero ASCII diagrams.
    - Pass settled destination, decisions, constraints, and relevant context/files from `scout`.
+   - For multi-slice or high-risk epics, save sharded slice context and `.agents/state.md` so each `build` subagent loads only its active slice instead of a monolithic plan.
+   - When touching auth, migrations, concurrency, or shared UI state, run a brief multi-perspective risk check across architecture, security, and UX edge cases inside the spec subagent.
    - Specify task lane:
      - **Code Mode:** Produce an interactive HTML visual overview (or structured data for the host's HTML renderer), a lean technical specification (problem, seams, risk-scoped verification, out of scope), and a right-sized vertical slice DAG with targeted verification commands.
      - **General Mode:** Produce an interactive HTML visual overview (comparison, decision matrix, or phased plan), structured deliverables, criteria, and out of scope. Omit git branches, code slices, and test commands.

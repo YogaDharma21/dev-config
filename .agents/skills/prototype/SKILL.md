@@ -5,7 +5,11 @@ description: "Answer critical design and state questions with throwaway code, se
 
 # Prototype
 
-Answer an architectural, state machine, or UI layout question with throwaway code. Stop debating or speculating in conversation. Build the prototype, inspect it directly, extract the answer in one line, and preserve the prototype as evidence.
+Answer an architectural, state machine, or UI layout question with throwaway code. Stop debating or speculating in conversation. Build the prototype inside a child subagent, verify desktop and mobile responsiveness, publish live to Netlify, extract the answer in one line, and preserve the prototype as evidence.
+
+## Execution Model
+
+Dispatch prototype authoring, dual-viewport verification, and Netlify deployment to a child subagent using the host's native delegation tool with `humanize` enforced. The main thread receives only the live Netlify URL, local HTML path, and 1-2 line verdict, plus an interactive host HTML render when supported.
 
 ## When to Reach for It
 
@@ -65,7 +69,15 @@ Rules:
 3. **Switchable:** Toggle variants using a floating bottom dock, sidebar selector, or `?variant=` query parameter.
 4. **Readable Variant Cards:** Each variant option card must display its title in `#f4f4f2` and full descriptive notes in `#9ca3af` with clear contrast against `#121316` card surfaces.
 
-## Standard CSS Boilerplate
+## Standard CSS Boilerplate & Responsive Rules
+
+Every prototype must render cleanly on both `390px` phones and desktop screens without horizontal scrolling or crushed columns:
+
+- Use `minmax(0, 1fr)` on every multi-column CSS grid and collapse to `1fr` below `640px`.
+- Set `flex-wrap: wrap` on all tab bars, chip rows, docks, and button groups.
+- Constrain `<pre>`, tables, and wide panels with `max-width: 100%; overflow-x: auto;` so content never forces horizontal overflow.
+- Size mobile tap controls to at least `40px` height and tighten `body` padding to `12px` on viewports under `640px`.
+- **Mandatory dual-viewport check:** Before publishing or returning, inspect the rendered HTML at `390px` mobile width and desktop width via `html_preview` or headless browser, confirming `scrollWidth <= innerWidth` and zero clipped controls.
 
 Use this base CSS tokens block in every prototype HTML file:
 
@@ -90,11 +102,29 @@ Use this base CSS tokens block in every prototype HTML file:
   --radius-lg: 16px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { max-width: 100%; overflow-x: hidden; }
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
   line-height: 1.5;
+  padding: 24px;
+}
+@media (max-width: 640px) {
+  body { padding: 12px; }
+}
+.grid-auto {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 640px) {
+  .grid-auto { grid-template-columns: 1fr; }
+}
+.wrap-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 /* Ensure descriptions are always high-contrast and readable */
 .card-desc, p, .description {
@@ -106,7 +136,7 @@ body {
 
 ## Live Netlify Publishing
 
-Publish every interactive HTML prototype to Netlify when `netlify` CLI is available and authenticated so the user can test it on any device, and redeploy in place whenever the prototype changes.
+Always publish every interactive HTML prototype to Netlify by default when `netlify` CLI is available and authenticated so the user can open and test it immediately on phone and desktop, and redeploy in place whenever the prototype changes.
 
 1. **Auth check:** Run `netlify status` first. If `netlify` CLI is missing or unauthenticated, report the missing setup and fall back to local HTML + inline host render without bypassing auth.
 2. **Isolated publish directory:** Place the deployable files with `index.html` at the root of an isolated publish directory outside the main repo root, such as the session scratch/artifact folder or a dedicated subfolder on `prototype/<name>`. Never run `netlify link` at the main repository root so production project configs stay untouched.
