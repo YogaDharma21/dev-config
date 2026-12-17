@@ -1,6 +1,6 @@
 ---
 name: review
-description: "Inspect branch changes in a subagent combining test suite verification and code review (quality, performance, security) with a bounded fix loop."
+description: "Inspect branch changes in a subagent combining test suite verification and code review across quality, performance, and security with a bounded fix loop."
 ---
 
 # Review
@@ -17,7 +17,7 @@ Inspect code changes across two sequential stages inside a subagent immediately 
 
 ### 1. Test Verification & Seam Coverage
 - Default to fast, risk-scoped verification: run tests and lint/format checks covering changed modules and affected seams first.
-- Slow down and expand to broader or full-suite checks only when speed risks missed defects (shared core/navigation/state seams, DB/migrations, concurrency, security boundaries, or pre-existing baseline failures that obscure regressions).
+- Slow down and expand to broader or full-suite checks only when speed risks missed defects across shared core, navigation, state seams, DB/migrations, concurrency, security boundaries, or pre-existing baseline failures that obscure regressions.
 - Never pass `--rerun-tasks` or `--no-daemon` unless recovering a corrupted cache or dead daemon.
 - Confirm tests assert against public module seams and API boundaries, not private internals.
 - Enforce zero-mock default: real calls and data structures where possible; mocks only at true external boundaries.
@@ -26,7 +26,7 @@ Inspect code changes across two sequential stages inside a subagent immediately 
 ### 2. Code Quality & Simplicity
 - Adheres to existing patterns and conventions.
 - Minimal code: zero speculative abstractions, zero dead code.
-- Zero AI artifacts: no emojis, no em dashes (`—`), no en dashes (`–`).
+- Enforce `humanize` across code comments, changed docs, and UI copy: zero parentheses in prose, zero emojis, zero em/en dashes.
 - Pass Portability Test: zero boilerplate comments that state generic truisms or could belong in any codebase. Comments must explain concrete project-specific invariants or be removed.
 
 ### 3. Performance
@@ -35,7 +35,7 @@ Inspect code changes across two sequential stages inside a subagent immediately 
 
 ### 4. Security
 - Strict input validation at trust boundaries.
-- Injection prevention (SQL, shell, HTML).
+- Injection prevention across SQL, shell, and HTML.
 - No exposed secrets, tokens, or credentials.
 
 ## Subagent Execution & Bounded Loop
@@ -43,14 +43,14 @@ Inspect code changes across two sequential stages inside a subagent immediately 
 Review and any necessary fixes run in subagents to keep the main thread clean. A hard iteration limit prevents infinite loops.
 
 1. **Dispatch review subagent:**
-   - Enforce `humanize` in subagent prompt and enforce hang/process safety (5-10 min stall guard; kill only specific hung PID).
-   - Inspect `git diff origin/main...HEAD` (or active base branch) and run risk-scoped tests and lint.
+   - Enforce full `humanize` rules in subagent prompt and enforce hang/process safety with a 5-10 min stall guard, killing only specific hung PIDs.
+   - Inspect `git diff origin/main...HEAD` or the active base branch and run risk-scoped tests and lint.
    - Categorize findings: Blocker, Warning, or Suggestion.
    - Return finding counts, `Verified at: <HEAD SHA>`, and specific patches needed.
 
-2. **Loop guard (Hard cap: 4 iterations) & Debug Spiral Guard:**
-   - Track iteration count (`loop_count = 1..4`) and failure seam signature.
-   - **Debug spiral circuit breaker:** If 3 consecutive iterations fail on the identical failure seam (same test assertion, stack trace, or compiler error), stop autonomous patching immediately. Do not burn remaining iterations. Isolate the invalid architectural assumption and report the blocker directly to the user in the main thread for guidance.
+2. **Loop guard capped at 4 iterations & Debug Spiral Guard:**
+   - Track iteration count `loop_count = 1..4` and failure seam signature.
+   - **Debug spiral circuit breaker:** If 3 consecutive iterations fail on the identical failure seam, such as the same test assertion, stack trace, or compiler error, stop autonomous patching immediately. Do not burn remaining iterations. Isolate the invalid architectural assumption and report the blocker directly to the user in the main thread for guidance.
    - If blocker findings exist, `loop_count < 4`, and the failure seam is not in a debug spiral:
      - Dispatch a child subagent via the host's delegation tool to apply the targeted surgical fix, run verification tests, and make an atomic fix commit.
      - Increment `loop_count` and re-run review subagent.
