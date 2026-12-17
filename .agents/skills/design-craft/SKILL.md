@@ -5,7 +5,7 @@ description: "Audit and refine UI quality in a subagent using tunable layout dia
 
 # Design Craft
 
-Evaluate and refine interfaces beyond generic AI styling. Work runs inside a child subagent so component audits, CSS diffs, and verification previews stay isolated and only concise findings or the verified diff summary reach the main thread.
+Evaluate and refine interfaces beyond generic AI styling. Work runs inside a child subagent with `humanize` enforced on all UI copy and audit findings so component audits, CSS diffs, and verification previews stay isolated and only concise findings or the verified diff summary reach the main thread.
 
 ## Token & Aesthetic Alignment
 
@@ -22,6 +22,7 @@ Declare target values from 1 to 10 before modifying layout or styling:
 
 ## Anti-Slop Bans
 
+- Enforce `humanize` on all UI text, labels, buttons, empty states, and audit reports: zero parentheses in prose or labels, zero emojis, zero em/en dashes, zero marketing subtitle fluff.
 - Zero unprompted purple-blue gradients, glossy blur overlays, or card-inside-card nesting bloat.
 - Zero vanity status pills such as Active, Online, or Operational; badges mark actionable urgency only.
 - Zero fake hardware device bezels unless explicitly requested.

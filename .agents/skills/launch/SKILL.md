@@ -14,27 +14,27 @@ The orchestrator dispatches a child subagent via the active host's native delega
 ## Subagent Process
 
 1. **Pre-flight verification:**
-   - Confirm working tree is clean (`git status`).
-   - Confirm branch uses semantic naming (`feat/*`, `fix/*`, `chore/*`, `refactor/*`, `test/*`, `docs/*`). Never use `t3/*`.
+   - Confirm working tree is clean via `git status`.
+   - Confirm branch uses semantic naming: `feat/*`, `fix/*`, `chore/*`, `refactor/*`, `test/*`, or `docs/*`. Never use `t3/*`.
    - Check if `HEAD` matches the exact commit SHA verified by `review`:
      - If unchanged since `review` passed: skip re-running test and lint suites to avoid duplicate build time.
-     - If commits changed after `review`: run targeted tests/lint for the changed files (or full suite only on high-risk seams), obeying the 5-10 min hang guard. Stop if anything fails.
+     - If commits changed after `review`: run targeted tests/lint for the changed files, or full suite only on high-risk seams, obeying the 5-10 min hang guard. Stop if anything fails.
 
 2. **Push to remote:**
    ```bash
    git push -u origin HEAD
    ```
 
-3. **Create or update PR (host-native first, `gh` CLI fallback):**
-   - When the host provides native PR tools (for example `pull_request_*`), use them first and link the PR if required by the host.
+3. **Create or update PR, host-native first with `gh` CLI fallback:**
+   - When the host provides native PR tools such as `pull_request_*`, use them first and link the PR if required by the host.
    - Otherwise use GitHub CLI:
      - Follow standard PR format:
        - `## Overview`: 1-2 concise sentences.
        - `## Key Changes`: Bulleted architectural and behavioral changes.
        - `## Verification`: Exact tests run and results.
        - `## Notes`: Optional operational notes or trade-offs.
-     - Zero emojis, zero em dashes.
-     - Write content to `.pr_description.md` (UTF-8) to avoid PowerShell escaping errors.
+     - Enforce full `humanize` rules: zero parentheses in prose, zero emojis, zero em/en dashes.
+     - Write UTF-8 content to `.pr_description.md` to avoid PowerShell escaping errors.
      - Check if PR exists:
        ```bash
        gh pr view --json url,number

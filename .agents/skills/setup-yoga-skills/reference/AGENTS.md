@@ -1,6 +1,6 @@
 ## Core Directives
 
-- **Style:** Always apply `humanize`: minimal words, zero fluff, zero emojis, zero em/en dashes, zero parentheses in prose, zero outside attributions.
+- **Style:** Always apply `humanize` across every reply, subagent output, commit, PR, and generated deliverable such as Word, PDF, Notion, and UI copy: minimal words, zero fluff, zero emojis, zero em/en dashes, zero parentheses in prose unless code or URLs require them, plain human phrasing over AI buzzword stacking.
 - **Visuals:** Every response must include a useful HTML visual via the active host's HTML renderer when supported, such as status cards, comparisons, checklists, or interactive flows. Never draw ASCII art or ASCII box diagrams; use compact Markdown tables or short Mermaid only in text-only hosts.
 - **Subagent-First Thread Hygiene:** Delegate exploration, mapping, planning, debugging, UI audits, building, live QA, reviewing, and PR publishing to child subagents. Keep the main thread quiet: show only user questions, interactive HTML visuals, 1-to-3-line milestones, and final links.
 - **Host-Native Tools:** Resolve questions, exploration, subagents, HTML rendering, browser preview, and PR operations using the active host's native tools such as T3 Code, Codex, or CLI fallbacks rather than hardcoded harness names.

@@ -20,35 +20,35 @@ Dispatch prototype authoring, dual-viewport verification, and Netlify deployment
 
 ## Core Styling & App Design Rules
 
-Prototypes must strictly follow the Yoga Design System (`DESIGN.md`) and the host application's design tokens.
+Prototypes must strictly follow the Yoga Design System in `DESIGN.md` and the host application's design tokens, with `humanize` enforced on all prototype copy and labels.
 
-### 1. High-Contrast Typography & Colors (No Black-on-Black)
+### 1. High-Contrast Typography & Colors
 
 - **Canvas & Surfaces:**
-  - Canvas background: `#08090b` (`--background`). Never pitch black `#000000`.
-  - Card surfaces: `#121316` (`--card`).
-  - Inset panels & raised surfaces: `#17181c` (`--surface`).
-  - Borders: hairline 1px `rgba(255, 255, 255, 0.07)` or `#22252a` (`--border`).
+  - Canvas background: `#08090b`, mapped to `--background`. Never pitch black `#000000`.
+  - Card surfaces: `#121316`, mapped to `--card`.
+  - Inset panels & raised surfaces: `#17181c`, mapped to `--surface`.
+  - Borders: hairline 1px `rgba(255, 255, 255, 0.07)` or `#22252a`, mapped to `--border`.
 - **Typography & Readability:**
-  - Primary text & titles: `#f4f4f2` (`--foreground`).
-  - Secondary descriptions, details, and subtitles: `#9ca3af` / `#a0a0a5` (`--muted-foreground`).
-  - Subtle captions & inactive indicators: `#6b7280` (`--subtle-foreground`).
-  - **CRITICAL:** NEVER use dark gray or black text (`#000`, `#111`, `#222`, `#333`, `#444`) on dark cards or surfaces. All descriptions must achieve a minimum 4.5:1 contrast ratio against their container background.
+  - Primary text & titles: `#f4f4f2`, mapped to `--foreground`.
+  - Secondary descriptions, details, and subtitles: `#9ca3af` / `#a0a0a5`, mapped to `--muted-foreground`.
+  - Subtle captions & inactive indicators: `#6b7280`, mapped to `--subtle-foreground`.
+  - **CRITICAL:** NEVER use dark gray or black text such as `#000`, `#111`, `#222`, `#333`, or `#444` on dark cards or surfaces. All descriptions must achieve a minimum 4.5:1 contrast ratio against their container background.
 - **Numbers & Metrics:**
   - Use `font-family: var(--font-mono)` with `font-variant-numeric: tabular-nums` for all metrics, step counters, and timer values.
 
 ### 2. Zero Fake Hardware Device Frames
 
-- **No fake device bezels:** NEVER wrap UI mockups or prototypes in simulated phone shells, laptop bezels, status bars (`8:22 AM 4G 95%`), camera punch holes, or home indicator bars unless explicitly requested with the phrase "with phone frame".
+- **No fake device bezels:** NEVER wrap UI mockups or prototypes in simulated phone shells, laptop bezels, status bars, camera punch holes, or home indicator bars unless explicitly requested with the phrase "with phone frame".
 - Render the application interface or component directly within the canvas.
 
 ### 3. Match Host App Identity
 
-- When prototyping for a specific project (e.g. Android app, desktop app, web app), inspect and mirror the actual design tokens, shape corner radii, typography, and color accents of that project.
+- When prototyping for a specific project such as an Android app, desktop app, or web app, inspect and mirror the actual design tokens, shape corner radii, typography, and color accents of that project.
 
 ## Two Artifact Modes
 
-### 1. Logic & State Prototype (.html)
+### 1. Logic & State Prototype `.html`
 
 A single self-contained HTML file. Zero build, zero runtime server, works offline on double-click.
 
@@ -57,9 +57,9 @@ Structure:
 2. **Pure Domain Module:** Isolated reducer, state machine, or pure functions in `<script>` with zero DOM dependencies. Extractable directly into production code once validated.
 3. **Live State Inspector:** Tabular view of active state, transition log, and payload memory.
 4. **Free-Play Triggers:** Action buttons to dispatch events in arbitrary order and test edge cases.
-5. **Guided Walkthrough Tabs:** Scenario tabs (e.g. Happy Path, Timeout Collision, Retry Exhaustion) with ordered action sequences.
+5. **Guided Walkthrough Tabs:** Scenario tabs such as Happy Path, Timeout Collision, and Retry Exhaustion with ordered action sequences.
 
-### 2. Structural UI Variations (.html)
+### 2. Structural UI Variations `.html`
 
 Multiple structural layouts tested on a single route or page.
 
