@@ -150,7 +150,13 @@ function setMobileTab(activeId, allIds) {
 - Keep pairwise SVG labels `>= 110px` apart or offset outward perpendicular to nodes/quays; never use `preserveAspectRatio="xMidYMid slice"` on interactive maps/canvases; inset edge coordinate ticks `>= 36px` inside `viewBox`.
 - On spatial/map mobile views, reframe `viewBox` cleanly so active entities stay centered and unclipped on `390px`.
 - On node graphs and spatial maps, route Bezier cables/lanes cleanly between port anchors or quay faces without crossing over node bodies or labels.
-- On live meters, scope traces, and spectrum plots, draw `24` visible `#1f1f29` unlit LED segments when stopped, align all height/scale ticks to `>= 11px`, run animation loops only while playing/live, and pause/freeze cleanly on toggle.
+- Put interactive overlay handles such as cursors or drag thumbs strictly above `<canvas>` using `z-20`, or add `pointer-events-none` to the canvas when overlay handles own pointer capture.
+- Name DOM element refs with an `El` suffix distinct from numeric telemetry variables so a local math value never shadows a DOM node inside active-window branches.
+- Enforce symmetric mobile-to-desktop tab cleanup: strip every mobile-only class such as `w-full` and `h-full` whenever `matchMedia('(min-width: 1024px)').matches` is true.
+- Never write blanket `svg text { font-size: 11px; }` CSS rules that override scaled `viewBox` presentation attributes; set computed `11 / scale` font sizes directly on scaled SVG labels.
+- Enforce strictly monotonic left-to-right column indices in DAG/node-graph layouts so edges never route backward behind cards, and use mathematically valid Rodrigues RGB rotation for hue-shift shader nodes.
+- Scope global search clearly: filtering a parent schedule/list must never falsely wipe child detail rows lacking the parent's field such as `station`.
+- Bind chart/oscilloscope trace amplitudes directly to the labeled per-division graticule constant, and test active-window live states, handle hit-testing, and mobile-to-desktop resize before sign-off.
 - On SQL/DB/API views, key diffs by `item.id` with valid engine semantics: never invent `Index Only Scan` on `UPDATE`, never emit MySQL `USE INDEX` inside PostgreSQL, preserve `SERIALIZABLE` / `acks=all`, and filter `Errors` strictly on `item.isError`.
 - On copy buttons, copy real protocol text such as `SQL`, `CLI`, `grpcurl`, `cURL`, or `JSON` and persist `Copied` state until selection changes without `setTimeout`.
 - Close modals and custom popovers on `Escape` and backdrop click, calling `.focus()` synchronously after unhiding.
