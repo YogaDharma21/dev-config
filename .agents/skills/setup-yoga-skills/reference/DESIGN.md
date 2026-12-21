@@ -104,7 +104,8 @@ body { background-color: var(--bg-canvas); color: var(--fg); }
 - Use `min-h-8 h-auto py-1 flex-wrap gap-2 overflow-hidden` on inner pane headers with `whitespace-nowrap shrink-0` buttons and chips.
 - Always pair `lg:hidden` bottom `<nav>` with `hidden lg:flex` or `lg:block` on desktop panes, never `md:flex`.
 - Keep default desktop pane tagged `lg:flex` or `lg:block`, and reset pane visibility on `matchMedia('(min-width: 1024px)')` change so resizing up never strands a pane hidden.
-- Put `flex-1 min-h-0 min-w-0` on toggled panes as **direct siblings** of `<main>`, with zero intermediate `flex-1` wrapper divs.
+- Put `flex-1 min-h-0 min-w-0` on toggled panes as **direct siblings** of `<main>`, with zero intermediate `flex-1` wrapper divs. Always declare an explicit viewport height floor such as `min-h-[calc(100dvh-88px)] lg:min-h-0 lg:h-full` on full-bleed mobile canvas or absolute-child graph hosts inside `body.min-h-screen` so children never collapse to `0px`.
+- Size sticky mobile timeline/Gantt label columns to fit the longest domain ID at `12px` mono such as `w-28` minimum, and fill mobile primary tabs below compact summary cards with upcoming rows or key telemetry so vertical dead void stays under `25%`.
 - Never pair `flex-1` with percentage widths like `lg:w-[58%]`; use CSS Grid fractions `lg:grid-cols-[minmax(0,58fr)_minmax(0,42fr)]`.
 - Put `pb-11 lg:pb-0` on `<main>` above fixed `h-11 bottom-0` mobile `<nav>`.
 
@@ -138,7 +139,11 @@ function setMobileTab(activeId, allIds) {
 - On filter or search changes, auto-select `filtered[0]` whenever the active selection falls outside the filtered result set, then re-render every dependent pane together.
 - Render real algorithm output inside procedural previews matching every exposed uniform slider, and derive oscilloscope/chart measurements, decode frame timestamps, and SNR curves directly from the live generator functions with opaque pill backgrounds behind edge-crossing text.
 - Render at least `8` to `12` realistic domain items filling `>= 75%` of pane height with zero large dead black voids.
-- On horizontal timelines, waterfalls, or Gantt tracks: put ruler inside `<div class="flex-1 pr-[64px]"><div class="relative w-full h-full"></div></div>` matching bar tracks exactly, placing ticks at `left: (t / total) * 100%` with `translate-x-[-100%]` on the final tick.
+- On horizontal timelines, waterfalls, or Gantt tracks: put ruler inside `<div class="flex-1 pr-[64px]"><div class="relative w-full h-full"></div></div>` matching bar tracks exactly, placing ticks at `left: (t / total) * 100%` with `t < 24` on 24h axes, subtle vertical gridlines across row tracks, live cursor flags in a separate top rail above hour labels, and auto-scroll mobile timelines near the active cursor on load.
+- Derive waveform traces, trigger threshold lines, and axis tick labels from one shared projection helper such as `voltsToY(v)` inside canvas coordinates; zoom horizontal timebases by `tb / baseTb` while keeping signal frequency readouts invariant; draw digital logic traces as strict orthogonal steps with vertical transitions at every boundary including inter-frame gaps.
+- Render live procedural shader previews with WebGL or dirty-rendered offscreen half-res buffers targeting `60 FPS`, freeze FPS text to `Paused` when stopped, wire every displayed uniform slider inside exported code, and keep default `fitView()` zoom at `>= 0.85` with forward non-crossing cable routing.
+- Keep effective rendered text `>= 11px` even after SVG `viewBox` or CSS `scale()` transforms, e.g. set SVG `font-size="13"` inside shrunk plots.
+- Derive active button, chip, and popover styles solely from central state, clear dependent panes with an empty state message on zero-match filters, and wire or delete every shortcut hint in `title` attributes.
 - Wrap wide timelines in `overflow-x-auto` with `min-w-[680px]` inner track and `sticky left-0 z-10 w-36 sm:w-56` label column so `>= 240px` stays visible for bars on `390px`.
 - Stack diff/code comparisons behind a `Before / After` tab switch below `1536px` using `whitespace-pre overflow-x-auto`; never use `break-all`.
 - Keep every fixture mathematically self-consistent: child timestamps clamped silently inside parent bounds via non-throwing `clamp()`, plots and live dots computed from one shared math function, SVG `<text>` emitted by JS from the same scale helper as curves/gridlines, and zero `preserveAspectRatio="none"` on SVGs containing circles or crisp markers.
