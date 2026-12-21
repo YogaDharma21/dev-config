@@ -89,16 +89,18 @@ Always set `font-family: "IBM Plex Sans", system-ui, sans-serif;` on `body` and 
 
 ### Scale and Floor
 
-| Role | Family | Weight | Size | Notes |
-|---|---|---|---|---|
-| Meta / Header / Ruler | `IBM Plex Mono` | 500 | 11px | Floor minimum; never render text below `11px` |
-| Label | `IBM Plex Sans` | 500 | 12px | Sentence-case UI field and control labels |
-| Code / Diff / Table | `IBM Plex Mono` | 400 / 500 | 12px | `tabular-nums slashed-zero`, `line-height: 1.45` |
-| Body / List Row | `IBM Plex Sans` | 400 / 500 | 13px | Tight editorial spacing, `line-height: 1.4` |
-| Panel Title | `IBM Plex Sans` | 600 | 14px - 15px | `letter-spacing: -0.015em` |
-| Section Heading | `IBM Plex Sans` | 600 | 18px - 20px | `letter-spacing: -0.02em` |
-| Metric Readout | `IBM Plex Mono` | 500 / 600 | 20px - 26px | `tabular-nums slashed-zero`, `-0.03em` |
-| Focal Readout | `IBM Plex Mono` | 600 | `clamp(24px, 5vw, 40px)` | `tabular-nums slashed-zero`, `whitespace-nowrap` |
+| Role | Family | Weight | Size | Line Height | Letter Spacing |
+|---|---|---|---|---|---|
+| Meta / Header / Ruler | `IBM Plex Mono` | 500 | 11px | 1.2 | `0.02em` |
+| Label | `IBM Plex Sans` | 500 | 12px | 1.3 | `0em` |
+| Code / Diff / Table | `IBM Plex Mono` | 400 | 12px | 1.45 | `0em` |
+| Body / List Row | `IBM Plex Sans` | 400 | 13px | 1.4 | `0em` |
+| Panel Title | `IBM Plex Sans` | 600 | 14px | 1.3 | `-0.015em` |
+| Section Heading | `IBM Plex Sans` | 600 | 18px | 1.25 | `-0.02em` |
+| Metric Readout | `IBM Plex Mono` | 600 | 22px | 1.15 | `-0.03em` |
+| Focal Readout | `IBM Plex Mono` | 600 | 32px | 1.05 | `-0.04em` |
+
+Apply `font-variant-numeric: tabular-nums slashed-zero` exclusively via CSS rules on `.mono` and numeric elements, NEVER inside a `letterSpacing` token string. Strict minimum font size is **`11px`**: never emit `text-[9px]`, `text-[10px]`, SVG `font-size="9"`, or SVG `font-size="10"` anywhere, including clip titles, M/S/R toggles, pan labels, EQ Hz ticks, timeline bars, or badge text. Size desktop focal readouts fluidly with CSS `clamp(24px, 5vw, 40px)` and `whitespace-nowrap`.
 
 ### Formatting Rules
 
@@ -120,12 +122,12 @@ Details that separate real shipped software from AI mockups:
 - **Tactile toggles & indicators:** compact `6px` circular LED dots for status using `--ok`, `--warn`, `--err`, or `--signal` paired with terse labels or abbreviations such as `M`, `S`, `412ms`, or `ETA 14:20` instead of verbose status pills.
 - **Active edge markers:** mark the selected item with a sharp `2px` `--signal` left or bottom edge accent. Active horizontal nav underlines must sit flush on the header border using `h-full flex items-center`, never floated upward via `pb-1`.
 - **Real data graphics - minimum craft bar:**
-  - Audio/video tracks must draw **multiple distinct clip regions with silence gaps, vertical bar-beat gridlines, fade-in/out envelopes, and mirrored peak/RMS waveforms**, never unbroken uniform sawtooth/sine zigzags. Loop mode must draw an explicit loop bracket on the ruler.
-  - Faders and sliders must **never** apply `overflow-hidden` to the outer track containing a protruding thumb; clip only the inner fill bar. Stereo VU meters must fill edge-to-edge proportionally with `20` to `32` discrete LED segments matching the dB readout.
-  - EQ panels must draw an inline SVG frequency-response curve aligned to real Hz ticks instead of 3 static boxes.
-  - Spatial maps must use `preserveAspectRatio="xMidYMid meet"` inside padded viewBoxes so zero labels clip, curved coastlines, bathymetry contours, depth soundings, compass rose, zoom controls, non-overlapping vessel callsigns, and time-accurate sparkline markers aligned strictly to the UTC clock.
-  - Waterfall/trace timelines must draw vertical ruler gridlines down through the spans and give labeled span bars at least `20px` height so `11px` text never clips.
-- **Interactive state parity:** clicking any track, vessel, span, or row must synchronize ALL dependent panes, manifest values, selected indicators, fader levels, rotary pan angle, and inspector JSON via JavaScript, never updating just a single title string.
+  - Audio/video tracks must draw **multiple distinct clip regions with silence gaps, vertical bar-beat gridlines inside lanes, shaded triangular fade-in/out envelope polygons rather than harsh slash lines, and mirrored peak/RMS waveforms**, never unbroken uniform sawtooth/sine zigzags. Loop mode must draw an explicit loop bracket on the ruler. Keep the playhead triangle cap outside any `overflow-hidden` container so it never clips.
+  - Faders and sliders must **never** apply `overflow-hidden` to the outer track containing a protruding thumb; clip only the inner fill bar, render filled `--signal` progress tracks on both WebKit and Mozilla `::-moz-range-track`, show `0dB / -6dB / -12 / -inf` scale ticks, include a dedicated Master strip, and remove `shadow-sm` from thumbs. Stereo VU meters must fill edge-to-edge proportionally with `20` to `32` discrete LED segments matching live dB, zeroed when muted and silenced on non-soloed tracks during solo.
+  - EQ panels must draw an inline SVG frequency-response curve aligned to real `11px` Hz ticks that updates dynamically when sliders move.
+  - Spatial maps must use `preserveAspectRatio="xMidYMid meet"` with **viewBox coordinates padded strictly outside floating corner panel footprints at `1280x720`** so compass roses, depth soundings, breakwaters, and callsigns never hide behind overlays. Draw curved coastlines, bathymetry contours, depth soundings matching vessel drafts, quay aprons with gantry-shaped crane SVGs instead of `+` crosshairs, shipping lanes connected to **every** active terminal including Terminal 2, zoom plus pointer-drag pan controls, full-opacity `1.0` contrast on colored timeline bars, no double-booked pilots, and tide curve markers computed from exact clock fraction `(t - tStart) / (tEnd - tStart) * width` matching `RISING` or `FALLING` curve slope.
+  - Waterfall/trace timelines must draw vertical ruler gridlines down through the spans, give labeled span bars at least `20px` height with zero truncated text redundant to the left label, enforce sequential timestamp containment, maintain valid database engine semantics without inventing planner cost drops from `SKIP LOCKED`, and fill lower diff/inspector panes with meaningful plan or buffer summary rows rather than 40% empty voids.
+- **Interactive state parity & live wiring:** every visible button, tab, rail icon, fader, pan knob, scrubber, filter, and advertised keycap must have a live JS handler that mutates state across ALL dependent panes. Never ship fake `setTimeout` label resets, dead `href="#"` links, or unimplemented advertised shortcuts; omit controls you do not wire. Consistent numeric decimals and commas must match across waterfall, tree, badges, diff, and JSON payload.
 - **Subtle pixel-halftone art:** allowed strictly when purposeful, such as a compact brand mark, empty-state glyph, or hardware grille accent built from square `2px`-radius micro-cells at `0.40` to `1.0` opacity in `--signal` or `--fg`.
 - **Custom controls only:** set `color-scheme: dark` on `:root` and `html`. Replace raw native `<select>` popups, `<input type="number">` white spinners, raw `<input type="date">` browser popups, and unfilled range tracks with styled `.overlay` popovers, `inputmode="decimal"` fields, and custom `appearance: none` sliders with filled `--signal` progress segments.
 
@@ -138,16 +140,22 @@ Details that separate real shipped software from AI mockups:
 ## Shapes, Nesting, Elevation, and Motion
 
 - **Concentric radii:** `2px` pixel cells, meter bars, and span ticks; `4px` cards, panes, keycaps, tracks, and inner controls; `6px` outer modules and drawers; `8px` buttons, inputs, and segmented controls; `12px` floating dialogs/popovers only; `9999px` LED dots and circular knobs/avatars.
-- **Pane splitting over nested cards:** separate docked regions with single `1px` `--border` divider lines directly on the canvas as split panes, NOT bordered cards stacked inside bordered panels inside bordered outer wrappers. Max **one border layer** on any visible container.
-- **Shadows:** `none` on every static panel, bar, track, and rail. Reserve `0 16px 32px -12px rgba(0, 0, 0, 0.72)` strictly for floating `.overlay` menus, popovers, command palettes, and modals.
+- **Pane splitting over nested cards:** separate docked regions with single `1px` `--border` divider lines directly on the canvas as split panes, NOT bordered cards stacked inside bordered panels inside bordered outer wrappers. Inside cards or panels, use borderless `--bg-abyss` / `--bg-panel` / `--*-bg` tonal fills on tags, slider boxes, timeline bars, and diff chips. Max **one border layer** on any visible container.
+- **Shadows & Opaque Overlays:** `none` on every static panel, bar, track, fader thumb, and rail. Floating `.overlay` panels must use crisp opaque `rgba(25, 25, 34, 0.96)` or `--bg-panel` with `0 16px 32px -12px rgba(0, 0, 0, 0.72)` and **ZERO `backdrop-filter: blur()`** glassmorphism.
 - **Mechanical motion:** `120ms cubic-bezier(0.2, 0, 0, 1)` on color, background, and border transitions; `100ms` `scale(0.98)` only on compact hardware buttons/toggles; zero bouncy springs or `duration-300` transitions.
 
-## Responsive Mechanics
+## Responsive Mechanics - Mobile 390px Architecture
 
-- **Desktop first, `390px` safe:** use `min-w-0 flex-1` on every flex main column and `min-h-screen` natural scroll or tightly scoped independent scroll panes so controls never clip off screen.
-- **Sidebar and drawer collapse:** desktop side rails and inspector drawers `>= 240px` must carry `hidden lg:flex` so they collapse cleanly below `1024px` and never crush a `390px` phone canvas below full width. Pair with a compact mobile header, drawer trigger or `max 5` tab bottom bar with `44px` tap targets, and `pb-20 lg:pb-6` clearance.
-- **Keep playheads and rulers aligned:** never hide a vertical playhead line with `hidden md:block` while leaving its ruler marker visible; keep both synchronized inside the scrollable timeline wrapper.
-- **Data tables and timelines:** wrap wide horizontal timelines, multitrack lanes, waterfalls, code diffs, and dense tables cleanly in `overflow-x-auto` so `390px` screens scroll smoothly with zero clipping.
+- **Scroll safety:** set `min-h-screen lg:h-screen lg:overflow-hidden` on `body`, never unconditional `h-screen overflow-hidden`, so mobile content never clips below the fold.
+- **Single-pane mobile mode below `1024px`:** multi-pane desktop tools must present a compact `44px`-tap-target mobile tab switcher so only **one primary pane** fills `390px` width at a time:
+  - DAW / workstation: switch between `Timeline`, `Mixer`, and `EQ` so track lanes and `8` channel strips never crush together.
+  - Spatial map console: switch between `Map`, `Queue`, and `Manifest` so two `fixed bottom-4` cards never collide and cover each other.
+  - IDE / debugger: switch between `Waterfall`, `Diff`, and `Inspector` so bars, SQL diff, and JSON payload each get full width.
+- **Flexible headers:** use `min-h-9 h-auto py-1.5 flex-wrap` instead of fixed `h-9` on panel headers so wrapped titles never burst vertically out of bars. Hide secondary telemetry pills and desktop shortcut keycaps like `Cmd+K` below `640px` using `hidden sm:flex` so mobile titles never clip or overlap buttons.
+- **Guarded horizontal scroll:** wrap wide horizontal timelines, multitrack lanes, waterfalls, and code diffs inside `overflow-x-auto` containers with explicit `min-w-[680px]` inner tracks so rulers, timestamps, and bars never smear on `390px`. Never apply unguarded fixed grid widths such as `w-56`, `w-[340px]`, or `grid-cols-[260px_1fr_76px]` directly inside a narrow flex row without `overflow-x-auto`.
+- **Keep playheads and rulers aligned:** never hide a vertical playhead line with `hidden md:block` while leaving its ruler marker visible; keep both inside the single scrollable timeline wrapper.
+- **Portrait-safe maps:** on `< 640px`, reframe the SVG `viewBox` cleanly around the active sector or selected vessel rather than shrinking a `16:9` chart into a tiny unreadable ribbon.
+- **Scrollable queue cues:** when a list clips below `max-h`, render a bottom gradient fade or crisp count readout such as `Showing 5 / 10 - Scroll`.
 
 ## Banned Patterns
 
@@ -158,7 +166,8 @@ Details that separate real shipped software from AI mockups:
 - Nested 4-sided borders on calendar cells, table rows, or status chips inside bordered cards.
 - Raw native OS `<select>`, `type="number"` spinner boxes, `type="date"` icons, or unfilled range slider tracks.
 - Cliché AI names, generic `8px blue dot + wordmark` marks, filler subtitles, empty placeholder boxes, duplicate primary CTAs or KPI readouts, text below `11px`, emojis, `<title>` or label em/en dashes, count or notation parentheses like `All (6)`, `TRACKS (6)`, `CENTER (C)`, or `EXPLAIN (ANALYZE, BUFFERS)`, `ACTIVE` EQ badges, ASCII `->` arrows, and domain-wrong actions like `Copy cURL` on database spans.
-- Uniform repeating sawtooth/sine waveforms without clips or silence gaps, `preserveAspectRatio="slice"` maps that chop labels, `overflow-hidden` clipping protruding fader thumbs, `display: flex` collapsing spaces in JSON/code lines, duplicate `<link>` stylesheet tags, unused Material Design 3 token bloat, and 1-item font arrays missing fallbacks.
+- Uniform repeating sawtooth/sine waveforms without clips or silence gaps, `preserveAspectRatio="slice"` maps that chop labels, `backdrop-filter: blur()` glassmorphism overlays, `overflow-hidden` clipping protruding fader thumbs or playhead caps, `display: flex` collapsing spaces in JSON/code lines, duplicate `<link>` stylesheet tags, unused Material Design 3 token bloat, 1-item font arrays missing fallbacks, invalid `letterSpacing` strings, `href="#"` dead stubs, and fake `setTimeout` action labels.
+- Sub-floor text `text-[9px]`, `text-[10px]`, `font-size="9"`, or `font-size="10"`, unconditional `h-screen overflow-hidden` on `body`, fixed `h-9` headers that burst on wrap, colliding `fixed bottom-4` mobile overlays, and unguarded `w-56` / `w-[340px]` / `grid-cols-[260px_1fr_76px]` widths on `390px`.
 
 ## Quick Start - CSS Custom Properties
 
