@@ -16,8 +16,8 @@ Apply the same palette, radii, typography, and Silence Test across every medium 
 | Public landing pages | Dark `#111016` | Concise 3 to 5 item header only; never expose full internal app nav on landing |
 | Mobile apps and PWAs | Dark `#111016` | Edge-to-edge bottom tab bar max 5 items, `44px` tap targets, safe-area inset padding, zero top hamburger drawer |
 | Desktop tools and inspectors | Dark `#111016` | Split panes, hairline vertical dividers, mono status strip, keyboard-first popovers |
-| Slides, decks, and posters | Dark or Light | `16:9` frame, one focal idea per slide, oversized `slashed-zero` anchor figure, generous negative space, zero bullet walls |
-| Docs, PDF reports, and Notion | Light `#f1f0eb` | Warm paper print-friendly canvas, `1px` horizontal table rules, calm margins, zero dark ink waste |
+| Slides, decks, and posters | Light `#f1f0eb` or Dark `#111016` | Borderless `16:9` frame with zero outer card border around inner panels, one focal idea per slide, oversized `slashed-zero` anchor figure, aligned baselines, zero bullet walls |
+| Docs, PDF reports, and Notion | Light `#f1f0eb` | Warm paper print-friendly canvas by default, `1px` horizontal table rules, calm margins, zero dark ink waste |
 | Inline host HTML visuals | Host `:root` vars | Transparent outer wrapper inheriting host colors and fonts while enforcing `11px` floor, `6px`/`8px` radii, one-border cap, and Silence Test |
 
 ## Creative Signature Slot
@@ -147,14 +147,16 @@ Keep the exact neutral canvas and warm stone anchor for any project. Swap only `
 
 | Role | Family | Weight | Size | Line Height | Letter Spacing | Token |
 |------|--------|--------|------|-------------|----------------|-------|
-| Table Header / Meta | Sans or Mono | 500 | 11px | 1.3 | `0.02em` | `--text-meta` |
-| Label | Sans | 500 | 12px | 1.3 | Normal, sentence-case | `--text-label` |
-| Body / Row | Sans | 400 / 500 | 13px - 14px | 1.4 | Normal | `--text-body` |
-| Card Title | Sans | 500 / 600 | 15px | 1.3 | `-0.015em` | `--text-card-title` |
-| Section Header | Sans | 600 | 18px - 20px | 1.25 | `-0.02em` | `--text-section` |
-| Metric Value | Mono | 500 / 600 | 20px - 26px | 1.15 | `-0.03em`, `tabular-nums slashed-zero` | `--text-metric` |
-| Primary Display Figure | Mono | 500 / 600 | 32px - 44px | 1.05 | `-0.04em`, `tabular-nums slashed-zero` | `--text-display` |
-| Focus Mode Timer | Mono | 600 / 700 | 56px - 96px | 1.0 | `tracking-tighter`, `tabular-nums slashed-zero` | `--text-focus` |
+| Table Header / Meta | `IBM Plex Sans` | 500 | 11px | 1.3 | `0.02em` | `--text-meta` |
+| Label | `IBM Plex Sans` | 500 | 12px | 1.3 | Normal, sentence-case | `--text-label` |
+| Body / Row | `IBM Plex Sans` | 400 / 500 | 13px - 14px | 1.4 | Normal | `--text-body` |
+| Card Title | `IBM Plex Sans` | 500 / 600 | 15px | 1.3 | `-0.015em` | `--text-card-title` |
+| Section Header | `IBM Plex Sans` | 600 | 18px - 20px | 1.25 | `-0.02em` | `--text-section` |
+| Metric Value | `IBM Plex Mono` | 500 / 600 | 20px - 26px | 1.15 | `-0.03em`, `tabular-nums slashed-zero` | `--text-metric` |
+| Primary Display Figure | `IBM Plex Mono` | 500 / 600 | `clamp(28px, 6vw, 44px)` | 1.05 | `-0.04em`, `tabular-nums slashed-zero` | `--text-display` |
+| Focus Mode Timer | `IBM Plex Mono` | 600 / 700 | `clamp(48px, 12vw, 88px)` | 1.0 | `tracking-tighter`, `tabular-nums slashed-zero` | `--text-focus` |
+
+Always declare each font family as a bare single name, either `IBM Plex Sans` or `IBM Plex Mono`, in design-token manifests and separate fallbacks as distinct CSS array items such as `["IBM Plex Sans", "system-ui", "sans-serif"]` so Tailwind and browsers never quote a comma-joined family name and fall back to serif. Always set `font-family: "IBM Plex Sans", system-ui, sans-serif;` on `body` and `font-family: "IBM Plex Mono", ui-monospace, monospace;` on `.tabular-mono`.
 
 Minimum font size across the interface is `11px`. Use `12px` sentence-case labels for standard UI fields; short `11px` uppercase tracked markers are allowed strictly for top telemetry tickers and inside solid pigment focal blocks.
 
@@ -221,7 +223,7 @@ Enforce a **one-border-layer maximum**. Never wrap a bordered card inside a bord
 Flat `#1b1a22` dark or `#faf9f5` light surface using `bg-card`, `1px` border `border-border`, `4px` to `6px` radius, and `shadow-none`. Header uses a plain `15px` medium or semibold title and an optional action control only when actionable. Zero subtitle fluff, zero decorative `surface-inset` icon boxes.
 
 ### Pigment Focal Block
-Solid flat `--pigment` block with `--pigment-foreground` ink, zero border, zero gradient, zero corner lines, and `4px` to `6px` radius. Holds one primary `IBM Plex Mono` `slashed-zero` display figure and an optional compact slash ratio such as `/ 6H`. Limit to one `--pigment` block per viewport.
+Solid flat `--pigment` block with `--pigment-foreground` ink, zero border, zero gradient, zero corner lines, and `4px` to `6px` radius. Holds one primary `IBM Plex Mono` `slashed-zero` display figure sized with `clamp(28px, 6vw, 44px)` and `whitespace-nowrap` so slash ratios like `34.5 / 40H` never break onto two lines on `390px`. When matching a taller sibling card, anchor a concise `11px` mono header at top and one compact hairline-separated footer line at bottom instead of leaving empty mid-block voids. Limit to one `--pigment` block per viewport.
 
 ### Warm Stone Action Block
 Solid flat `--stone` block with `--stone-foreground` ink, zero border, and `4px` to `6px` radius. Pairs a short uppercase 1 to 3 word action label with a circular arrow trigger and optional compact numeric count. Size height tightly to content using `self-start` or compact padding, typically `88px` to `140px`; never stretch into a tall empty slab beside a taller sibling card. Limit to one `--stone` block per viewport.
@@ -229,14 +231,14 @@ Solid flat `--stone` block with `--stone-foreground` ink, zero border, and `4px`
 ### Telemetry Strip
 Single slim horizontal readout strip using `1px` bottom border or `divide-x divide-border`. Displays 3 to 6 short `LABEL VALUE` pairs in `11px` `IBM Plex Mono` with `flex-wrap gap-x-6 gap-y-2` or a responsive CSS grid with explicit horizontal and vertical gaps so wrapped pairs on `390px` viewports never collide. Zero surrounding card wrapper and zero explanatory subtext.
 
-### Data Charts
-Use clean **solid flat fills** only: muted neutral bars for baseline values and `--pigment-text` or `--foreground` for the active or peak value. Cap vertical bar width at `24px` to `44px` rather than wide full-slot slabs. Include a `1px` `border-subtle` baseline rule, one max or peak reference tick in `11px` mono, and concise hover or top numeric value labels so charts read immediately as data. Pixel-grid heatmaps are allowed where each square cell encodes real data density. Never apply diagonal hatch lines, striped patterns, rainbow gradients, or busy gridlines.
+### Data Charts and Heatmaps
+Use clean **solid flat fills** only: muted neutral bars for baseline values and `--pigment-text` or `--foreground` for the active or peak value. Cap vertical bar width at `24px` to `44px` rather than wide full-slot slabs. Scale the peak bar to fill `80%` to `90%` of the plot height so charts never leave a hollow ceiling. Include a `1px` `border-subtle` baseline rule, one max or peak reference tick in `11px` mono, and concise hover or top numeric value labels so charts read immediately as data. For habit or activity heatmaps, keep square cells compact at `16px` to `26px` with `rounded-[2px]`, subtle `1px` `border-subtle` empty units, and crisp `--pigment-text` intensity steps at `0.35`, `0.65`, and `1.0` instead of giant chunky blocks dominating mobile screens. Never apply diagonal hatch lines, striped patterns, rainbow gradients, or busy gridlines.
 
 ### Responsive Tables and Dense Lists
-Wrap multi-column tables in `overflow-x-auto` with `min-w-0` parent constraints, or collapse 4+ column tables into compact stacked row cards below `640px`. Never clip trailing numeric columns such as currency or totals at `390px`. Prevent wrapping on IDs, dates, ratios, and money via `whitespace-nowrap`.
+For 4+ column data tables on responsive web apps, render `hidden sm:table` for desktop and a compact `sm:hidden` stacked row list below `640px` showing ID, primary title, ratio, and currency so trailing columns never vanish off a `390px` screen. If horizontal scrolling is mandatory for wide spreadsheets, wrap strictly in `overflow-x-auto` with `min-w-0` parent constraints and a visible edge scroll affordance. Prevent wrapping on IDs, dates, ratios, and money via `whitespace-nowrap`. Keep completed checklist items at readable `--muted-foreground` contrast at or above `4.72:1` rather than faint faded text.
 
 ### Navigation Shell
-Desktop apps use a fixed `48px` top bar or slim `56px` icon rail or `220px` collapsible left rail with `1px` `border-border` and `shadow-none`. Public landing pages show a concise 3 to 5 item header only. Mobile `< 640px` uses an edge-to-edge full-width bottom tab bar with max 5 routes, `44px` tap targets, and safe-area padding `pb-[env(safe-area-inset-bottom)]`. Put extra routes inside a single `More` sheet instead of a top-bar hamburger `Menu` drawer. Floating centered `rounded-full` pill docks are banned. Render the dark/light theme switcher in one canonical location per screen, never duplicated in both top bar and settings card.
+Desktop apps use a fixed `48px` top bar or slim `56px` icon rail or `220px` collapsible left rail with `1px` `border-border` and `shadow-none`. Public landing pages show a concise 3 to 5 item header only. Responsive web apps and mobile `< 640px` views must show an edge-to-edge full-width bottom tab bar using `flex sm:hidden fixed bottom-0` with max 5 routes, `44px` tap targets, and safe-area padding `pb-[env(safe-area-inset-bottom)]` instead of hiding links or using a top-bar hamburger `Menu` drawer. Put extra routes inside a single `More` sheet. Prefer a `11px` mono date stamp such as `MON DEC 21` in quiet mobile headers over unlabeled three-dot icons. Floating centered `rounded-full` pill docks are banned. Render the dark/light theme switcher in one canonical location per screen, never duplicated in both top bar and settings card.
 
 ### Primary and Secondary Buttons
 Desktop height `36px` via `h-9`, mobile touch height `44px` via `h-11`, `8px` radius `rounded-md`. Primary uses `bg-primary text-primary-foreground px-4`. Secondary uses `border border-border text-foreground hover:bg-secondary px-3` with `1px` border only.
@@ -272,6 +274,9 @@ Use crisp mechanical timing: `transition-colors duration-120 ease-[cubic-bezier(
 - Do not add diagonal hatch lines, striped SVG patterns, or textured noise inside chart bars or cards.
 - Do not add decorative corner wireframe arcs, crosshairs, or random line overlays on solid pigment blocks or cards.
 - Do not nest bordered cards or 4-sided calendar cells more than one layer deep; use `border-subtle` hairlines inside outer containers.
+- Do not wrap a `16:9` slide or report layout in a bordered outer card around bordered inner panels; keep the outer canvas borderless.
+- Do not pack fallback fonts inside a single quoted family string like `"IBM Plex Sans, sans-serif"`, which triggers browser serif fallback; keep each token family a bare single name.
+- Do not break slash ratios like `34.5 / 40H` across lines on `390px`, hide mobile nav links, or render giant `40px+` heatmap squares on phones.
 - Do not render top-bar hamburger `Menu` drawers for primary mobile nav, duplicate theme toggles on one screen, or wide chunky bar charts without value ticks.
 - Do not stretch Warm Stone blocks into tall blank slabs or emit inconsistent decimal currency like `$4,287.5`.
 - Do not render unstyled native OS `<select>` popups, white `<input type="number">` spinner boxes, unfilled range tracks, or raw `<input type="date">` browser icons and popovers. Use custom `.overlay` pickers and `color-scheme` matching the active theme.
