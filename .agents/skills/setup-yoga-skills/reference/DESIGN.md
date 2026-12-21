@@ -1,10 +1,24 @@
 # Yoga Design System - Style Reference
 
-> High-density, editorial dark-first interfaces with deep slate-ink surfaces, solid steel-blue and warm-stone focal blocks, slashed-zero telemetry figures, crisp pixel-halftone art, and zero filler copy.
+> High-density, editorial dark-first design system for web apps, mobile apps, desktop tools, decks, docs, and inline HTML visuals. Slate-ink surfaces, solid steel-blue and warm-stone focal blocks, slashed-zero telemetry figures, crisp pixel-halftone art, and zero filler copy.
 
 **Theme:** dark-first slate-ink with warm paper light mode and swappable single-pigment accent
 
 Yoga Design System pairs disciplined minimalism with one deliberate creative signature per primary view. Static neutral layers use tonal separation, crisp `1px` hairline borders, tighter `4px` to `6px` architectural corners, and `shadow-none`, reserving `0 16px 32px -12px rgba(0, 0, 0, 0.65)` strictly for floating menus, popovers, and dialogs. Instead of stamping identical grey boxes across a screen, up to two focal blocks invert to uninterrupted solid pigment fills such as Steel Blue `#506384` and Warm Stone `#b0afa6`. All contrast pairings are verified at or above 4.72:1 WCAG AA across dark and light modes.
+
+## Surface Adaptation Matrix
+
+Apply the same palette, radii, typography, and Silence Test across every medium while adapting layout and mode to fit the canvas.
+
+| Surface | Default Mode | Layout and Chrome Rules |
+|---|---|---|
+| Web apps and dashboards | Dark `#111016` | Asymmetric bento, `48px` top bar or slim left rail, `max-w-7xl` |
+| Public landing pages | Dark `#111016` | Concise 3 to 5 item header only; never expose full internal app nav on landing |
+| Mobile apps and PWAs | Dark `#111016` | Edge-to-edge bottom tab bar max 5 items, `44px` tap targets, safe-area inset padding, zero top hamburger drawer |
+| Desktop tools and inspectors | Dark `#111016` | Split panes, hairline vertical dividers, mono status strip, keyboard-first popovers |
+| Slides, decks, and posters | Dark or Light | `16:9` frame, one focal idea per slide, oversized `slashed-zero` anchor figure, generous negative space, zero bullet walls |
+| Docs, PDF reports, and Notion | Light `#f1f0eb` | Warm paper print-friendly canvas, `1px` horizontal table rules, calm margins, zero dark ink waste |
+| Inline host HTML visuals | Host `:root` vars | Transparent outer wrapper inheriting host colors and fonts while enforcing `11px` floor, `6px`/`8px` radii, one-border cap, and Silence Test |
 
 ## Creative Signature Slot
 
@@ -41,7 +55,7 @@ Before keeping any word on screen, apply the Silence Test: if the title, button,
 
 Blanket bans on visual craft produce sterile grey templates. Replace decorative clutter with a strict, high-taste art budget:
 
-- **Allowed:** max 1 geometric pixel-halftone or crisp solid-shape SVG accent per primary view, rendered with square micro-cells on a clean grid. It must stay strictly subordinate to UX and hide or collapse cleanly on narrow `390px` viewports if it crowds controls.
+- **Allowed:** max 1 geometric pixel-halftone or crisp solid-shape SVG accent per primary view, rendered with square micro-cells on a clean grid. Use `--pigment-text` or monochrome `--foreground` with active cell opacity between `0.35` and `1.0` so marks stay crisp rather than fading into `#1b1a22` dark panels. Hide or collapse cleanly on narrow `390px` viewports if it crowds controls.
 - **Banned:**
   - ASCII art, box-drawing characters, and text-symbol wireframes.
   - Diagonal hatch lines, striped SVG patterns, or textured noise inside chart bars and cards.
@@ -144,6 +158,12 @@ Keep the exact neutral canvas and warm stone anchor for any project. Swap only `
 
 Minimum font size across the interface is `11px`. Use `12px` sentence-case labels for standard UI fields; short `11px` uppercase tracked markers are allowed strictly for top telemetry tickers and inside solid pigment focal blocks.
 
+### Data and String Formatting
+
+- Apply `whitespace-nowrap` to resource IDs such as `PRJ-041`, ISO dates such as `2026-12-28`, slash ratios such as `24.5 / 32H`, and currency figures.
+- Format fractional currency consistently to two decimals such as `$4,287.50` across all tables, lists, and JS formatters; never emit `$4,287.5`. Whole-dollar KPI headlines like `$12,145` are allowed when consistent within that view.
+- Enforce `humanize` inside **dynamic JS data arrays and template strings** as well as static HTML: zero em dashes, zero en dashes, zero parentheses in labels, zero emojis. Use ASCII hyphens such as `Deep Work - PRJ-041`.
+
 ## Tokens - Spacing and Shapes
 
 **Base unit:** `4px`  
@@ -179,7 +199,7 @@ Architectural surfaces stay crisp and tight; controls stay slightly softer.
 
 ### Container Nesting Cap
 
-Enforce a **one-border-layer maximum**. Never wrap a bordered card inside a bordered section panel. Inside a card, separate inner groups with whitespace or a single `1px` `border-subtle` horizontal divider.
+Enforce a **one-border-layer maximum**. Never wrap a bordered card inside a bordered section panel. Inside a bordered card, calendar frame, or table container, separate inner cells and groups with whitespace or single `1px` `border-subtle` divider lines, never 4-sided nested `border-border` boxes on every day cell or row.
 
 ### Shadows
 
@@ -204,16 +224,19 @@ Flat `#1b1a22` dark or `#faf9f5` light surface using `bg-card`, `1px` border `bo
 Solid flat `--pigment` block with `--pigment-foreground` ink, zero border, zero gradient, zero corner lines, and `4px` to `6px` radius. Holds one primary `IBM Plex Mono` `slashed-zero` display figure and an optional compact slash ratio such as `/ 6H`. Limit to one `--pigment` block per viewport.
 
 ### Warm Stone Action Block
-Solid flat `--stone` block with `--stone-foreground` ink, zero border, and `4px` to `6px` radius. Pairs a short uppercase 1 to 3 word action label with a circular arrow trigger and optional compact numeric count. Limit to one `--stone` block per viewport.
+Solid flat `--stone` block with `--stone-foreground` ink, zero border, and `4px` to `6px` radius. Pairs a short uppercase 1 to 3 word action label with a circular arrow trigger and optional compact numeric count. Size height tightly to content using `self-start` or compact padding, typically `88px` to `140px`; never stretch into a tall empty slab beside a taller sibling card. Limit to one `--stone` block per viewport.
 
 ### Telemetry Strip
-Single slim horizontal readout strip using `1px` bottom border or `divide-x divide-border`. Displays 3 to 6 short `LABEL VALUE` pairs in `11px` `IBM Plex Mono` with zero surrounding card wrapper and zero explanatory subtext.
+Single slim horizontal readout strip using `1px` bottom border or `divide-x divide-border`. Displays 3 to 6 short `LABEL VALUE` pairs in `11px` `IBM Plex Mono` with `flex-wrap gap-x-6 gap-y-2` or a responsive CSS grid with explicit horizontal and vertical gaps so wrapped pairs on `390px` viewports never collide. Zero surrounding card wrapper and zero explanatory subtext.
 
 ### Data Charts
-Use clean **solid flat fills** only: muted neutral bars for baseline values and `--pigment-text` or `--foreground` for the active or peak value. Pixel-grid heatmaps are allowed where each square cell encodes real data density. Never apply diagonal hatch lines, striped patterns, rainbow gradients, or busy gridlines.
+Use clean **solid flat fills** only: muted neutral bars for baseline values and `--pigment-text` or `--foreground` for the active or peak value. Cap vertical bar width at `24px` to `44px` rather than wide full-slot slabs. Include a `1px` `border-subtle` baseline rule, one max or peak reference tick in `11px` mono, and concise hover or top numeric value labels so charts read immediately as data. Pixel-grid heatmaps are allowed where each square cell encodes real data density. Never apply diagonal hatch lines, striped patterns, rainbow gradients, or busy gridlines.
+
+### Responsive Tables and Dense Lists
+Wrap multi-column tables in `overflow-x-auto` with `min-w-0` parent constraints, or collapse 4+ column tables into compact stacked row cards below `640px`. Never clip trailing numeric columns such as currency or totals at `390px`. Prevent wrapping on IDs, dates, ratios, and money via `whitespace-nowrap`.
 
 ### Navigation Shell
-Desktop uses a fixed `48px` top bar or slim `56px` icon rail or `220px` collapsible left rail with `1px` `border-border` and `shadow-none`. Mobile uses an edge-to-edge full-width bottom tab bar with safe-area padding `pb-[env(safe-area-inset-bottom)]`. Floating centered `rounded-full` pill docks are banned.
+Desktop apps use a fixed `48px` top bar or slim `56px` icon rail or `220px` collapsible left rail with `1px` `border-border` and `shadow-none`. Public landing pages show a concise 3 to 5 item header only. Mobile `< 640px` uses an edge-to-edge full-width bottom tab bar with max 5 routes, `44px` tap targets, and safe-area padding `pb-[env(safe-area-inset-bottom)]`. Put extra routes inside a single `More` sheet instead of a top-bar hamburger `Menu` drawer. Floating centered `rounded-full` pill docks are banned. Render the dark/light theme switcher in one canonical location per screen, never duplicated in both top bar and settings card.
 
 ### Primary and Secondary Buttons
 Desktop height `36px` via `h-9`, mobile touch height `44px` via `h-11`, `8px` radius `rounded-md`. Primary uses `bg-primary text-primary-foreground px-4`. Secondary uses `border border-border text-foreground hover:bg-secondary px-3` with `1px` border only.
@@ -225,7 +248,7 @@ Set `color-scheme: light` on `:root` and `color-scheme: dark` on `.dark` so scro
 - **Selects:** replace raw `<select>` menus with custom ARIA `listbox` triggers and floating `.overlay` popovers using `--popover` background, `1px` `--border`, `--surface` hover rows, keyboard arrow navigation, `Escape` close, and `--pigment` selected accents. Avoid bright OS-blue dropdown highlights.
 - **Number fields:** use `type="text" inputmode="decimal"` with numeric validation, or hide native WebKit and Firefox spinners via `appearance: none` and `appearance: textfield`. Never render raw white OS spinner boxes on dark inputs.
 - **Date and time pickers:** replace raw `<input type="date">` popups and dark-on-dark native icons with a crisp button trigger, `currentColor` SVG icon, and custom `.overlay` calendar grid matching `--pigment` active day styling.
-- **Range sliders:** strip default styling with `appearance: none` and style both WebKit and Mozilla tracks and thumbs using design tokens.
+- **Range sliders:** strip default styling with `appearance: none`, style both WebKit and Mozilla tracks and thumbs using design tokens, and fill the active track segment from minimum to thumb position in `--pigment-text` or `--pigment` via CSS gradient progress variable so the value reads clearly.
 
 ### Motion
 Use crisp mechanical timing: `transition-colors duration-120 ease-[cubic-bezier(0.2,0,0,1)]` on buttons, links, and interactive rows. Allow subtle staggered opacity reveal once on mount for pixel-halftone art cells. Ban bouncy springs and `active:scale-95 transition-all duration-300` on general clickables; allow `active:scale-[0.98] transition-transform duration-100` only on compact square triggers or switches.
@@ -233,13 +256,14 @@ Use crisp mechanical timing: `transition-colors duration-120 ease-[cubic-bezier(
 ## Do's and Don'ts
 
 ### Do
-- Commit to 1 or 2 Creative Signature Slot moves on every primary view.
+- Commit to 1 or 2 Creative Signature Slot moves on every primary view and adapt layout using the Surface Adaptation Matrix for web, mobile, desktop tools, decks, docs, and inline HTML.
 - Use `#111016` canvas, `#1b1a22` cards, `#506384` Steel Blue primary block, and `#b0afa6` Warm Stone action block in dark mode, with `#f1f0eb` paper, `#faf9f5` cards, `#3b4f70` blue block, and `#d8d6cc` stone block in light mode.
 - Apply the Copy Silence Test to every heading, card row, button, and empty state.
-- Use `IBM Plex Mono` with `tabular-nums slashed-zero` for focal numbers, ratios, tickers, code, and timers.
-- Keep static architectural corners tight at `4px` to `6px` and interactive controls at `8px`.
-- Limit pixel-halftone SVG art to 1 clean, non-blocking moment per primary view.
-- Use solid flat bars for charts with one focal highlight color.
+- Use `IBM Plex Mono` with `tabular-nums slashed-zero` for focal numbers, ratios, tickers, code, and timers, plus `whitespace-nowrap` on IDs, dates, ratios, and fixed two-decimal currency.
+- Keep static architectural corners tight at `4px` to `6px`, interactive controls at `8px`, and Warm Stone blocks compactly sized to their content.
+- Limit pixel-halftone SVG art to 1 crisp moment per primary view with active cell opacity `0.35` to `1.0`.
+- Cap bar chart width at `24px` to `44px` with solid flat fills, a `border-subtle` baseline, and compact peak or bar value ticks.
+- Keep wrapped telemetry strips spaced with `gap-x-6 gap-y-2` and verify `390px` mobile layouts show zero clipped columns and use a bottom tab bar.
 
 ### Don't
 - Do not ship uniform grids where every card shares identical dark fill, height, radius, and border.
@@ -247,10 +271,12 @@ Use crisp mechanical timing: `transition-colors duration-120 ease-[cubic-bezier(
 - Do not draw ASCII art, box-drawing diagrams, or text-symbol art anywhere in UI.
 - Do not add diagonal hatch lines, striped SVG patterns, or textured noise inside chart bars or cards.
 - Do not add decorative corner wireframe arcs, crosshairs, or random line overlays on solid pigment blocks or cards.
-- Do not nest bordered cards more than one layer deep.
-- Do not render unstyled native OS `<select>` popups, white `<input type="number">` spinner boxes, or raw `<input type="date">` browser icons and popovers. Use custom `.overlay` pickers and `color-scheme` matching the active theme.
+- Do not nest bordered cards or 4-sided calendar cells more than one layer deep; use `border-subtle` hairlines inside outer containers.
+- Do not render top-bar hamburger `Menu` drawers for primary mobile nav, duplicate theme toggles on one screen, or wide chunky bar charts without value ticks.
+- Do not stretch Warm Stone blocks into tall blank slabs or emit inconsistent decimal currency like `$4,287.5`.
+- Do not render unstyled native OS `<select>` popups, white `<input type="number">` spinner boxes, unfilled range tracks, or raw `<input type="date">` browser icons and popovers. Use custom `.overlay` pickers and `color-scheme` matching the active theme.
 - Do not use pitch black `#000000`, drop shadows on static surfaces, glassmorphism blur, or unprompted purple-blue gradients.
-- Do not use emojis, em dashes, en dashes, or parentheses in UI prose.
+- Do not use emojis, em dashes, en dashes, or parentheses in static UI prose or JS-rendered strings.
 
 ## Surfaces and Elevation
 
