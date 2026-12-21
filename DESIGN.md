@@ -67,7 +67,8 @@ body { background-color: var(--bg-canvas); color: var(--fg); }
 - Never invent neon cyan `#38bdf8`, electric purple gradients, or teal-slate `#0f1418`.
 - Keep `--track-1` through `--track-6` exact; never paint healthy channels with `--err` `#e28d82`.
 - Use explicit arbitrary radii `rounded-[2px]`, `rounded-[4px]`, `rounded-[6px]`, `rounded-[8px]`, `rounded-[12px]`, `rounded-[9999px]`. Never write `rounded DEFAULT` or `rounded lg`.
-- Load `IBM Plex Sans` and `IBM Plex Mono` cleanly; draw inline `16x16` `stroke="currentColor"` SVGs and one custom `16x16` product brand mark. Never render `material-symbols-outlined` ligatures in `<body>`.
+- Use `#0b0b0f` ink on `#93add4` solid signal buttons for `~8.2:1` WCAG AAA contrast; never use `#264162` on `#93add4`.
+- Load `IBM Plex Sans` and `IBM Plex Mono` with full fallback arrays; draw inline `16x16` `stroke="currentColor"` SVGs and one custom `16x16` product brand mark. Never render `material-symbols-outlined` ligatures in `<body>`.
 
 ## 2. Hard Visual, Copy, Border, and Control Bans
 
@@ -98,7 +99,8 @@ body { background-color: var(--bg-canvas); color: var(--fg); }
 ## 4. Shell Skeletons & Mobile 390px Contract
 
 - Set `min-h-screen lg:h-screen lg:overflow-hidden flex flex-col` on `<body>`.
-- Keep `<header>` single-row `h-11` on mobile; hide subtitles, BPM, `<kbd>` chips, and secondary timestamps via `hidden sm:flex`.
+- Keep `<header>` single-row `h-11` on mobile with at most 3 compact clusters; move secondary dropdowns such as timebase into mobile tabs below `1024px` and hide subtitles, BPM, `<kbd>` chips, and secondary timestamps via `hidden sm:flex`.
+- Forbid duplicate visible navigation bars pointing at already-visible desktop panes; hide redundant top nav tabs on `lg:`.
 - Use `min-h-8 h-auto py-1 flex-wrap gap-2 overflow-hidden` on inner pane headers with `whitespace-nowrap shrink-0` buttons and chips.
 - Always pair `lg:hidden` bottom `<nav>` with `hidden lg:flex` or `lg:block` on desktop panes, never `md:flex`.
 - Keep default desktop pane tagged `lg:flex` or `lg:block`, and reset pane visibility on `matchMedia('(min-width: 1024px)')` change so resizing up never strands a pane hidden.
@@ -126,9 +128,15 @@ function setMobileTab(activeId, allIds) {
 ## 5. Single-Assertion Data & Craft Invariants
 
 - Escape all dynamic code/log/label HTML via `const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));`.
-- Style custom `<input type="range">` with both WebKit and Mozilla `--pct` gradient tracks, updated via `el.style.setProperty('--pct', pct + '%')` on load and every `input` event.
+- Style custom `<input type="range">` with paired `::-webkit-slider-runnable-track` AND `::-moz-range-track` `--pct` gradient rules, updated via `el.style.setProperty('--pct', pct + '%')` on load and every `input` event.
 - Exclude only text/search inputs from `Space` hotkeys so dragging a slider never blocks `Space` playback.
-- Update classes, styles, and SVG attributes in place; never wipe `<input>` or slider subtrees inside `input` or `click` handlers.
+- Never wipe `innerHTML` on `pointerdown` before reading/dragging a child element, and never compute drag anchors via `getBoundingClientRect()` inside loops; update classes, styles, and SVG paths in place from state coordinates.
+- Render high-density waveforms, traces, and procedural previews on DPR-aware HTML5 `<canvas>` with `ResizeObserver` and HTML axis/tick labels at `>= 11px` CSS size; never distort text or circles with `preserveAspectRatio="none"` or shrink `1000px` SVG `viewBox` labels to `4px` on `390px`.
+- Plot curves, polar arcs, and live markers as sampled polylines from one shared math function using shortest modular angle delta across `0/360`, never detached quadratic Bezier control points; inset polar/diagram cardinal labels `>= 36px` inside `viewBox` or render as HTML outside the circle.
+- Compute `fitView()` zoom and pan from real axis-aligned node bounding boxes strictly inside unobstructed viewport insets minus floating panel widths, staggering multi-node graphs in 2 balanced rows so cables never run behind unrelated nodes.
+- On mobile `390px` Gantt/waterfall/timeline tracks: cap sticky left label column at `w-24` on `< sm` and `sm:w-56` on desktop, give schedule pills `min-w-[38px]` inside `overflow-x-auto`, and show compact selected-item details below short timelines so no `> 25%` dead void appears.
+- On filter or search changes, auto-select `filtered[0]` whenever the active selection falls outside the filtered result set, then re-render every dependent pane together.
+- Render real algorithm output inside procedural previews matching every exposed uniform slider, and derive oscilloscope/chart measurements, decode frame timestamps, and SNR curves directly from the live generator functions with opaque pill backgrounds behind edge-crossing text.
 - Render at least `8` to `12` realistic domain items filling `>= 75%` of pane height with zero large dead black voids.
 - On horizontal timelines, waterfalls, or Gantt tracks: put ruler inside `<div class="flex-1 pr-[64px]"><div class="relative w-full h-full"></div></div>` matching bar tracks exactly, placing ticks at `left: (t / total) * 100%` with `translate-x-[-100%]` on the final tick.
 - Wrap wide timelines in `overflow-x-auto` with `min-w-[680px]` inner track and `sticky left-0 z-10 w-36 sm:w-56` label column so `>= 240px` stays visible for bars on `390px`.
