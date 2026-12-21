@@ -12,7 +12,7 @@ Apply the same palette, radii, typography, and Silence Test across every medium 
 
 | Surface | Default Mode | Layout and Chrome Rules |
 |---|---|---|
-| Web apps and dashboards | Dark `#111016` | Asymmetric bento, `48px` top bar or slim left rail, `max-w-7xl` |
+| Web apps and dashboards | Dark `#111016` | Full-bleed app shell with `220px` grouped left rail or `48px` top bar, breadcrumbs, `Cmd+K` search, asymmetric bento, 8 to 12 row tables with pagination, and contextual activity or inspector panel |
 | Public landing pages | Dark `#111016` | Concise 3 to 5 item header only; never expose full internal app nav on landing |
 | Mobile apps and PWAs | Dark `#111016` | Edge-to-edge bottom tab bar max 5 items, `44px` tap targets, safe-area inset padding, zero top hamburger drawer |
 | Desktop tools and inspectors | Dark `#111016` | Split panes, hairline vertical dividers, mono status strip, keyboard-first popovers |
@@ -32,6 +32,17 @@ Pick 1 to 2 moves per viewport:
 5. **High-density telemetry strip:** compress headline metrics into a razor-thin top strip separated by `1px` vertical rules instead of bulky KPI card rows.
 
 Do not stack all five moves on one screen. Restraint keeps the chosen move bold and readable.
+
+## Production-Scale Density
+
+When asked for a real app, workspace, tool, or full report, never output a tiny 4-row prototype widget centered in empty space. Build full production hierarchy using realistic content volume while keeping every line quiet under the Silence Test:
+
+- **Full-bleed workspace shell:** desktop apps fill the viewport with a `220px` collapsible left rail grouped by domain, workspace switcher, profile footer, `48px` breadcrumb top bar, `Cmd+K` search input, filter chips, and primary action button.
+- **Realistic data volume:** render `8` to `12` varied table rows with resource IDs, owners or clients, urgency status only when actionable, ratios, fixed 2-decimal currency, timestamps, sorting cues, and a pagination footer such as `1-10 / 48`.
+- **Multi-zone vertical depth:** pair headline telemetry with an asymmetric chart and focal block zone, a dense operational table or master-detail inspector, and a secondary activity feed or breakdown panel.
+- **Full mobile app depth:** include a compact `7-day` date strip, focal live control block, `5` to `6` tracked list items, refined square-cell heatmap, scrollable recent log timeline, quick-add trigger, and persistent bottom tab bar.
+- **Full document and report depth:** print-ready warm paper memos and board reviews include doc metadata header, headline summary strip, scaled chart, `6` to `10` row financial or segment breakdown table, open-risk register with owners, and sign-off footer.
+- **Arithmetic accuracy:** summary ratios such as `2 / 4`, pagination counts, subtotals, tax, and peak chart callouts must match the actual rows displayed on screen.
 
 ## Copy Silence Test
 
@@ -223,7 +234,7 @@ Enforce a **one-border-layer maximum**. Never wrap a bordered card inside a bord
 Flat `#1b1a22` dark or `#faf9f5` light surface using `bg-card`, `1px` border `border-border`, `4px` to `6px` radius, and `shadow-none`. Header uses a plain `15px` medium or semibold title and an optional action control only when actionable. Zero subtitle fluff, zero decorative `surface-inset` icon boxes.
 
 ### Pigment Focal Block
-Solid flat `--pigment` block with `--pigment-foreground` ink, zero border, zero gradient, zero corner lines, and `4px` to `6px` radius. Holds one primary `IBM Plex Mono` `slashed-zero` display figure sized with `clamp(28px, 6vw, 44px)` and `whitespace-nowrap` so slash ratios like `34.5 / 40H` never break onto two lines on `390px`. When matching a taller sibling card, anchor a concise `11px` mono header at top and one compact hairline-separated footer line at bottom instead of leaving empty mid-block voids. Limit to one `--pigment` block per viewport.
+Solid flat `--pigment` block with `--pigment-foreground` ink, zero border, zero gradient, zero corner lines, and `4px` to `6px` radius. Holds one primary `IBM Plex Mono` `slashed-zero` display figure sized strictly with fluid CSS `text-[clamp(24px,6vw,44px)]` or equivalent inline `clamp` and `whitespace-nowrap` so slash ratios like `34.5 / 40H` never clip or overflow a `390px` card width. Never pair bare `text-4xl` or `text-5xl` with `whitespace-nowrap` inside mobile cards. When matching a taller sibling card, anchor a concise `11px` mono header at top and one compact hairline-separated footer line at bottom instead of leaving empty mid-block voids. Limit to one `--pigment` block per viewport.
 
 ### Warm Stone Action Block
 Solid flat `--stone` block with `--stone-foreground` ink, zero border, and `4px` to `6px` radius. Pairs a short uppercase 1 to 3 word action label with a circular arrow trigger and optional compact numeric count. Size height tightly to content using `self-start` or compact padding, typically `88px` to `140px`; never stretch into a tall empty slab beside a taller sibling card. Limit to one `--stone` block per viewport.
@@ -232,7 +243,7 @@ Solid flat `--stone` block with `--stone-foreground` ink, zero border, and `4px`
 Single slim horizontal readout strip using `1px` bottom border or `divide-x divide-border`. Displays 3 to 6 short `LABEL VALUE` pairs in `11px` `IBM Plex Mono` with `flex-wrap gap-x-6 gap-y-2` or a responsive CSS grid with explicit horizontal and vertical gaps so wrapped pairs on `390px` viewports never collide. Zero surrounding card wrapper and zero explanatory subtext.
 
 ### Data Charts and Heatmaps
-Use clean **solid flat fills** only: muted neutral bars for baseline values and `--pigment-text` or `--foreground` for the active or peak value. Cap vertical bar width at `24px` to `44px` rather than wide full-slot slabs. Scale the peak bar to fill `80%` to `90%` of the plot height so charts never leave a hollow ceiling. Include a `1px` `border-subtle` baseline rule, one max or peak reference tick in `11px` mono, and concise hover or top numeric value labels so charts read immediately as data. For habit or activity heatmaps, keep square cells compact at `16px` to `26px` with `rounded-[2px]`, subtle `1px` `border-subtle` empty units, and crisp `--pigment-text` intensity steps at `0.35`, `0.65`, and `1.0` instead of giant chunky blocks dominating mobile screens. Never apply diagonal hatch lines, striped patterns, rainbow gradients, or busy gridlines.
+Use clean **solid flat fills** only: muted neutral bars for baseline values and `--pigment-text` or `--foreground` for the active or peak value. Cap vertical bar width at `24px` to `44px` rather than wide full-slot slabs. Use an explicit fixed-height plot container where the peak bar fills `82%` to `92%` of the plot height directly, never hardcoded around `50%`, so charts never leave a hollow ceiling. Include a `1px` `border-subtle` baseline rule, one max or peak reference tick in `11px` mono formatted identically to its bar label, and concise hover or top numeric value labels so charts read immediately as data. For habit or activity heatmaps, keep square cells compact at `16px` to `26px` with `rounded-[2px]`, subtle `1px` `border-subtle` empty units, and crisp `--pigment-text` intensity steps at `0.35`, `0.65`, and `1.0` instead of giant chunky blocks dominating mobile screens. Never apply diagonal hatch lines, striped patterns, rainbow gradients, or busy gridlines.
 
 ### Responsive Tables and Dense Lists
 For 4+ column data tables on responsive web apps, render `hidden sm:table` for desktop and a compact `sm:hidden` stacked row list below `640px` showing ID, primary title, ratio, and currency so trailing columns never vanish off a `390px` screen. If horizontal scrolling is mandatory for wide spreadsheets, wrap strictly in `overflow-x-auto` with `min-w-0` parent constraints and a visible edge scroll affordance. Prevent wrapping on IDs, dates, ratios, and money via `whitespace-nowrap`. Keep completed checklist items at readable `--muted-foreground` contrast at or above `4.72:1` rather than faint faded text.
