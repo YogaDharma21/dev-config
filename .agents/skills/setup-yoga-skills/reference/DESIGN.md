@@ -1,56 +1,110 @@
 # Yoga Design System - Dark Software Spec
 
-Dark-only software design system. Never emit light mode, warm paper, theme toggles, generic KPI-card bento dashboards, or pitch black `#000000`. At least 50% of the viewport must be the live working instrument. Pick a distinct shell per domain.
+Dark-only software design system for tools, workstations, spatial consoles, and developer IDEs.
+Never generate light mode, warm paper, theme toggles, generic KPI-card bento dashboards, or pitch black `#000000`.
+At least 50% of the viewport must be the real working instrument, using a distinct shell geometry per software category.
 
-## Rule 1 - Mandatory CSS Firewall
+## 1. Non-Negotiable Head & Style Firewall
 
-Paste this `<style>` block verbatim inside `<head>` so Stitch's injected `tailwind.config` cannot collapse fonts to serif, shrink labels below `11px`, blur overlays, or collapse `#2a2a38` active state. Never write `overflow: hidden` on `html`/`body` in CSS, never use `backdrop-blur-*`, and never use `user-select: none` on `*`.
+Include this exact `<style id="css-firewall">` block verbatim inside `<head>` and delete any `Material+Symbols+Outlined` link.
+Ignore Stitch's injected MD3 color keys, `"DEFAULT": "0.125rem"` radius alias, and double-quoted multi-font arrays.
 
 ```css
 :root, html {
   color-scheme: dark;
-  --bg-abyss: #0b0b0f; --bg-canvas: #101015; --bg-rail: #14141b;
-  --bg-panel: #191922; --bg-raised: #21212c; --bg-active: #2a2a38;
-  --border: rgba(255,255,255,0.09); --border-subtle: rgba(255,255,255,0.05); --border-strong: rgba(255,255,255,0.16);
-  --fg: #ecece6; --fg-muted: #9ea1ad; --fg-subtle: #8d92a2;
-  --signal: #93add4; --signal-solid: #506384; --signal-soft: rgba(147,173,212,0.14);
-  --ok: #86bf96; --ok-bg: rgba(134,191,150,0.13);
-  --warn: #ddb978; --warn-bg: rgba(221,185,120,0.13);
-  --err: #e28d82; --err-bg: rgba(226,141,130,0.14);
+  --bg-abyss: #0b0b0f;
+  --bg-canvas: #101015;
+  --bg-rail: #14141b;
+  --bg-panel: #191922;
+  --bg-raised: #21212c;
+  --bg-active: #2a2a38;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --fg: #ecece6;
+  --fg-muted: #9ea1ad;
+  --fg-subtle: #8d92a2;
+  --signal: #93add4;
+  --signal-solid: #506384;
+  --signal-fg: #f4f5f7;
+  --signal-soft: rgba(147, 173, 212, 0.14);
+  --ok: #86bf96;
+  --ok-bg: rgba(134, 191, 150, 0.13);
+  --warn: #ddb978;
+  --warn-bg: rgba(221, 185, 120, 0.13);
+  --err: #e28d82;
+  --err-bg: rgba(226, 141, 130, 0.14);
   --led-off: #1f1f29;
-  --track-1: #93add4; --track-2: #86bf96; --track-3: #ddb978;
-  --track-4: #c49ba6; --track-5: #9aa4b2; --track-6: #b0afa6;
+  --track-1: #93add4;
+  --track-2: #86bf96;
+  --track-3: #ddb978;
+  --track-4: #c49ba6;
+  --track-5: #9aa4b2;
+  --track-6: #b0afa6;
 }
-body, button, input, select, textarea, h1, h2, h3, h4,
+body, button, input, textarea, h1, h2, h3, h4,
 .font-sans, [class*="font-body"], [class*="font-headline"], [class*="font-label"] {
   font-family: "IBM Plex Sans", system-ui, sans-serif !important;
 }
-body { background: var(--bg-canvas); color: var(--fg); }
+body { background-color: var(--bg-canvas); color: var(--fg); }
 .mono, code, pre, kbd, [class*="font-mono"] {
   font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace !important;
   font-variant-numeric: tabular-nums slashed-zero !important;
 }
 [class*="text-label-caps"] { font-size: 11px !important; }
 .overlay, [class*="backdrop-blur"] {
-  background: rgba(25,25,34,0.96);
+  background-color: rgba(25, 25, 34, 0.96);
   border: 1px solid var(--border);
   border-radius: 12px;
-  box-shadow: 0 16px 32px -12px rgba(0,0,0,0.72);
-  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.72);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 ```
 
-## Rule 2 - Instant Ban List
+- Never set `overflow: hidden` on `html` or `body` inside CSS.
+- Never set `user-select: none` on `body`, `<pre>`, `<code>`, or inspector panes; apply `select-none` strictly to drag handles or rulers.
+- Never invent neon cyan `#38bdf8`, electric purple gradients, or teal-slate `#0f1418`.
+- Keep `--track-1` through `--track-6` exact; never paint healthy channels with `--err` `#e28d82`.
+- Use explicit arbitrary radii `rounded-[2px]`, `rounded-[4px]`, `rounded-[6px]`, `rounded-[8px]`, `rounded-[12px]`, `rounded-[9999px]`. Never write `rounded DEFAULT` or `rounded lg`.
+- Load `IBM Plex Sans` and `IBM Plex Mono` cleanly; draw inline `16x16` `stroke="currentColor"` SVGs and one custom `16x16` product brand mark. Never render `material-symbols-outlined` ligatures in `<body>`.
 
-Never emit ANY of these anywhere in HTML, SVG, `<title>`, CSS, or JS strings:
-- Cliché names: `Kestrel`, `Northstar`, `Vespera`, `Meridian`, `Halcyon`, `Helios`, `Nexus`, `Apex`, `Aether`, `Orion`, `Vanguard`, `Nebula`, `Elena Vance`, `M. Vance`, `S. Patel`, `A. Chen`.
-- Copy noise: em/en dashes, emojis, ASCII `->`, parentheses in UI or dynamic JS labels like `Tracks (8)` or `Before (Slow)`, `ACTIVE`/`Online`/`Live`/`Healthy`/`Operational`/`Connected` vanity text, or meta names like `Yoga Dark`.
-- Broken markup: `material-symbols-outlined` in `<body>`, `rounded DEFAULT` typos, `font-headline-*` double-quoted multi-font arrays, `text-[9px]`/`text-[10px]`, SVG `font-size="9"`/`"10"`, `<pattern>` hatches, neon `#38bdf8`, `border` on ANY child inside `<header>`, `<section>`, `<aside>`, or `.overlay`, raw `<select>`/`type="number"`/`type="date"`, `setTimeout` label resets or focus hacks, `href="#"`, `pb-1` lifted nav underlines, or `throw` inside fixture checks.
-- Icons & radii: draw inline `16x16` `stroke="currentColor"` SVGs and one custom `16x16` brand mark. Use explicit `rounded-[2px]`, `rounded-[4px]`, `rounded-[6px]`, `rounded-[8px]`, `rounded-[12px]`, `rounded-[9999px]`. Use tonal fills `#0b0b0f` / `#14141b` / `#21212c` instead of nested borders.
+## 2. Hard Visual, Copy, Border, and Control Bans
 
-## Rule 3 - Flat CSS Grid Shells & Mobile 390px
+- Strict `11px` floor everywhere, including SVG `<text>`, meter ticks, ruler labels, chips, and badges. Zero `text-[9px]`, `text-[10px]`, `font-size="9"`, or `font-size="10"`.
+- Zero `border` classes on any child card, input, chip, badge, keycap, clip, readout, or well inside `<header>`, `<section>`, `<aside>`, or `.overlay`. Separate outer panes with one `1px` `border-white/[0.09]` hairline; use tonal fills `bg-[#0b0b0f]`, `bg-[#14141b]`, or `bg-[#21212c]` inside.
+- Zero `ACTIVE`, `Online`, `Live`, `Healthy`, `Operational`, `Connected`, or `PILOTAGE ACTIVE` vanity text, and zero meta names like `Yoga Dark`.
+- Zero em dashes, en dashes, emojis, ASCII `->` arrows, or parentheses inside `<title>`, UI labels, filter counts, badges, `<pre>` comments, or dynamic JS strings. Use plain ASCII `-` in `<title>`.
+- Zero cliché names: `Kestrel`, `Northstar`, `Vespera`, `Meridian`, `Halcyon`, `Helios`, `Nexus`, `Apex`, `Aether`, `Orion`, `Vanguard`, `Nebula`, `Elena Vance`, `M. Vance`, `S. Patel`, `A. Chen`.
+- Zero raw native `<select>`, `<input type="number">`, or `<input type="date">`. Build compact dark `.overlay` listbox popovers or `inputmode="decimal"` fields.
+- Zero `backdrop-blur-*` Tailwind classes, zero `<pattern>` hatches, zero `shadow` on static panels/thumbs, zero `pb-1` floated nav underlines.
+- Zero `href="#"`, zero dead bell/settings/terminal icons, zero `setTimeout` label resets or focus hacks, zero unused state sets, and zero `throw` statements inside boot/fixture validation.
+- Every visible button, rail icon, tab, slider, filter chip, and `<kbd>` shortcut must run real JS that mutates DOM across all dependent panes. Omit any chrome you do not wire.
 
-Use `min-h-screen lg:h-screen lg:overflow-hidden flex flex-col` on `<body>`, single-row `h-11` `<header>` hiding subtitles/BPM/`<kbd>`/UTC seconds via `hidden sm:flex`, `min-h-8 h-auto py-1 flex-wrap gap-2 overflow-hidden` on inner pane headers, `hidden lg:flex` matched strictly to `lg:hidden` bottom nav, `flex-1` on every mobile tab pane, zero intermediate `flex-1` wrapper divs, and zero `flex-1` paired with `lg:w-[58%]`. Toggle panes with:
+## 3. Tokens & Typography Scale
+
+| Role | Token / Size | Details |
+|---|---|---|
+| Abyss / Canvas / Rail | `#0b0b0f` / `#101015` / `#14141b` | Recessed wells, viewport base, docked sidebars |
+| Panel / Raised / Active | `#191922` / `#21212c` / `#2a2a38` | Overlays, hover rows, pressed controls and keycaps |
+| Text fg / muted / subtle | `#ecece6` / `#9ea1ad` / `#8d92a2` | Verified `4.57:1+` AA contrast on `--bg-active` |
+| Signal / Solid / Soft | `#93add4` / `#506384` / `rgba(147,173,212,0.14)` | Sole focal accent, active cursors, selection fill |
+| OK / Warn / Err | `#86bf96` / `#ddb978` / `#e28d82` | LEDs and semantic diffs only |
+| Track cycle 1-6 | `#93add4` `#86bf96` `#ddb978` `#c49ba6` `#9aa4b2` `#b0afa6` | Reusable palette cycle, not a 6-row cap |
+| Meta / Label / Code | `11px` mono / `12px` sans / `12px` mono | Right-align numbers, left-align text, `whitespace-nowrap` on IDs/dates |
+| Body / Title / Heading | `13px` / `14px` / `18px` sans | `600` weight on titles; `1.3` to `1.4` line height |
+| Metric / Focal | `22px` / `clamp(24px,5vw,32px)` mono | Apply `.mono` for `tabular-nums slashed-zero` |
+
+## 4. Shell Skeletons & Mobile 390px Contract
+
+- Set `min-h-screen lg:h-screen lg:overflow-hidden flex flex-col` on `<body>`.
+- Keep `<header>` single-row `h-11` on mobile; hide subtitles, BPM, `<kbd>` chips, and secondary timestamps via `hidden sm:flex`.
+- Use `min-h-8 h-auto py-1 flex-wrap gap-2 overflow-hidden` on inner pane headers with `whitespace-nowrap shrink-0` buttons and chips.
+- Always pair `lg:hidden` bottom `<nav>` with `hidden lg:flex` or `lg:block` on desktop panes, never `md:flex`.
+- Keep default desktop pane tagged `lg:flex` or `lg:block`, and reset pane visibility on `matchMedia('(min-width: 1024px)')` change so resizing up never strands a pane hidden.
+- Put `flex-1 min-h-0 min-w-0` on toggled panes as **direct siblings** of `<main>`, with zero intermediate `flex-1` wrapper divs.
+- Never pair `flex-1` with percentage widths like `lg:w-[58%]`; use CSS Grid fractions `lg:grid-cols-[minmax(0,58fr)_minmax(0,42fr)]`.
+- Put `pb-11 lg:pb-0` on `<main>` above fixed `h-11 bottom-0` mobile `<nav>`.
 
 ```js
 function setMobileTab(activeId, allIds) {
@@ -64,42 +118,35 @@ function setMobileTab(activeId, allIds) {
 }
 ```
 
-- **Shell A - Workstation / DAW / Timeline:** `<main class="flex-1 flex flex-col min-h-0 min-w-0 pb-11 lg:pb-0 lg:grid lg:grid-rows-[minmax(0,1fr)_268px] lg:grid-cols-[minmax(0,1fr)_340px]">` with direct siblings `#pane-timeline` `lg:col-span-2`, `#pane-mixer`, `#pane-eq`. Mobile nav `grid-cols-3`.
-- **Shell B - Spatial / Map Console:** `<main class="relative flex-1 flex flex-col min-h-0 min-w-0 pb-11 lg:pb-0 lg:block">` with direct siblings `#pane-map` `relative flex-1 min-h-[calc(100dvh-88px)] lg:h-full`, `#pane-queue` `lg:top-3 lg:left-3 lg:w-[260px] lg:max-h-[340px]`, `#pane-manifest` `lg:bottom-3 lg:right-3 lg:w-[264px] lg:max-h-[320px]`, `#pane-tide` `lg:top-3 lg:right-3 lg:w-[264px]`. Zoom bar `bottom-[60px] lg:bottom-4`. Mobile nav `grid-cols-4` for `Map / Queue / Manifest / Tide`. Keep piers, vessels, and compass inside `x: 290..990, y: 20..700` at `1280x800`.
-- **Shell C - DevTool / Trace IDE:** `<aside class="hidden lg:flex w-11 shrink-0">` beside `<main class="flex-1 flex flex-col min-h-0 min-w-0 pb-11 lg:pb-0 lg:grid lg:grid-rows-[minmax(240px,44%)_minmax(0,1fr)] lg:grid-cols-[minmax(0,58fr)_minmax(0,42fr)]">` with direct siblings `#pane-waterfall` `lg:col-span-2`, `#pane-diff`, `#pane-inspector`. Mobile nav `grid-cols-3`.
-- **Shell D - Production Workspace / Table:** `hidden lg:flex w-[220px]` left rail, `h-12` breadcrumb with one `Cmd+K` search, sortable `10` to `12` row table with pagination.
+- **Shell A - Instrument / Scope / Bottom-Dock Workstation:** `lg:grid lg:grid-rows-[minmax(0,1fr)_292px] lg:grid-cols-[minmax(0,1fr)_340px]` with flat siblings top wide canvas `lg:col-span-2`, bottom-left control deck, bottom-right inspector/curve; or top canvas + right rail `lg:grid-cols-[minmax(0,1fr)_300px]` for oscilloscopes/analyzers. Mobile nav `grid-cols-3`.
+- **Shell B - Infinite Canvas / Spatial Map / Node Graph:** `<main class="relative flex-1 flex flex-col min-h-0 pb-11 lg:pb-0 lg:block">` with `#pane-canvas` using `relative flex flex-col flex-1 min-h-[calc(100dvh-88px)] lg:h-full`, inner `<svg class="flex-1 w-full min-h-0" preserveAspectRatio="xMidYMid meet">`, floating controls `bottom-[60px] lg:bottom-4`, and corner `.overlay` cards capped at `lg:w-[260px] lg:max-h-[340px]` leaving `>= 55%` center canvas open. Mobile nav `grid-cols-4` so all telemetry stays reachable on `390px`.
+- **Shell C - Activity Rail / Split Timeline + Diff IDE:** `hidden lg:flex w-11 shrink-0` rail beside `lg:grid lg:grid-rows-[minmax(240px,46%)_minmax(0,1fr)] lg:grid-cols-[minmax(0,58fr)_minmax(0,42fr)]` with flat siblings top wide timeline/map `lg:col-span-2`, bottom-left log/diff/schedule, bottom-right detail/telemetry plot. Mobile nav `grid-cols-3`.
+- **Shell D - Dense Workspace / Table:** `hidden lg:flex w-[220px]` rail, `h-12` breadcrumb with one `Cmd+K` search, sortable `10` to `12` row table with pagination.
 
-## Rule 4 - Domain Craft & Exact JS Helpers
+## 5. Single-Assertion Data & Craft Invariants
 
-```js
-const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function setRangePct(el) {
-  const min = +el.min || 0, max = +el.max || 100, val = +el.value || 0;
-  el.style.setProperty('--pct', `${max === min ? 0 : (((val - min) / (max - min)) * 100).toFixed(1)}%`);
-}
-function clampTraceCausality(spans) {
-  const byId = new Map(spans.map(s => [s.id, s]));
-  for (const s of spans) {
-    const p = s.parentId && byId.get(s.parentId);
-    if (!p) continue;
-    const pEnd = p.start + p.duration;
-    if (s.start < p.start) s.start = p.start;
-    if (s.start + s.duration > pEnd) s.duration = Math.max(0.1, +(pEnd - s.start).toFixed(1));
-  }
-}
-const freqToX = (f, w, a = 20, b = 20000) => w * Math.log(f / a) / Math.log(b / a);
-const eqDb = (f, bands) => bands.reduce((s, b) => {
-  const oct = Math.log2(f / b.freq);
-  if (b.type === 'lowshelf') return s + b.gain * (0.5 - 0.5 * Math.tanh(oct * 1.4));
-  if (b.type === 'highshelf') return s + b.gain * (0.5 + 0.5 * Math.tanh(oct * 1.4));
-  return s + b.gain * Math.exp(-(oct * oct) / 0.405);
-}, 0);
-```
+- Escape all dynamic code/log/label HTML via `const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));`.
+- Style custom `<input type="range">` with both WebKit and Mozilla `--pct` gradient tracks, updated via `el.style.setProperty('--pct', pct + '%')` on load and every `input` event.
+- Exclude only text/search inputs from `Space` hotkeys so dragging a slider never blocks `Space` playback.
+- Update classes, styles, and SVG attributes in place; never wipe `<input>` or slider subtrees inside `input` or `click` handlers.
+- Render at least `8` to `12` realistic domain items filling `>= 75%` of pane height with zero large dead black voids.
+- On horizontal timelines, waterfalls, or Gantt tracks: put ruler inside `<div class="flex-1 pr-[64px]"><div class="relative w-full h-full"></div></div>` matching bar tracks exactly, placing ticks at `left: (t / total) * 100%` with `translate-x-[-100%]` on the final tick.
+- Wrap wide timelines in `overflow-x-auto` with `min-w-[680px]` inner track and `sticky left-0 z-10 w-36 sm:w-56` label column so `>= 240px` stays visible for bars on `390px`.
+- Stack diff/code comparisons behind a `Before / After` tab switch below `1536px` using `whitespace-pre overflow-x-auto`; never use `break-all`.
+- Keep every fixture mathematically self-consistent: child timestamps clamped silently inside parent bounds via non-throwing `clamp()`, plots and live dots computed from one shared math function, SVG `<text>` emitted by JS from the same scale helper as curves/gridlines, and zero `preserveAspectRatio="none"` on SVGs containing circles or crisp markers.
+- Keep pairwise SVG labels `>= 110px` apart or offset outward perpendicular to nodes/quays; never use `preserveAspectRatio="xMidYMid slice"` on interactive maps/canvases; inset edge coordinate ticks `>= 36px` inside `viewBox`.
+- On spatial/map mobile views, reframe `viewBox` cleanly so active entities stay centered and unclipped on `390px`.
+- On node graphs and spatial maps, route Bezier cables/lanes cleanly between port anchors or quay faces without crossing over node bodies or labels.
+- On live meters, scope traces, and spectrum plots, draw `24` visible `#1f1f29` unlit LED segments when stopped, align all height/scale ticks to `>= 11px`, run animation loops only while playing/live, and pause/freeze cleanly on toggle.
+- On SQL/DB/API views, key diffs by `item.id` with valid engine semantics: never invent `Index Only Scan` on `UPDATE`, never emit MySQL `USE INDEX` inside PostgreSQL, preserve `SERIALIZABLE` / `acks=all`, and filter `Errors` strictly on `item.isError`.
+- On copy buttons, copy real protocol text such as `SQL`, `CLI`, `grpcurl`, `cURL`, or `JSON` and persist `Copied` state until selection changes without `setTimeout`.
+- Close modals and custom popovers on `Escape` and backdrop click, calling `.focus()` synchronously after unhiding.
+- Verify every declared state set is actually read during rendering; delete unimplemented controls instead of leaving dead placeholders.
+- Keep every text-driven metric and status badge dynamic; show `Showing X / Y - Scroll` computed from rendered viewport height.
+- Transitions use `120ms cubic-bezier(0.2, 0, 0, 1)`; `100ms` `scale(0.98)` on compact buttons only.
 
-- **Workstation / DAW:** match `<title>` track index/name to fixture. Put ruler + `8` `h-11` tracks inside `overflow-x-auto` with `min-w-[680px]` inner track and `sticky left-0` header; stack `M S R` below track name on `< sm`. Size clip waveform `viewBox` width proportional to bar count with `>= 12` samples per bar and distinct kick/hat/pad/vocal envelopes, fixed-width corner fade triangles, and `h-4` clip headers. Use native `<input type="range">` updated via `setRangePct` without destroying DOM mid-drag or painting Track 5 red with exact `--track-1..6` hexes. Render `24` visible `#1f1f29` stopped VU LEDs + `11px` `0 / -6 / -12 / -inf` ticks + `L/R`; gate meters by `playheadBar` inside clip regions and stopped/mute/solo; sum panned L/R into Master. Store `eqBands` per track, use `grid-cols-2` EQ cards inside `340px` pane, plot dots at `eqDb(b.freq, bands)` without `preserveAspectRatio="none"` warping circles. Never leave `rec: true` contradictory while stopped.
-- **Spatial / Map:** extend smooth curved land polygons beyond `viewBox` edges; draw plain `<line>` grid, depth soundings, berth IDs on piers, and water-only lanes ending at pier faces. Offset vessel labels outward into open water perpendicular to quay with `>= 110px` neighbor clearance. On `< 640px`, set portrait `viewBox` with `height >= width * 1.4` and tick inset `>= 36px`. Start with `>= 1` free berth plus `Release` button. Pin anchorage vessels to stable `slotId` coordinates, capture pointer drag only after `> 4px`, compute berth bar `left`/`width` from `eta`/`etd`, put `ETA`/`ETD` clear of UTC cursor line, put space in `BERTH TIMELINE`, compute cosine tide rate and label all extrema, and compute `Showing X / Y - Scroll` dynamically.
-- **DevTool / Trace IDE:** call `clampTraceCausality` with zero `throw` and verify fixtures so `child.start < parent.end` and sibling DB queries never nest inside SQL spans. Render ruler ticks at `position: absolute; left: (t/total)*100%` sharing exact `pr-[64px]` bar reserve. Keep `sticky left-0` name column on mobile with `h-9 lg:h-6` rows. Stack diff panels vertically below `1536px` using `whitespace-pre overflow-x-auto` with `2xl:grid-cols-2` only on wide screens, never `break-all`. Key diff/inspector views by `span.id` injecting live `span.durationMs` and `escapeHtml()`. Keep `SERIALIZABLE` in Before/After, forbid MySQL `USE INDEX`, include `CREATE INDEX ... INCLUDE (...)` DDL for `Index Only Scan`, filter `errors` strictly on `s.isError`, tag Kafka properly, show formatted JSON in `#inspector-content`, sync static HTML fallback text to fixtures, route chips/`R`/footer through one `applyFilter(f)`, and **never declare unused state sets like `collapsedIds` without reading them in render**.
+## 6. Pre-Output Check
 
-## Pre-Output Check
-
-Verify: dark-only + Firewall `<style>` intact; zero banned names/parens/dashes/`->`/`rounded DEFAULT`/`material-symbols`; zero `border` inside bordered panes; `sub11=0` incl. SVG; single-row mobile `h-11` header + visible `fixed bottom-0` nav; zero dead rail/nav/footer controls or `setTimeout`; real JS coherence across every pane.
+- Confirm `<style id="css-firewall">` verbatim, `color-scheme: dark`, `tabular-nums slashed-zero`, `sub11=0` including SVG, zero serif fallback, zero `blur`, zero `overflow: hidden` on `html`/`body`.
+- Confirm zero banned names, zero parens/em-en dashes/`->`/`ACTIVE`/`Connected`, zero raw `<select>`, zero nested `border` inside panes or `.overlay`, zero `setTimeout`, zero `material-symbols-outlined`.
+- Confirm single-row `h-11` mobile header, visible `bottom-0` tab bar, `lg:flex`/`lg:block` resize safety, zero horizontal document overflow at `390px`, and 100% live wired JS controls.
