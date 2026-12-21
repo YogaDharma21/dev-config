@@ -6,30 +6,30 @@ Development environment configurations, editor settings, and agent workflows.
 
 - **`AGENTS.md`**: Core directives, 2-lane task router, and skill directory.
 - **`DESIGN.md`**: Dark-first UI design system and styling tokens.
-- **`.agents/skills/`**: Portable agent skills suite (host-native tools, interactive HTML visuals).
+- **`.agents/skills/`**: Portable agent skills suite using host-native tools and interactive HTML visuals.
 - **`vscode/settings.json`**: Visual Studio Code configuration.
 - **`zed/settings.json`**: Zed editor configuration.
 - **`powershell/powershell.ps1`**: PowerShell profile and theme customization.
 
 ## Task Routing
 
-### 1. General (Non-Code)
+### 1. General Non-Code
 
 For research, writing, analysis, brainstorming, or non-repo decisions:
 - Skips git branches, builds, tests, and PRs.
 - Applies `humanize` directly for clear asks, or runs `scout` -> `spec` when ambiguous or multi-step, outputting interactive HTML visuals when supported by the host.
 
-### 2. Code (All Repo Work)
+### 2. Code and All Repo Work
 
 For all repository changes:
 
 `scout` -> `spec` -> `build` -> `review` -> `launch`
 
-1. **`scout` (Main Thread):** Inspects codebase, interviews user via the host's question tool with multi-choice options, locks destination, visual flow, and trade-offs before planning.
-2. **`spec` (Subagent):** Drafts lean technical specification, interactive HTML visual, and right-sized vertical slice DAG. Collects user feedback in main thread.
-3. **`build` (Subagents):** Implements slices sequentially with minimal code, fast targeted verification (bounded against hangs), and atomic commits. Main thread reports concise 2-3 line slice summary.
-4. **`review` (Subagent):** Verifies scoped/risk-adjusted tests and inspects code along quality, performance, and security. Autonomous fix loop with build up to hard cap of 4 iterations; records verified SHA.
-5. **`launch` (Subagent):** Checks git status, skips redundant test re-runs if `HEAD` already passed `review`, pushes branch, and manages PR via host PR tools or `gh` CLI (`.pr_description.md`). Outputs PR URL to main thread.
+1. **`scout`, Main Thread:** Inspects codebase, interviews user via the host's question tool with multi-choice options, locks destination, visual flow, and trade-offs before planning.
+2. **`spec`, Subagent:** Drafts lean technical specification, interactive HTML visual, and right-sized vertical slice DAG. Collects user feedback in main thread.
+3. **`build`, Subagents:** Implements slices sequentially with minimal code, fast targeted verification bounded against hangs, and atomic commits. Main thread reports concise 2-3 line slice summary.
+4. **`review`, Subagent:** Verifies scoped/risk-adjusted tests and inspects code along quality, performance, and security. Autonomous fix loop with build up to hard cap of 4 iterations; records verified SHA.
+5. **`launch`, Subagent:** Checks git status, skips redundant test re-runs if `HEAD` already passed `review`, pushes branch, and manages PR via host PR tools or `gh` CLI using `.pr_description.md`. Outputs PR URL to main thread.
 
 Use `yolo` to run the Code flow unattended, Quick Flow from `scout` to `build` for tiny single-seam fixes, `prototype` during `scout` for throwaway responsive HTML hosted on Netlify, `debug` for root-cause bug isolation, `design-craft` for UI audits and polish, `map` for interactive repo diagrams, and `qa` for live browser verification. Heavy work runs in subagents so the main thread stays clean.
 
