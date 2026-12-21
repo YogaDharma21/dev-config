@@ -27,6 +27,7 @@ Declare target values from 1 to 10 before modifying layout or styling:
 - Allow max 1 non-blocking square-cell pixel-halftone art moment per primary view. Ban ASCII art, box-drawing wireframes, diagonal hatch lines inside chart bars, and decorative corner wireframe arcs or crosshairs on solid blocks.
 - Enforce `humanize` on all UI text, labels, buttons, empty states, and audit reports: zero parentheses in prose or labels, zero emojis, zero em/en dashes, zero marketing subtitle fluff.
 - Zero unprompted purple-blue gradients, glossy blur overlays, or more than one border layer of card nesting.
+- Zero unstyled native OS `<select>` popups, `<input type="number">` spinner boxes, or raw `<input type="date">` icons; use custom `.overlay` pickers, `inputmode="decimal"`, `appearance: none` sliders, and theme-matched `color-scheme`.
 - Zero vanity status pills such as Active, Online, or Operational; badges mark actionable urgency only.
 - Zero fake hardware device bezels unless explicitly requested.
 - Enforce `tabular-nums slashed-zero` on mono telemetry figures and ratios, `tabular-nums` on sans metrics, and minimum 4.5:1 text contrast.

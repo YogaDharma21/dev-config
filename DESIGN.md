@@ -218,8 +218,14 @@ Desktop uses a fixed `48px` top bar or slim `56px` icon rail or `220px` collapsi
 ### Primary and Secondary Buttons
 Desktop height `36px` via `h-9`, mobile touch height `44px` via `h-11`, `8px` radius `rounded-md`. Primary uses `bg-primary text-primary-foreground px-4`. Secondary uses `border border-border text-foreground hover:bg-secondary px-3` with `1px` border only.
 
-### Search Input
+### Search Input and Custom Form Controls
 Desktop height `36px` via `h-9`, mobile touch height `44px` via `h-11`, `8px` radius `rounded-md`, background `bg-surface-inset`, `1px` border `border-input`. Borderless `border-0` and `rounded-full` search pills are banned.
+
+Set `color-scheme: light` on `:root` and `color-scheme: dark` on `.dark` so scrollbars and browser chrome match the canvas. Never rely on unstyled native OS popups or spinners:
+- **Selects:** replace raw `<select>` menus with custom ARIA `listbox` triggers and floating `.overlay` popovers using `--popover` background, `1px` `--border`, `--surface` hover rows, keyboard arrow navigation, `Escape` close, and `--pigment` selected accents. Avoid bright OS-blue dropdown highlights.
+- **Number fields:** use `type="text" inputmode="decimal"` with numeric validation, or hide native WebKit and Firefox spinners via `appearance: none` and `appearance: textfield`. Never render raw white OS spinner boxes on dark inputs.
+- **Date and time pickers:** replace raw `<input type="date">` popups and dark-on-dark native icons with a crisp button trigger, `currentColor` SVG icon, and custom `.overlay` calendar grid matching `--pigment` active day styling.
+- **Range sliders:** strip default styling with `appearance: none` and style both WebKit and Mozilla tracks and thumbs using design tokens.
 
 ### Motion
 Use crisp mechanical timing: `transition-colors duration-120 ease-[cubic-bezier(0.2,0,0,1)]` on buttons, links, and interactive rows. Allow subtle staggered opacity reveal once on mount for pixel-halftone art cells. Ban bouncy springs and `active:scale-95 transition-all duration-300` on general clickables; allow `active:scale-[0.98] transition-transform duration-100` only on compact square triggers or switches.
@@ -242,6 +248,7 @@ Use crisp mechanical timing: `transition-colors duration-120 ease-[cubic-bezier(
 - Do not add diagonal hatch lines, striped SVG patterns, or textured noise inside chart bars or cards.
 - Do not add decorative corner wireframe arcs, crosshairs, or random line overlays on solid pigment blocks or cards.
 - Do not nest bordered cards more than one layer deep.
+- Do not render unstyled native OS `<select>` popups, white `<input type="number">` spinner boxes, or raw `<input type="date">` browser icons and popovers. Use custom `.overlay` pickers and `color-scheme` matching the active theme.
 - Do not use pitch black `#000000`, drop shadows on static surfaces, glassmorphism blur, or unprompted purple-blue gradients.
 - Do not use emojis, em dashes, en dashes, or parentheses in UI prose.
 
@@ -285,6 +292,7 @@ Use crisp mechanical timing: `transition-colors duration-120 ease-[cubic-bezier(
 
 ```css
 :root {
+  color-scheme: light;
   --background: #f1f0eb;
   --foreground: #16171d;
   --card: #faf9f5;
@@ -326,6 +334,7 @@ Use crisp mechanical timing: `transition-colors duration-120 ease-[cubic-bezier(
 }
 
 .dark {
+  color-scheme: dark;
   --background: #111016;
   --foreground: #edede8;
   --card: #1b1a22;
