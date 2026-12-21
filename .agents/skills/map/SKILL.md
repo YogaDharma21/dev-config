@@ -22,7 +22,6 @@ Dispatch a child subagent using the host's native delegation tool with `humanize
 
 ## Diagram Styling Rules
 
-- Follow `DESIGN.md` instead of ad-hoc diagram styles: `11px` minimum font size, `4px` to `6px` node and card radius, `8px` control radius, one-border-layer nesting cap with zero bordered chips inside bordered cards, `tabular-nums slashed-zero` on counts and metrics, and `shadow-none` on static surfaces.
-- Maximum 1 accent color over neutral surfaces with `1px` hairline borders, clean inline SVG connectors, zero diagonal hatch fills, zero corner wireframe arcs, and zero vanity status pills.
-- Standalone HTML maps use `DESIGN.md` palette and `IBM Plex` fonts directly; host-embedded inline renders stay transparent on the outer element using host `:root` color and font variables while applying every rule above.
+- Read the active `DESIGN.md` before generating any map and apply its current tokens, firewall, type scale, radii, nesting limits, motion, and anti-slop bans directly instead of hardcoded style copies.
+- Keep standalone HTML maps bound directly to `DESIGN.md` tokens and fonts; inside host-embedded inline renders, keep `html`, `body`, and the outer wrapper transparent using neutral host chrome while pulling accent restraint straight from `DESIGN.md` instead of loud host `--primary` colors.
 - Wrap tables or wide SVGs inside `overflow-x: auto` containers so desktop and `390px` mobile viewports render without horizontal clipping.

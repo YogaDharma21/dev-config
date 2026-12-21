@@ -22,25 +22,10 @@ Dispatch prototype authoring, dual-viewport verification, and Netlify deployment
 
 Prototypes must strictly follow the Yoga Design System in `DESIGN.md` and the host application's design tokens, with `humanize` enforced on all prototype copy and labels.
 
-### 1. High-Contrast Typography & Colors
+### 1. Live Tokens from `DESIGN.md`
 
-Follow the exact tokens in `DESIGN.md` for standalone prototypes:
-
-- **Canvas & Surfaces:**
-  - Dark canvas `#111016`, light canvas `#f1f0eb`, mapped to `--background`. Never pitch black `#000000`.
-  - Dark card `#1b1a22`, light card `#faf9f5`, mapped to `--card`.
-  - Dark raised surface and popover `#24232d`, light `#e5e3da` or `#faf9f5`, mapped to `--surface` and `--popover`.
-  - Dark focal blocks: Steel Blue `#506384` fg `#f4f5f7` via `--pigment`, Warm Stone `#b0afa6` fg `#111016` via `--stone`. Light equivalents: `#3b4f70` fg `#faf9f5` and `#d8d6cc` fg `#16171d`. Max 1 of each per viewport.
-  - Hairline `1px` borders: `rgba(255, 255, 255, 0.10)` dark or `rgba(22, 23, 29, 0.12)` light, mapped to `--border`. One-border-layer nesting cap.
-- **Typography & Readability:**
-  - Fonts: `IBM Plex Sans` for UI copy and `IBM Plex Mono` for figures, ratios, tickers, code, and timers.
-  - Primary text `#edede8` dark or `#16171d` light; secondary `#9c9ea9` or `#555863`; lowest readable neutral `#8c8f9c` or `#5f626e`. Minimum font size `11px`, contrast at or above `4.72:1` WCAG AA.
-  - Never put dark text on dark surfaces.
-- **Numbers, Shapes & Controls:**
-  - Apply `tabular-nums slashed-zero` on monospace metrics, counters, and timers.
-  - Radii: `2px` pixel cells, `4px` to `6px` cards and pigment blocks, `8px` buttons and inputs, `12px` floating overlays.
-  - Set `color-scheme` matching the active theme and replace raw native `<select>`, `type="number"` spinners, and `type="date"` popups with custom `.overlay` pickers.
-  - Apply Copy Silence Test, zero vanity status pills, zero diagonal hatch lines, zero corner wireframe arcs, and max 1 square-cell pixel-halftone graphic.
+- Read the active `DESIGN.md` directly before generating any standalone prototype and copy its current token block, firewall rules, typography, radii, controls, color mode, and anti-slop bans verbatim. Never paste or memorize stale hex codes or theme blocks inside this skill.
+- When updating an existing project, preserve that project's own tokens and typography instead of overwriting them.
 
 ### 2. Zero Fake Hardware Device Frames
 
@@ -84,73 +69,12 @@ Every prototype must render cleanly on both `390px` phones and desktop screens w
 - Size mobile tap controls to at least `40px` height and tighten `body` padding to `12px` on viewports under `640px`.
 - **Mandatory dual-viewport check:** Before publishing or returning, inspect the rendered HTML at `390px` mobile width and desktop width via `html_preview` or headless browser, confirming `scrollWidth <= innerWidth` and zero clipped controls.
 
-Use the `DESIGN.md` Quick Start CSS tokens block in every standalone prototype HTML file, including both `:root` light mode with `color-scheme: light` and `.dark` dark mode with `color-scheme: dark`:
+Embed the live CSS variables and firewall block directly from `DESIGN.md` in every standalone prototype HTML file, plus these responsive layout helpers using the active canvas and foreground tokens:
 
 ```css
-:root {
-  color-scheme: light;
-  --background: #f1f0eb;
-  --card: #faf9f5;
-  --surface: #e5e3da;
-  --surface-inset: rgba(22, 23, 29, 0.04);
-  --popover: #faf9f5;
-  --border: rgba(22, 23, 29, 0.12);
-  --border-subtle: rgba(22, 23, 29, 0.06);
-  --input: rgba(22, 23, 29, 0.16);
-  --foreground: #16171d;
-  --muted-foreground: #555863;
-  --subtle-foreground: #5f626e;
-  --primary: #16171d;
-  --primary-foreground: #faf9f5;
-  --pigment: #3b4f70;
-  --pigment-foreground: #faf9f5;
-  --pigment-text: #334a6e;
-  --stone: #d8d6cc;
-  --stone-foreground: #16171d;
-  --ring: #334a6e;
-  --destructive: #a84136;
-  --emerald: #2f6b45;
-  --font-sans: "IBM Plex Sans", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --radius-xs: 2px;
-  --radius-card: 6px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-}
-.dark {
-  color-scheme: dark;
-  --background: #111016;
-  --card: #1b1a22;
-  --surface: #24232d;
-  --surface-inset: rgba(255, 255, 255, 0.04);
-  --popover: #24232d;
-  --border: rgba(255, 255, 255, 0.10);
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --input: rgba(255, 255, 255, 0.14);
-  --foreground: #edede8;
-  --muted-foreground: #9c9ea9;
-  --subtle-foreground: #8c8f9c;
-  --primary: #edede8;
-  --primary-foreground: #111016;
-  --pigment: #506384;
-  --pigment-foreground: #f4f5f7;
-  --pigment-text: #93add4;
-  --stone: #b0afa6;
-  --stone-foreground: #111016;
-  --ring: #93add4;
-  --destructive: #e28d82;
-  --emerald: #86bf96;
-}
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { max-width: 100%; overflow-x: hidden; }
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-  line-height: 1.45;
-  padding: 24px;
-}
+body { padding: 24px; }
 @media (max-width: 640px) {
   body { padding: 12px; }
 }
@@ -166,15 +90,6 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-.card-desc, p, .description {
-  color: var(--muted-foreground);
-  font-size: 13px;
-  line-height: 1.45;
-}
-.tabular-mono {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums slashed-zero;
 }
 ```
 
