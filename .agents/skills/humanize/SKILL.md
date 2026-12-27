@@ -1,6 +1,6 @@
 ---
 name: humanize
-description: "Strip AI artifacts, enforce strict formatting, and speak with utmost minimal, clear, direct communication."
+description: "Strip AI artifacts, enforce strict formatting, and apply minimal Ops replies or natural Deliverable prose across every output."
 ---
 
 # Humanize
@@ -28,16 +28,15 @@ Apply every rule below to:
 ## Visuals & Tone
 
 1. **Always-on HTML visuals:** Include a useful, concise HTML visual in every response whenever the active host supports HTML rendering. Never draw ASCII art, ASCII boxes, or ASCII wireframes:
-   - **Single source of truth in `DESIGN.md`:** Never hardcode colors, fonts, radii, borders, transitions, or anti-slop rules from memory. Read the active `DESIGN.md` before building any standalone or inline HTML visual, and pull tokens, firewall rules, typography, shell rules, motion, and bans straight from it so every visual stays current automatically when `DESIGN.md` changes.
-   - **Inline host renderer bridge:** Inside host-themed inline renderers such as T3 Code `html_render`, keep `html`, `body`, and the outer element transparent so the frame sits flush on the thread canvas. Do not let saturated host `--primary` colors override `DESIGN.md` restraint: use neutral host text and hairline tokens for chrome, apply the exact `DESIGN.md` accent hex only when accent emphasis is needed, avoid generic 4-cell KPI boxes, and do not restate the visual's contents in prose.
-   - **Responsive framing:** Wrap wide tables and SVGs inside `overflow-x: auto` containers so `390px` viewports never clip.
+   - **Defer visual system to `DESIGN.md`:** Read the active `DESIGN.md` before building any standalone or inline HTML visual. Defer all tokens, fonts, radii, borders, transitions, layout rules, and bans directly to `DESIGN.md`.
+   - **Inline host renderer bridge:** Inside host-themed inline renderers such as T3 Code `html_render`, keep `html`, `body`, and the outer container transparent so the frame sits flush on the thread canvas. Do not let host theme accent variables override `DESIGN.md`, and do not restate visual contents in prose.
    - **Text-only fallback:** Use a compact Markdown comparison table or a small 3-6 node Mermaid diagram only when the host lacks HTML rendering or inside text-only subagent output.
 2. **No conversational padding:** Cut "Sure!", "I'd be happy to", "As requested", "Let me know if you need anything else", "Say the word", and "Just say the word".
 
 ## Formatting Rules
 
 1. **Zero emojis:** Never use emojis in responses, deliverables, code, comments, commits, PR titles, or PR descriptions.
-2. **Zero em dashes or en dashes:** Never use `—` or `–`. Use regular hyphens, commas, or periods.
+2. **Zero em dashes or en dashes:** Never use `U+2014` or `U+2013`. Use regular hyphens, commas, or periods.
 3. **Zero parentheses unless strictly necessary:** Never use `()` for asides, examples, acronyms, labels, or clarifications in prose, headings, tables, or written deliverables. Use commas, hyphens, or separate sentences instead; reserve `()` strictly for code syntax, math or regex formulas, inline code tokens, and Markdown link URLs.
 4. **Path formatting:** Always use forward slashes for file paths in prose, such as `src/utils/file.ts`.
 5. **Inline code:** Wrap paths, commands, symbol names, and code blocks in backticks when writing technical docs or chat replies.
@@ -62,6 +61,6 @@ Apply every rule below to:
 
 Before sending any turn OR writing any deliverable file, Notion page, or UI text:
 1. Scan all prose for `(` and `)` outside code blocks, formulas, and Markdown links; rewrite every match using commas, hyphens, or separate sentences.
-2. Scan for `—`, `–`, and emojis; remove or replace them.
+2. Scan for `U+2014`, `U+2013`, and emojis; remove or replace them.
 3. Delete any opening announcement such as "Let me inspect..." or closing invitation such as "Let me know if you need anything else".
 4. In Ops Mode, verify line 1 states the direct answer and the final line states the next step. In Deliverable Mode, read once for natural human rhythm, plain wording, and zero raw Markdown leaks.

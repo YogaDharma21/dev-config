@@ -4,41 +4,36 @@ Development environment configurations, editor settings, and agent workflows.
 
 ## Contents
 
-- **`AGENTS.md`**: Core directives, 2-lane task router, and skill directory.
+- **`AGENTS.md`**: Core directives, `orchestrate` front-door routing, and the 6-skill directory.
 - **`DESIGN.md`**: Dark-first UI design system and styling tokens.
-- **`.agents/skills/`**: Portable agent skills suite using host-native tools and interactive HTML visuals.
+- **`.agents/skills/`**: Six flat portable domain skills using host-native tools and interactive HTML visuals.
+- **`scripts/check-drift.ps1`**: Drift check for junctions, repository references, and global instruction parity.
 - **`vscode/settings.json`**: Visual Studio Code configuration.
 - **`zed/settings.json`**: Zed editor configuration.
 - **`powershell/powershell.ps1`**: PowerShell profile and theme customization.
 
 ## Task Routing
 
-### 1. General Non-Code
+Route messy, informal, multi-step, or ambiguous prompts through `orchestrate` without needing manual skill names. Clear, non-destructive asks run end to end; ambiguity, structural rewrites, visual restyles, and destructive edits pause once for confirmation.
 
-For research, writing, analysis, brainstorming, or non-repo decisions:
-- Skips git branches, builds, tests, and PRs.
-- Applies `humanize` directly for clear asks, or runs `scout` -> `spec` when ambiguous or multi-step, outputting interactive HTML visuals when supported by the host.
+| Skill | Role |
+| --- | --- |
+| `orchestrate` | Front-door router across General, Code, Design, and Office work |
+| `humanize` | Enforces minimal Ops replies, natural Deliverable prose, and formatting bans |
+| `code` | Quick Flow, DAG slice builds, 2-stage reviews, PR launches, root-cause debugging, live QA, and HTML maps |
+| `design` | UI design, audits, polish, and throwaway interactive HTML prototypes anchored to `DESIGN.md` or app tokens |
+| `office` | Creates, inspects, and edits `.docx`, `.xlsx`, `.pptx`, `.pdf`, Notion pages, reports, and slides |
+| `setup` | Bootstraps or syncs `AGENTS.md` or `CLAUDE.md` and optional `DESIGN.md` with source preservation |
 
-### 2. Code and All Repo Work
-
-For all repository changes:
-
-`scout` -> `spec` -> `build` -> `review` -> `launch`
-
-1. **`scout`, Main Thread:** Inspects codebase, interviews user via the host's question tool with multi-choice options, locks destination, visual flow, and trade-offs before planning.
-2. **`spec`, Subagent:** Drafts lean technical specification, interactive HTML visual, and right-sized vertical slice DAG. Collects user feedback in main thread.
-3. **`build`, Subagents:** Implements slices sequentially with minimal code, fast targeted verification bounded against hangs, and atomic commits. Main thread reports concise 2-3 line slice summary.
-4. **`review`, Subagent:** Verifies scoped/risk-adjusted tests and inspects code along quality, performance, and security. Autonomous fix loop with build up to hard cap of 4 iterations; records verified SHA.
-5. **`launch`, Subagent:** Checks git status, skips redundant test re-runs if `HEAD` already passed `review`, pushes branch, and manages PR via host PR tools or `gh` CLI using `.pr_description.md`. Outputs PR URL to main thread.
-
-Use `yolo` to run the Code flow unattended, Quick Flow from `scout` to `build` for tiny single-seam fixes, `prototype` during `scout` for throwaway responsive HTML hosted on Netlify, `debug` for root-cause bug isolation, `design-craft` for UI audits and polish, `map` for interactive repo diagrams, and `qa` for live browser verification. Heavy work runs in subagents so the main thread stays clean.
+General non-code work skips git branches, builds, tests, and PRs. Heavy work delegates to child subagents so the main thread stays quiet.
 
 ## Core Engineering Principles
 
-1. **Think Before Acting:** Settle assumptions, domain terms, and trade-offs in `scout` before implementing.
-2. **Simplicity First:** Minimum solution that solves the problem. No speculative scaffolding or unrequested abstractions.
-3. **Surgical Changes:** Touch only what you must. No drive-by refactoring of unrelated code. Clean up your own mess.
-4. **Goal-Driven Execution:** Transform tasks into verifiable criteria and verify before finishing.
+1. **Think Before Acting:** Lock intent, assumptions, and trade-offs before implementing.
+2. **Preserve Sources:** Keep existing source files, templates, styles, schemas, and repo instructions intact unless asked to change them.
+3. **Simplicity First:** Ship the minimum solution that solves the problem. No speculative scaffolding or unrequested abstractions.
+4. **Surgical Changes:** Touch only what the task requires. No drive-by refactoring of unrelated code.
+5. **Goal-Driven Execution:** Convert tasks into verifiable criteria and verify before finishing.
 
 ## Setup & Usage
 
@@ -61,4 +56,18 @@ Copy-Item powershell/powershell.ps1 $PROFILE -Force
 
 ### 3. Agent Skills Suite
 
-Run `setup-yoga-skills` in any repository to scaffold `AGENTS.md` directives and `DESIGN.md`.
+Run `setup` in any repository to bootstrap or sync `AGENTS.md` or `CLAUDE.md` while preserving existing repo rules, and copy `DESIGN.md` when the repository has a UI.
+
+### 4. Drift Check
+
+Verify junctions, repository references, and global instruction parity from the repo root:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check-drift.ps1
+```
+
+Pass `-SkipGlobal` for pre-merge branch checks before updating global links:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check-drift.ps1 -SkipGlobal
+```
