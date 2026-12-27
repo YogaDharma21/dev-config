@@ -49,12 +49,13 @@ If the title, image, button, or metric already communicates it, delete the suppo
 | `1.8h` + `Updated 2m ago` invented timestamp | `1.8 / 6H` |
 | `No team members` + `Invite your team to collaborate.` | `No members` + `Invite` button |
 | `ACTIVE`, `Online`, `Live`, `Healthy`, `Operational`, `Connected` | Omit completely |
+| Colored status dots beside `Next`, `Building`, or `Shipped` | Plain text or semantic ink label with zero leading dot |
 | `01 / 04`, `Showing 3 / 3`, `J K switch app` on calm showcases | Omit unless requested |
 
 ### Subtle Art Budget
 
 - **Allowed:** One purposeful focal moment per view, such as a refined masked portrait, tactile stacked UI replicas, square-cell pixel-halftone SVG art, or a live working canvas instrument.
-- **Banned:** ASCII art, box-drawing wireframes, diagonal hatch patterns, glossy 3D blobs, stock filler photography, corner crosshairs, floating glassmorphism blur, and unprompted neon cyan or electric purple gradients.
+- **Banned:** Colored status dots next to labels, rows, or headings; ASCII art, box-drawing wireframes, diagonal hatch patterns, glossy 3D blobs, stock filler photography, corner crosshairs, floating glassmorphism blur, and unprompted neon cyan or electric purple gradients.
 
 ## 3. Color System, 60 / 30 / 10 Rule, Typography, and Radii
 
@@ -120,9 +121,9 @@ Keep corners consistently small yet softly rounded across **every** mode. Never 
 | Buttons, inputs, selects, chips, tags, inner wells | `6px` | `rounded-[6px]` |
 | Cards, panels, focal slabs, media and preview frames | `8px` | `rounded-[8px]` |
 | Floating dialogs, popovers, dropdown menus | `10px` | `rounded-[10px]` |
-| Status dots and circular icon-only indicators | `9999px` | `rounded-[9999px]` |
+| Circular icon-only indicators or avatars when needed | `9999px` | `rounded-[9999px]` |
 
-- **One-border-layer cap:** Never nest bordered boxes inside bordered cards or panes. Separate outer regions with one `1px` `--border` hairline and use tonal fills, whitespace, or single horizontal `--border-subtle` dividers inside.
+- **One-border-layer cap:** Never nest bordered boxes inside bordered cards or panes. Separate outer regions with one `1px` `--border` hairline and use borderless `--bg-well` tonal fills, whitespace, or single horizontal `--border-subtle` dividers inside cards and dialogs.
 - **Elevation:** Static panels use `box-shadow: none`; floating overlays and optional tactile card stacks may use `0 18px 36px -18px rgba(0, 0, 0, 0.72)` dark or `0 14px 28px -16px rgba(28, 31, 43, 0.18)` light.
 
 ## 4. Mode-Specific Layout Rules
@@ -162,7 +163,7 @@ Inside host-themed inline renderers such as T3 Code `html_render`, keep `html`, 
 - **No broken native chrome:** Avoid raw `<select>`, white `<input type="number">` spinners, and unstyled `<input type="date">` icons; use custom `.overlay` listboxes, `inputmode="decimal"`, and token-styled `<input type="range">` tracks. Style thin scrollbars to match the active surface.
 - **No dead UI or fake framing:** Every visible control, tab, and link must work with real state or destinations. Zero `href="#"`, zero fake phone or laptop bezels unless requested, zero `setTimeout` label resets, zero `user-select: none` on body or code blocks.
 - **Motion:** Default to `120ms cubic-bezier(0.2, 0, 0, 1)` and `100ms scale(0.98)` on compact triggers only. Calm entrance motion is welcome on Showcases behind `prefers-reduced-motion: reduce`.
-- **Copy, separators, and names:** Zero `|` pipe characters anywhere in UI copy, headers, metadata, or labels. Use whitespace gap, line breaks, commas, or plain words like `in`, `from`, and `to` between titles, locations, and numeric ranges. Zero emojis, em dashes, en dashes, ASCII `->`, Unicode `→`, or parentheses in prose, UI labels, titles, or dynamic JS strings. Ban cliché names: `Kestrel`, `Northstar`, `Vespera`, `Meridian`, `Halcyon`, `Helios`, `Nexus`, `Apex`, `Aether`, `Orion`, `Vanguard`, `Nebula`, `Elena Vance`, `M. Vance`, `S. Patel`, `A. Chen`.
+- **Copy, separators, and names:** Zero `|` pipe characters and zero decorative status dots anywhere in UI copy, headers, rows, badges, or labels. Use whitespace gap, line breaks, commas, or plain words like `in`, `from`, and `to` between titles, locations, and numeric ranges. Zero emojis, em dashes, en dashes, ASCII `->`, Unicode `→`, or parentheses in prose, UI labels, titles, or dynamic JS strings. Ban cliché names: `Kestrel`, `Northstar`, `Vespera`, `Meridian`, `Halcyon`, `Helios`, `Nexus`, `Apex`, `Aether`, `Orion`, `Vanguard`, `Nebula`, `Elena Vance`, `M. Vance`, `S. Patel`, `A. Chen`.
 - **Responsive check:** Test desktop `1280px` and mobile `390px` viewports with zero horizontal overflow, zero clipped labels, and real touch usability.
 
 ## 6. Dual-Axis Pre-Output Scorecard
@@ -172,7 +173,7 @@ Score every design out of 10 across both axes. Never trade boldness for safety o
 | Axis | Points | Pass Check |
 |---|---|---|
 | Domain Fit and Restraint | 5 | Correct mode chosen; `#14141b` base respected; 60 / 30 / 10 pop kept restrained; 1 or 2 clear creative signature moves; zero invented chrome on showcases; zero uniform card grids |
-| Anti-Slop Craft and QA | 5 | Verified dark or requested light contrast; consistent `6px` / `8px` / `10px` radii; zero `|` pipes; one-border cap; zero overflow at `1280px` and `390px`; zero banned copy, blur slop, native glitches, or dead controls |
+| Anti-Slop Craft and QA | 5 | Verified dark or requested light contrast; consistent `6px` / `8px` / `10px` radii; zero `|` pipes or status dots; one-border cap; zero overflow at `1280px` and `390px`; zero banned copy, blur slop, native glitches, or dead controls |
 
 A screen passes only when **both** axes score `4 / 5` or higher and total `9 / 10` or higher.
 
