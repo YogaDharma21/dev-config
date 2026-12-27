@@ -1,159 +1,223 @@
-# Yoga Design System - Dark Software Spec
+# Yoga Design System - Editorial and Software Spec
 
-Dark-only software design system for tools, workstations, spatial consoles, and developer IDEs.
-Never generate light mode, warm paper, theme toggles, generic KPI-card bento dashboards, or pitch black `#000000`.
-At least 50% of the viewport must be the real working instrument, using a distinct shell geometry per software category.
+Dark-first design system covering two distinct worlds: calm minimalist showcases and precision software tools.
+Blanket bans on visual craft produce sterile grey templates. Restraint, silence, and open canvas are intentional design moves, never empty bugs.
 
-## 1. Non-Negotiable Head & Style Firewall
+## 1. Classify the Surface First
 
-Include this exact `<style id="css-firewall">` block semantically intact inside `<head>` and delete any `Material+Symbols+Outlined` link.
-Ignore Stitch's injected MD3 color keys, `"DEFAULT": "0.125rem"` radius alias, and double-quoted multi-font arrays.
+Pick one mode before choosing layout, surfaces, radii, or chrome. Never leak tool chrome onto a showcase or leave an operations console sparse.
+
+When updating an existing repository, preserve its own canvas tint, accent, font family, radii, and spatial rhythm unless the user explicitly asks for a full visual overhaul.
+
+| Mode | Examples | Density | Variance | Negative Space | Default Chrome |
+|---|---|---|---|---|---|
+| Showcase and Editorial | Portfolios, product suite landings, case studies, brand sites | 2 / 10 | 8 / 10 | 55% to 80% | Quiet wordmark or 2 to 4 plain links only |
+| App and Workspace | SaaS apps, trackers, CRMs, settings, dashboards | 6 / 10 | 6 / 10 | 25% to 40% | Concise top bar or 220px rail only when routes earn it |
+| Tool and Instrument | IDEs, debuggers, audio editors, node graphs, spatial maps | 8 / 10 | 7 / 10 | 15% to 30% | Edge-to-edge split panes, >= 50% real working artifact |
+| Doc, Deck, and Inline HTML | PDF reports, Notion, slides, inline host renders | 3 / 10 | 7 / 10 | 40% to 70% | Warm paper `#f1f0eb` docs, 16:9 single-idea slides, transparent host frame |
+
+Declare these four dials before building any new view:
+- **Density `1-10`:** Low for breathing room and calm reading; high for instruments and dense tables.
+- **Variance `1-10`:** Low for focused centered utility; high for bold asymmetry and monumental hierarchy.
+- **Motion `1-10`:** Low for instant crisp mechanical state changes; medium for calm staggered reveals or tactile deck physics.
+- **Quietness `1-10`:** How aggressively extra labels, counters, buttons, and borders stay stripped away.
+
+## 2. Creative Signature, Silence, and Restraint
+
+Every primary view must commit to **1 or 2** unmistakable moves while keeping everything else quiet. Never retreat into a uniform grid of identical grey bordered cards just to feel safe.
+
+Pick moves that match the chosen mode:
+1. **Monumental typography:** Giant tight-tracked display headlines or interactive project lists carrying the viewport on an open canvas.
+2. **Intentional negative space:** Leaving 55% to 80% of the viewport as calm uninterrupted canvas around one portrait, product, or interactive deck.
+3. **Asymmetric tension:** Uneven column ratios such as `1.4fr 0.75fr` or staggered hero rhythm rather than equal 3-column bento clones.
+4. **Tactile preview artifact:** One crisp live preview card, stacked deck, or masked editorial portrait showing the real product without surrounding dashboard chrome.
+5. **Solid focal block:** Up to one `--pigment` block and one `--stone` action slab in App or Workspace views, flat with zero extra borders or corner lines.
+6. **Clean pixel-halftone or domain instrument:** One square-cell SVG accent at `0.35` to `1.0` opacity on quiet views, or a real waveform, timeline, graph, or trace pane on Tool views.
+7. **Slashed-zero ratio anchor or hairline telemetry strip:** Reserved strictly for Apps and Tools that carry real live numbers.
+
+Do not stack more than two signature moves on one screen. Restraint keeps the chosen move sharp.
+
+### Copy Silence Test
+
+If the title, image, button, or metric already communicates it, delete the supporting line. Silence beats explanation.
+
+| Delete this filler | Use this instead |
+|---|---|
+| `Overview` + `Monitor your metrics and activity in real time` | `Overview` |
+| `Add Campaign` + `Create a Campaign.` | `Add Campaign` |
+| `1.8h` + `Updated 2m ago` invented timestamp | `1.8 / 6H` |
+| `No team members` + `Invite your team to collaborate on this project.` | `No members` + `Invite` button |
+| `ACTIVE`, `Online`, `Live`, `Healthy`, `Operational`, `Connected` vanity pills | Omit completely |
+| `01 / 04`, `Showing 3 / 3`, `J K switch app` on calm showcases | Omit unless requested |
+
+### Subtle Art Budget
+
+- **Allowed:** One purposeful focal moment per view, such as a refined masked portrait, tactile stacked UI replicas, square-cell pixel-halftone SVG art, or a live working canvas instrument.
+- **Banned:** ASCII art, box-drawing wireframes, diagonal hatch patterns, glossy 3D blobs, stock filler photography, corner crosshairs, floating glassmorphism blur, and unprompted neon cyan or electric purple gradients.
+
+## 3. Tokens, Typography, and Shape Language
+
+Never use pitch black `#000000` for page canvases. Match surface tint, primary button ink, and corner radius to the mode instead of forcing one slate-blue console skin onto every project.
+
+### Surface Families
+
+| Family | Use For | Abyss / Canvas | Card / Panel | Raised / Active | Primary CTA |
+|---|---|---|---|---|---|
+| Charcoal Default | Showcase and Editorial | `#0b0c0e` | `#121418` | `#181a1f` / `#1e2128` | `#f3f3f0` fill with `#0b0c0e` ink |
+| Slate-Ink | App, Workspace, and Tool | `#0b0b0f` / `#101015` | `#14141b` rail / `#191922` panel | `#21212c` / `#2a2a38` | `#93add4` fill with `#0b0b0f` ink or `#ecece6` neutral |
+| Warm Paper | Docs, PDFs, Notion, explicit light mode | `#f1f0eb` | `#faf9f5` | `#e5e3da` | `#16171d` fill with `#faf9f5` ink |
+
+### Text, Hairlines, and Semantic Tokens
+
+| Role | Dark Charcoal | Dark Slate-Ink | Light Warm Paper | Notes |
+|---|---|---|---|---|
+| Foreground | `#f3f3f0` | `#ecece6` | `#16171d` | Primary headlines and copy |
+| Muted | `#9ca0a8` | `#9ea1ad` | `#555863` | Secondary labels and links |
+| Subtle | `#878c98` | `#8d92a2` | `#5f626e` | Lowest readable metadata, `4.5:1+` AA |
+| Border | `rgba(255,255,255,0.09)` | `rgba(255,255,255,0.09)` | `rgba(22,23,29,0.12)` | Outer structural hairline only |
+| Border Subtle | `rgba(255,255,255,0.05)` | `rgba(255,255,255,0.05)` | `rgba(22,23,29,0.06)` | Inner row dividers |
+| Signal Soft | `rgba(147,173,212,0.14)` | `rgba(147,173,212,0.14)` | `rgba(51,74,110,0.11)` | Selection highlight fill |
+| OK / Warn / Err | `#86bf96` / `#ddb978` / `#e28d82` | `#86bf96` / `#ddb978` / `#e28d82` | `#2f6b45` / `#855e18` / `#a84136` | Actionable states and diffs only |
+| Track Cycle 1-6 | `#93add4` `#86bf96` `#ddb978` `#c49ba6` `#9aa4b2` `#b0afa6` | same | darkened AA equivalents | Data series only |
+
+Optional single-pigment swaps for App and Tool views with verified `5.5:1+` contrast: Steel Blue `#506384` / `#93add4` default, Moss `#466253` / `#8db8a0`, Oxblood `#744248` / `#d4989f`, Ochre `#755d38` / `#d6b888`. Optional Warm Stone action slab `#b0afa6` dark or `#d8d6cc` light with `#111016` ink. Use `#0b0b0f` ink on `#93add4` buttons for `8.58:1` AAA contrast; never put `#264162` on `#93add4`.
+
+### Typography
+
+- **Primary UI and Prose:** `IBM Plex Sans`, fallback `system-ui, sans-serif`. Preserve existing project fonts such as `Inter` or `Geist` on repo updates.
+- **Data, Code, and Timers:** `IBM Plex Mono`, fallback `ui-monospace, Menlo, monospace`, with `font-variant-numeric: tabular-nums slashed-zero`. Use mono only where content is genuinely technical or numeric; never stamp mono telemetry labels onto calm portfolios.
+- **Scale:**
+  - Meta and Table Header: `11px` to `12px`, `1.3` line height.
+  - Labels: `12px` sentence-case.
+  - Body: `13px` to `14px` in Apps/Tools, `15px` to `16px` in Showcase/Editorial, `1.45` to `1.6` line height.
+  - Titles and Headings: `15px` card, `18px` to `24px` section, tight `-0.02em` tracking.
+  - Display Figures in Tools: `22px` to `clamp(28px, 5vw, 44px)` mono.
+  - Monumental Showcase Type: `clamp(2.25rem, 6.2vw, 6.25rem)`, weight `400` to `500`, `0.98` to `1.04` line height, `-0.045em` tracking.
+- **Readable Type Floor:** `11px` minimum for all outer UI copy, labels, SVG text, chips, and buttons. **Explicit carve-out:** intentionally scaled visual preview thumbnails and mini UI replicas inside a showcase deck may use smaller internal proportions.
+
+### Radii, Borders, and Elevation
+
+- **Showcase and Editorial:** Soft calm corners `12px` to `24px` on cards and feature frames; `9999px` pill allowed for quiet single-row floating navbars or primary CTAs when fitting the brand.
+- **App, Workspace, and Tool:** Crisp corners `2px` cells, `4px` to `6px` panels/slabs, `8px` controls, `12px` floating overlays.
+- **One-border-layer cap:** Never nest bordered boxes inside bordered cards or panes. Separate outer regions with one `1px` hairline and use tonal fills, whitespace, or single horizontal `border-subtle` dividers inside.
+- **Elevation:** Static panels use `box-shadow: none`; floating popovers, dialogs, and optional tactile card stacks may use `0 20px 44px -20px rgba(0, 0, 0, 0.80)`.
+
+## 4. Mode-Specific Layout Rules
+
+### 4A. Showcase and Editorial
+
+- Start from the content, never from an app shell. A portfolio needs a portrait, concise intro, links, and calm project cards. A suite landing needs its wordmark, focal titles, product preview, and plain footer links.
+- Let open canvas breathe. A `max-w-[1000px]` centered column or wide edge-to-edge editorial grid with 55% to 80% empty space is success, not wasted room.
+- **Do NOT inject:** left navigation sidebars, breadcrumb headers, `Cmd+K` search bars, filter chip bars, route counts, pagination counters, keyboard hint badges, fake dashboards, invented widgets, or token-comparison strips unless explicitly requested.
+- Keep static previews calm and truthful to the real product; vary internal preview composition across adjacent project cards instead of cloning one centered box, and never turn portfolio screenshots into noisy interactive mini-apps to satisfy density targets.
+- When stacking floating dark preview cards on `#0b0c0e`, give back cards subtle luminance lift plus a `1px` `rgba(255,255,255,0.06)` edge so depth stays visible.
+- Prioritize touch and pointer alike: avoid hover-only dead ends on phones. Pair hover reveals with clear tap, swipe, or direct link targets at `44px` minimum height.
+
+### 4B. App and Workspace
+
+- Use a concise `48px` top bar or collapsible `220px` left rail only when real navigation requires it. Hide secondary chrome cleanly on mobile `390px` via a single-row `h-11` header and bottom tab bar max 5 routes.
+- Break uniform KPI rows with asymmetric splits or one hairline telemetry strip plus one focused `--pigment` block.
+- Tables scroll inside `overflow-x-auto` containers or stack into compact cards below `640px` without clipping trailing currency or ID columns. Keep IDs, dates, ratios, and currency on `whitespace-nowrap`.
+
+### 4C. Tool and Instrument
+
+Apply these shells strictly when the product actually IS a dense software tool, IDE, debugger, console, or spatial map:
+- **Bottom-Dock Instrument:** Wide top canvas above split control deck and inspector using `lg:grid-cols-[minmax(0,1fr)_340px]`. Align bottom pane heights tightly to content instead of leaving hollow slabs beside taller inspectors, and draw waveforms as dense peak bars or smooth DPR canvas curves rather than stretched low-point zigzags.
+- **Spatial or Node Canvas:** Full-bleed interactive SVG or canvas occupying >= 55% open center with compact corner `.overlay` inspectors; stack vertically as clean scrollable cards below `1024px`.
+- **Split Timeline and Diff IDE:** Slim `44px` icon rail beside wide top timeline/waterfall over split diff/log and detail panes. Size rows to avoid bottom clipping at `1280x800`.
+- **Dense Workspace Table:** `220px` rail, `48px` breadcrumb bar with one search input, sortable paginated table.
+- Lock desktop split shells with `lg:h-screen lg:overflow-hidden` only when internal panes scroll via `min-h-0 flex-1 overflow-y-auto`. Never put raw `overflow: hidden` on `html` or `body`.
+
+### 4D. Inline Host HTML Visuals
+
+Inside host-themed inline renderers such as T3 Code `html_render`, keep `html`, `body`, and the outer wrapper transparent with zero outer frame or banner title. Inherit neutral host `:root` colors and fonts, apply `#93add4` with `#0b0b0f` ink sparingly for focal emphasis, avoid generic 4-cell KPI grids, and wrap wide tables/SVGs in `overflow-x: auto`.
+
+## 5. Quality Floor and Technical QA
+
+These guardrails prevent bugs and slop without dictating creative composition:
+
+- **Color mode and Stitch safety:** Set `color-scheme` to match the mode. Ignore injected MD3 color keys, default `0.125rem` radius aliases, and `Material+Symbols+Outlined` icon fonts. Draw crisp inline `16x16` `stroke="currentColor"` SVGs and keep `html { font-size: 16px; }`.
+- **Contrast and accessibility:** Verify `4.5:1+` contrast on body, labels, and active interactive controls; dimmed unfocused rows in monumental showcase hover lists are exempt so active-to-inactive hierarchy stays bold. Add visible `2px` `:focus-visible` ring, `aria-label` on icon-only controls, `aria-expanded` and `Escape` close on popovers, `aria-current` on active tabs, and `44px` mobile touch targets. Pair `lg:hidden` mobile nav with `lg:flex`/`lg:block` desktop panes so resizing up never strands a hidden pane.
+- **No broken native chrome:** On dark Apps and Tools, avoid raw `<select>`, white `<input type="number">` spinners, and unstyled `<input type="date">` icons; use custom `.overlay` listboxes, `inputmode="decimal"`, and token-styled `<input type="range">` tracks.
+- **No dead UI or fake framing:** Every visible control, tab, chip, and link must work with real state or real destinations. Zero `href="#"`, zero fake phone or laptop bezels unless requested, zero `setTimeout` label resets, zero `user-select: none` on body or code blocks.
+- **Motion:** Default to `120ms cubic-bezier(0.2, 0, 0, 1)` for crisp control feedback and `100ms scale(0.98)` on compact triggers only. Calm entrance choreography is welcome on Showcases when gated behind `prefers-reduced-motion: reduce`.
+- **Copy and names:** Zero emojis, em dashes, en dashes, ASCII `->`, Unicode `→`, or parentheses in prose, UI labels, titles, or dynamic JS strings. Ban cliché names: `Kestrel`, `Northstar`, `Vespera`, `Meridian`, `Halcyon`, `Helios`, `Nexus`, `Apex`, `Aether`, `Orion`, `Vanguard`, `Nebula`, `Elena Vance`, `M. Vance`, `S. Patel`, `A. Chen`.
+- **Responsive check:** Test desktop `1280px` and mobile `390px` viewports with zero horizontal overflow, zero clipped labels, and real touch usability.
+
+## 6. Dual-Axis Pre-Output Scorecard
+
+Score every design across **both** axes out of 10. Never trade boldness for safety or safety for mess.
+
+| Axis | Points | Pass Check |
+|---|---|---|
+| Domain Fit and Restraint | 5 | Correct mode chosen; intentional negative space honored; 1 or 2 clear creative signature moves; zero invented sidebars, counters, or widgets on showcases; zero uniform card grids |
+| Anti-Slop Craft and QA | 5 | Verified contrast; clear type hierarchy; one-border cap; zero overflow at `1280px` and `390px`; zero banned copy, clichés, blur slop, native glitches, or dead controls |
+
+A screen passes only when **both** axes score `4 / 5` or higher and total `9 / 10` or higher.
+
+## 7. Quick Start Tokens
 
 ```css
-:root, html {
+/* Default Showcase and Editorial - Charcoal */
+:root {
   color-scheme: dark;
-  --bg-abyss: #0b0b0f;
-  --bg-canvas: #101015;
-  --bg-rail: #14141b;
-  --bg-panel: #191922;
-  --bg-raised: #21212c;
-  --bg-active: #2a2a38;
+  --bg: #0b0c0e;
+  --card: #121418;
+  --surface: #181a1f;
+  --active: #1e2128;
   --border: rgba(255, 255, 255, 0.09);
   --border-subtle: rgba(255, 255, 255, 0.05);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  --fg: #f3f3f0;
+  --fg-muted: #9ca0a8;
+  --fg-subtle: #878c98;
+  --cta-bg: #f3f3f0;
+  --cta-fg: #0b0c0e;
+  --ring: #93add4;
+}
+
+/* App, Workspace, and Tool - Slate-Ink */
+[data-surface="tool"], .surface-tool {
+  color-scheme: dark;
+  --bg-abyss: #0b0b0f;
+  --bg: #101015;
+  --bg-rail: #14141b;
+  --card: #191922;
+  --surface: #21212c;
+  --active: #2a2a38;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-subtle: rgba(255, 255, 255, 0.05);
   --fg: #ecece6;
   --fg-muted: #9ea1ad;
   --fg-subtle: #8d92a2;
+  --pigment: #506384;
+  --pigment-fg: #f4f5f7;
   --signal: #93add4;
-  --signal-solid: #506384;
-  --signal-fg: #f4f5f7;
+  --signal-fg: #0b0b0f;
   --signal-soft: rgba(147, 173, 212, 0.14);
+  --stone: #b0afa6;
+  --stone-fg: #111016;
   --ok: #86bf96;
-  --ok-bg: rgba(134, 191, 150, 0.13);
   --warn: #ddb978;
-  --warn-bg: rgba(221, 185, 120, 0.13);
   --err: #e28d82;
-  --err-bg: rgba(226, 141, 130, 0.14);
-  --led-off: #1f1f29;
-  --track-1: #93add4;
-  --track-2: #86bf96;
-  --track-3: #ddb978;
-  --track-4: #c49ba6;
-  --track-5: #9aa4b2;
-  --track-6: #b0afa6;
 }
-body, button, input, textarea, h1, h2, h3, h4,
-.font-sans, [class*="font-body"], [class*="font-headline"], [class*="font-label"] {
-  font-family: "IBM Plex Sans", system-ui, sans-serif !important;
-}
-body { background-color: var(--bg-canvas); color: var(--fg); font-size: 13px; }
-html { font-size: 16px; }
-.mono, code, pre, kbd, [class*="font-mono"] {
-  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace !important;
-  font-variant-numeric: tabular-nums slashed-zero !important;
-}
-[class*="text-label-caps"] { font-size: 11px !important; }
-.overlay, [class*="backdrop-blur"] {
-  background-color: rgba(25, 25, 34, 0.96);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.72);
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+
+/* Docs, PDFs, Notion, and Explicit Light Mode */
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f1f0eb;
+  --card: #faf9f5;
+  --surface: #e5e3da;
+  --border: rgba(22, 23, 29, 0.12);
+  --border-subtle: rgba(22, 23, 29, 0.06);
+  --fg: #16171d;
+  --fg-muted: #555863;
+  --fg-subtle: #5f626e;
+  --cta-bg: #16171d;
+  --cta-fg: #faf9f5;
+  --pigment: #3b4f70;
+  --pigment-fg: #faf9f5;
+  --signal: #334a6e;
+  --stone: #d8d6cc;
+  --stone-fg: #16171d;
 }
 ```
-
-- Keep `<style id="css-firewall">` semantically exact in its own tag; place `box-sizing: border-box`, `margin: 0`, `padding: 0`, `-webkit-font-smoothing`, grid, scrollbar, and slider CSS inside `<style id="app-styles">` directly after it.
-- Never put raw `overflow: hidden` on `html` or `body` inside CSS stylesheets; Tailwind `lg:overflow-hidden` and mobile split-shell `h-[100dvh] overflow-hidden` are allowed only when internal list panes scroll via `min-h-0 flex-1 overflow-y-auto`.
-- Never set `user-select: none` on `body`, `<pre>`, `<code>`, or inspector panes; apply `select-none` strictly to drag handles or rulers.
-- Never invent neon cyan `#38bdf8`, electric purple gradients, or teal-slate `#0f1418`.
-- Keep `--track-1` through `--track-6` exact; never paint healthy channels with `--err` `#e28d82`.
-- Use explicit arbitrary radii `rounded-[2px]`, `rounded-[4px]`, `rounded-[6px]`, `rounded-[8px]`, `rounded-[12px]`, `rounded-[9999px]`. Never write `rounded DEFAULT` or `rounded lg`.
-- Use `#0b0b0f` ink on `#93add4` solid signal buttons for `~8.2:1` WCAG AAA contrast; never use `#264162` on `#93add4`.
-- Load `IBM Plex Sans` and `IBM Plex Mono` with full fallback arrays; draw inline `16x16` `stroke="currentColor"` SVGs and one custom `16x16` product brand mark. Never render `material-symbols-outlined` ligatures in `<body>`.
-
-## 2. Hard Visual, Copy, Border, and Control Bans
-
-- Strict `11px` floor everywhere, including SVG `<text>`, meter ticks, ruler labels, chips, and badges. Zero `text-[9px]`, `text-[10px]`, `font-size="9"`, or `font-size="10"`.
-- Zero `border` classes on any child card, input, chip, badge, keycap, clip, readout, or well inside `<header>`, `<section>`, `<aside>`, or `.overlay`; separate outer panes with one `1px` `border-white/[0.09]` hairline and use tonal fills inside. Carve-out: table row dividers, dashed cursor lines, and node socket cutout rings are exempt.
-- Zero `ACTIVE`, `Online`, `Live`, `Healthy`, `Operational`, `Connected`, or `PILOTAGE ACTIVE` vanity text, and zero meta names like `Yoga Dark`.
-- Zero em dashes, en dashes, emojis, ASCII `->` arrows, Unicode `→` arrows, or parentheses inside `<title>`, UI labels, filter counts, badges, `<pre>` comments, or dynamic JS strings. Use plain ASCII `-` in `<title>` and plain `to` between numeric ranges such as `018° to 194°`.
-- Delete any `Material+Symbols+Outlined` stylesheet `<link>` from `<head>`.
-- Zero cliché names: `Kestrel`, `Northstar`, `Vespera`, `Meridian`, `Halcyon`, `Helios`, `Nexus`, `Apex`, `Aether`, `Orion`, `Vanguard`, `Nebula`, `Elena Vance`, `M. Vance`, `S. Patel`, `A. Chen`.
-- Zero raw native `<select>`, `<input type="number">`, or `<input type="date">`. Build compact dark `.overlay` listbox popovers or `inputmode="decimal"` fields.
-- Zero `backdrop-blur-*` Tailwind classes, zero `<pattern>` hatches, zero `shadow` on static panels/thumbs, zero `pb-1` floated nav underlines.
-- Zero `href="#"`, zero dead bell/settings/terminal icons, zero `setTimeout` label resets or focus hacks, zero unused state sets, and zero `throw` statements inside boot/fixture validation.
-- Every visible button, rail icon, tab, slider, filter chip, and `<kbd>` shortcut must run real JS that mutates DOM across all dependent panes. Omit any chrome you do not wire.
-
-## 3. Tokens & Typography Scale
-
-| Role | Token / Size | Details |
-|---|---|---|
-| Abyss / Canvas / Rail | `#0b0b0f` / `#101015` / `#14141b` | Recessed wells, viewport base, docked sidebars |
-| Panel / Raised / Active | `#191922` / `#21212c` / `#2a2a38` | Overlays, hover rows, pressed controls and keycaps |
-| Text fg / muted / subtle | `#ecece6` / `#9ea1ad` / `#8d92a2` | Verified `4.57:1+` AA contrast on `--bg-active` |
-| Signal / Solid / Soft | `#93add4` / `#506384` / `rgba(147,173,212,0.14)` | Sole focal accent, active cursors, selection fill |
-| OK / Warn / Err | `#86bf96` / `#ddb978` / `#e28d82` | LEDs and semantic diffs only |
-| Track cycle 1-6 | `#93add4` `#86bf96` `#ddb978` `#c49ba6` `#9aa4b2` `#b0afa6` | Reusable palette cycle, not a 6-row cap |
-| Meta / Label / Code | `11px` mono / `12px` sans / `12px` mono | Right-align numbers, left-align text, `whitespace-nowrap` on IDs/dates |
-| Body / Title / Heading | `13px` / `14px` / `18px` sans | `600` weight on titles; `1.3` to `1.4` line height |
-| Metric / Focal | `22px` / `clamp(24px,5vw,32px)` mono | Apply `.mono` for `tabular-nums slashed-zero` |
-
-## 4. Shell Skeletons & Mobile 390px Contract
-
-- Set `min-h-screen lg:h-screen lg:overflow-hidden flex flex-col` on `<body>`; on mobile split/list shells where a list pane sits below a pinned header and `h-11` bottom nav, use `h-[100dvh] overflow-hidden` or explicit `min-h-0 flex-1 overflow-y-auto` on the list pane so `bodyScrollH` stays locked to `844px` and the header never scrolls off-screen.
-- Keep `<header>` single-row `h-11` on mobile with at most 3 compact clusters using `<div role="group">` for transport buttons so the bottom `h-11` tab bar is the sole `<nav>` landmark; never duplicate the same desktop readout such as timebase inside both `<header>` and an inner pane status strip; move secondary dropdowns such as timebase into mobile tabs below `1024px` and hide subtitles, BPM, `<kbd>` chips, and secondary timestamps via `hidden sm:flex`.
-- Forbid duplicate visible navigation bars pointing at already-visible desktop panes; hide redundant top nav tabs on `lg:`.
-- Use `min-h-8 h-auto py-1 flex-wrap gap-2 overflow-hidden` on inner pane headers with `whitespace-nowrap shrink-0` buttons and chips.
-- Always pair `lg:hidden` bottom `<nav>` with `hidden lg:flex` or `lg:block` on desktop panes, never `md:flex`.
-- Keep default desktop pane tagged `lg:flex` or `lg:block`, and reset pane visibility on `matchMedia('(min-width: 1024px)')` change so resizing up never strands a pane hidden.
-- Put `flex-1 min-h-0 min-w-0` on toggled panes as **direct siblings** of `<main>`, with zero intermediate `flex-1` wrapper divs. Always declare an explicit viewport height floor such as `min-h-[calc(100dvh-88px)] lg:min-h-0 lg:h-full` on full-bleed mobile canvas or absolute-child graph hosts inside `body.min-h-screen` so children never collapse to `0px`.
-- Size sticky mobile timeline/Gantt label columns to fit the longest domain ID at `12px` mono such as `w-28` minimum, and fill mobile primary tabs below compact summary cards with upcoming rows or key telemetry so vertical dead void stays under `25%`.
-- Never pair `flex-1` with percentage widths like `lg:w-[58%]`; use CSS Grid fractions `lg:grid-cols-[minmax(0,58fr)_minmax(0,42fr)]`.
-- Put `pb-11 lg:pb-0` on `<main>` above fixed `h-11 bottom-0` mobile `<nav>`.
-
-```js
-function setMobileTab(activeId, allIds) {
-  for (const id of allIds) {
-    const el = document.getElementById(id);
-    if (!el) continue;
-    const on = id === activeId;
-    el.classList.toggle('hidden', !on);
-    el.classList.toggle('flex', on);
-  }
-}
-```
-
-- **Shell A - Instrument / Scope / Bottom-Dock Workstation:** `lg:grid lg:grid-rows-[minmax(0,1fr)_292px] lg:grid-cols-[minmax(0,1fr)_340px]` with flat siblings top wide canvas `lg:col-span-2`, bottom-left control deck, bottom-right inspector/curve; or top canvas + right rail `lg:grid-cols-[minmax(0,1fr)_300px]` to `320px` for oscilloscopes/analyzers. Mobile nav `grid-cols-3`.
-- **Shell B - Infinite Canvas / Spatial Map / Node Graph:** `<main class="relative flex-1 flex flex-col min-h-0 pb-11 lg:pb-0 lg:block">` with `#pane-canvas` using `relative flex flex-col flex-1 min-h-[calc(100dvh-88px)] lg:h-full`, inner `<svg class="flex-1 w-full min-h-0" preserveAspectRatio="xMidYMid meet">`, floating controls `bottom-[60px] lg:bottom-4`, and corner `.overlay` cards capped at `lg:w-[260px] lg:max-h-[340px]` leaving `>= 55%` center canvas open. Mobile nav `grid-cols-4` so all telemetry stays reachable on `390px`.
-- **Shell C - Activity Rail / Split Timeline + Diff IDE:** `hidden lg:flex w-11 shrink-0` rail beside `lg:grid lg:grid-rows-[minmax(288px,49%)_minmax(0,1fr)] lg:grid-cols-[minmax(0,58fr)_minmax(0,42fr)]` with flat siblings top wide timeline/map `lg:col-span-2`, bottom-left log/diff/schedule, bottom-right detail/telemetry plot. Guarantee `rowCount * rowHeight <= topPaneHeight - headerHeight - rulerHeight` so zero bottom rows clip at `1280x800`. Mobile nav `grid-cols-3`.
-- **Shell D - Dense Workspace / Table:** `hidden lg:flex w-[220px]` rail, `h-12` breadcrumb with one `Cmd+K` search, sortable `10` to `12` row table with pagination.
-
-## 5. Single-Assertion Data & Craft Invariants
-
-- Escape dynamic code, log, and label HTML via `const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));`.
-- Style `<input type="range">` with `height: 16px; background: transparent;` plus paired `::-webkit-slider-runnable-track` and `::-moz-range-track` `4px` `--pct` gradient rules updated on load and every `input` event; never rebuild `<input type="range">` nodes inside their own `input` listener or from sibling viewport handlers; exclude all `<input>`, `<textarea>`, `<button>`, and `<a>` from global `Space` hotkeys; declare `:focus-visible` directly in `#app-styles` alongside `outline: none` without stacking a second Tailwind `focus-visible:ring-*` halo, and include `aria-valuetext` on `role="slider"` cursor handles and `.node-card` controls.
-- Never wipe `innerHTML` on `pointerdown` before dragging a child element or call `getBoundingClientRect()` inside drag loops; update classes, styles, and SVG paths in place from state.
-- Put interactive overlay handles above `<canvas>` at `z-20`, or add `pointer-events-none` to the canvas; wrap draggable hairline cursors inside `24px`-wide transparent hit targets.
-- Render high-density waveforms, traces, and procedural shader previews on DPR-aware HTML5 `<canvas>` or WebGL with `ResizeObserver`, targeting `60 FPS` and freezing FPS text to `Paused` when stopped. Never distort text or circles with `preserveAspectRatio="none"`.
-- Never override `font-size` on `html`; keep `html { font-size: 16px; }` intact and set `font-size: 13px` on `body` only so Tailwind `rem` tokens and `44px` `h-11` mobile bars never silently shrink by `18.75%`.
-- Bind every stacked analog or digital band, graticule, and delta cursor to one shared `timeToX` transform mapping `0..total` strictly inside `plotLeft..plotRight` with one `voltsToY` projection matching labeled per-division constants; never mix `[0, w]` and `[gutter, w]` scales; draw reference/trigger badge plates last after every stroke checking collisions against every overlaid axis label including secondary trace offset markers such as `-1.9V`; keep signal frequency invariant with zero min-period clamps; draw digital buses as strict orthogonal steps with clamped protocol framing `const availGap = Math.max(0, gapPx - 1); const csLeadPx = Math.min(0.5 * bitW + 4, availGap * 0.65); const csTrailPx = Math.min(4, availGap - csLeadPx);` strictly for canvas drawing while keeping inspector `µs` readouts bound to constant physical timings so resizing viewports never mutates reported microseconds; hide hex pills or render compact `34px` plates when `frameW < 64`; pair `pointerup` with `pointercancel`.
-- Never read synchronous `offsetHeight` immediately after injecting Tailwind Play CDN markup to anchor SVG connectors; pin socket dots directly on card borders with CSS `position: absolute`, place cable `<svg>` below cards, recompute paths and `fitView()` inside `ResizeObserver` plus `document.fonts.ready`, and update cached `<path>` `d` attributes in place during `pointermove` using cached heights.
-- Structure multi-node graphs as strict forward multi-rank parallel DAGs with zero serpentine same-row loops so every edge strictly advances along the primary axis with `>= 56px` rank gap and exact aligned centerline X coordinates; size graphs to fit `>= 0.85` to `1.0` zoom on `1280x800` and include Bezier control points inside `fitView()`. Below `1024px` on `390px` mobile, lock `<body>` to `h-[100dvh] overflow-hidden lg:h-screen` and render a clean vertically stacked scrollable DAG card list with `pb-6` clearance at `1.0` scale, grouping parallel sibling nodes side-by-side with dual-lane downward arrows on every split/merge boundary, stacked `In`/`Out` port lines without ellipsis truncation, compact stacked footer metadata on narrow 2-column cards, category tags off narrow `160px` title rows, and `From`/`To` badges instead of misleading arrows between siblings; scroll the matching mobile card into view on Library clicks rather than panning a hidden desktop transform layer so every rendered font pixel stays `>= 11px`, nothing hides behind the bottom nav, and `overflowCount === 0`. Put `overflow-hidden` on floating `.overlay` cards so square inner wells clip cleanly to rounded corners. Never put `inset-0` on scaled `#graph-transform` wrappers; size `#graph-transform`, `#cables-svg`, and `#nodes-layer` tightly to node bounding box plus `64px` margin instead of hardcoded `4000px`. Lock port orientation strictly to the primary flow axis, Bezier tangent `Math.min(gap / 2, Math.abs(dy) * 0.45)`, `overflow-hidden` card shells using outer `outline` selection rings above tinted child headers, and exact Rodrigues RGB rotation for hue-shift shaders.
-- Render `8` to `12` realistic domain items filling `>= 75%` of pane height with zero dead voids or partial bottom-row clipping; pair fixed short protocol tables such as 4-row `Decoded SPI` with a compact `grid-cols-3` detail inspector inside a `756px` desktop right-rail budget so zero bottom values clip at `1280x800`; put `h-full overflow-hidden` on desktop rails and `overflow-hidden` on flex wrappers around `aside` and `main` so pinned bottom rail controls stay `bottom <= innerHeight` at `1280x800`; inset polar skyplot cardinal labels `>= 8px` outside the horizon circle with `role="img"` and descriptive `aria-label`; make desktop rail buttons run real focus, expand, or cycle actions instead of no-op `scrollIntoView()`; keep sticky row labels one z-tier above scrolling cursors; ban `sticky top-0` inside inner desktop `lg:h-screen lg:overflow-hidden` scroll panes, keeping `sticky left-0` solely for horizontal mobile timeline ID columns.
-- On timelines, waterfalls, and Gantt tracks: keep ruler inside `<div class="flex-1 pr-[64px]"><div class="relative w-full h-full"></div></div>` matching bar tracks, stop 24h loops at `t < 24`, add subtle vertical gridlines, draw duration bars true-to-scale with separate non-overlapping opaque `bg-panel`-backed label chips including selected states using `bg-active` or opaque layered tint rather than bare translucent fills, enforce strict z-index ladder gridlines `z-0`, bars `z-10`, UTC cursor `z-20`, opaque station chips `z-[25]`, sticky row labels `z-30`, top-strip UTC flag `z-30`, sticky header corner `z-40`, place live cursor flags in a separate top rail clamped by measured badge half-width pixels refreshed via `ResizeObserver`, and auto-scroll mobile timelines near the cursor on load.
-- On mobile `390px` timelines: wrap wide tracks in `overflow-x-auto` with `min-w-[680px]` inner width, size sticky left labels to fit the longest ID such as `w-28` minimum, use `shrink-0 lg:flex-1` so upcoming lists claim excess portrait height sorted upcoming relative to current UTC time first, and hide `J / K` keyboard hints via `hidden lg:inline`.
-- Scope global search clearly so filtering a parent schedule never falsely wipes child detail rows lacking the parent's field; auto-select `filtered[0]` when active selection disappears, clear dependent panes with an empty state on zero matches, and derive active button/chip/popover styles solely from central state.
-- Name DOM element refs with an `El` suffix distinct from numeric telemetry variables so local math never shadows a DOM node in active-window branches.
-- Enforce symmetric mobile-to-desktop tab cleanup: strip every mobile-only class such as `flex`, `w-full`, and `h-full` whenever `matchMedia('(min-width: 1024px)').matches` is true.
-- Wire `Escape`, outside click, and `aria-expanded` on every custom popover and modal; put `aria-haspopup="listbox"` on triggers, `role="listbox"` and `role="option"` with `aria-selected` on pickers, and `ArrowDown`/`ArrowUp` option focus traversal; guard global arrow/JK hotkeys while any popover is open; put `role="dialog"`, `aria-modal="true"`, and `aria-labelledby` on modals; add `aria-label` on icon-only buttons, search inputs, and buttons whose text hides below `640px`, `aria-pressed` on toggle chips, and `aria-current` on active nav tabs; add `aria-hidden="true"` on decorative icon SVGs; call `.focus()` synchronously after unhiding and restore focus to the actual opening trigger on close. Verify `navigator.clipboard.writeText` resolves before showing `Copied`, and persist `Copied` state until selection changes without `setTimeout`.
-- On SQL/DB/API views: key diffs by `item.id` with valid engine semantics, never invent `Index Only Scan` on `UPDATE`, never emit MySQL `USE INDEX` in PostgreSQL, preserve `SERIALIZABLE` and `acks=all`, filter `Errors` strictly on `item.isError`, and stack diffs behind `Before / After` tabs below `1536px` using `whitespace-pre overflow-x-auto` instead of `break-all`.
-- Compute `Showing X / Y - Scroll` or `X / Y - Scroll` dynamically from `filtered.length` and measured visible row counts instead of hardcoding strings; keep every metric, uniform slider export, decode frame timestamp, and SNR curve mathematically consistent and live; delete any unused state set or dead chrome.
-- Transitions use `120ms cubic-bezier(0.2, 0, 0, 1)`; `100ms` `scale(0.98)` on compact buttons only.
-- Pre-signoff audit gate: require `stitch`, `1280`, and `390` PNG captures on disk, assert `colorScheme === "dark"`, zero `Material+Symbols+Outlined`, zero `overflowCount > 0` on canvas wrappers, effective rendered font size `>= 11px` including `transform: scale()` containers, pinned rail/footer bottoms `<= viewport.height`, active-window live states, handle hit-testing, and mobile-to-desktop resize.
-
-## 6. Pre-Output Check
-
-- Confirm `<style id="css-firewall">` verbatim, `color-scheme: dark`, `tabular-nums slashed-zero`, `sub11=0` including SVG, zero serif fallback, zero `blur`, zero `overflow: hidden` on `html`/`body`.
-- Confirm zero banned names, zero parens/em-en dashes/`->`/`ACTIVE`/`Connected`, zero raw `<select>`, zero nested `border` inside panes or `.overlay`, zero `setTimeout`, zero `material-symbols-outlined`.
-- Confirm single-row `h-11` mobile header, visible `bottom-0` tab bar, `lg:flex`/`lg:block` resize safety, zero horizontal document overflow at `390px`, and 100% live wired JS controls.
