@@ -49,13 +49,13 @@ If the title, image, button, or metric already communicates it, delete the suppo
 | `1.8h` + `Updated 2m ago` invented timestamp | `1.8 / 6H` |
 | `No team members` + `Invite your team to collaborate.` | `No members` + `Invite` button |
 | `ACTIVE`, `Online`, `Live`, `Healthy`, `Operational`, `Connected` | Omit completely |
-| Colored status dots beside `Next`, `Building`, or `Shipped` | Plain text or semantic ink label with zero leading dot |
+| Colored status dots or rainbow text on `Next`, `Building`, `Shipped` | Quiet mono ink hierarchy: `--fg` `500` for actionable, `--fg-muted` active, `--fg-subtle` done |
 | `01 / 04`, `Showing 3 / 3`, `J K switch app` on calm showcases | Omit unless requested |
 
 ### Subtle Art Budget
 
 - **Allowed:** One purposeful focal moment per view, such as a refined masked portrait, tactile stacked UI replicas, square-cell pixel-halftone SVG art, or a live working canvas instrument.
-- **Banned:** Colored status dots next to labels, rows, or headings; ASCII art, box-drawing wireframes, diagonal hatch patterns, glossy 3D blobs, stock filler photography, corner crosshairs, floating glassmorphism blur, and unprompted neon cyan or electric purple gradients.
+- **Banned:** Colored status dots or rainbow status text on ordinary lifecycle labels; ASCII art, box-drawing wireframes, diagonal hatch patterns, glossy 3D blobs, stock filler photography, corner crosshairs, floating glassmorphism blur, and unprompted neon cyan or electric purple gradients.
 
 ## 3. Color System, 60 / 30 / 10 Rule, Typography, and Radii
 
@@ -93,7 +93,7 @@ Keep Steel Blue `#506384` and `#93add4` near or under 10% of visible area so foc
 | Signal Soft `--signal-soft` | `rgba(147,173,212,0.14)` | `rgba(68,88,120,0.12)` | Quiet selection tint |
 | Stone `--stone` | `#b0afa6` | `#d8d6cc` | Optional secondary slab, `#111016` / `#1c1f2b` ink |
 | Ring `--ring` | `#93add4` | `#3b4f70` | `2px` keyboard focus ring |
-| OK / Warn / Err | `#86bf96` / `#ddb978` / `#e28d82` | `#2f6b45` / `#855e18` / `#a84136` | Actionable states and diffs only |
+| OK / Warn / Err | `#86bf96` / `#ddb978` / `#e28d82` | `#2f6b45` / `#855e18` / `#a84136` | Urgent failures, warnings, and real numeric deltas only, never routine row statuses |
 | Track Cycle 1-6 | `#93add4` `#86bf96` `#ddb978` `#c49ba6` `#9aa4b2` `#b0afa6` | darkened AA siblings | Data series only |
 
 Always use `#e3e8f2` or `#f2f4f8` on `#506384` slabs, `#0f1016` on `#93add4` buttons, and `#a2a5b2` / `#9095a6` for readable dark secondary copy. Never drop contrast to `#7a7a7c` or MD3 `on-primary-container`.
@@ -173,7 +173,7 @@ Score every design out of 10 across both axes. Never trade boldness for safety o
 | Axis | Points | Pass Check |
 |---|---|---|
 | Domain Fit and Restraint | 5 | Correct mode chosen; `#14141b` base respected; 60 / 30 / 10 pop kept restrained; 1 or 2 clear creative signature moves; zero invented chrome on showcases; zero uniform card grids |
-| Anti-Slop Craft and QA | 5 | Verified dark or requested light contrast; consistent `6px` / `8px` / `10px` radii; zero `|` pipes or status dots; one-border cap; zero overflow at `1280px` and `390px`; zero banned copy, blur slop, native glitches, or dead controls |
+| Anti-Slop Craft and QA | 5 | Verified dark or requested light contrast; consistent `6px` / `8px` / `10px` radii; zero `|` pipes, status dots, or rainbow statuses; one-border cap; zero overflow at `1280px` and `390px`; zero banned copy, blur slop, native glitches, or dead controls |
 
 A screen passes only when **both** axes score `4 / 5` or higher and total `9 / 10` or higher.
 
