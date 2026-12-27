@@ -80,14 +80,14 @@ Never use pitch black `#000000` for page canvases. Match surface tint, primary b
 | OK / Warn / Err | `#86bf96` / `#ddb978` / `#e28d82` | `#86bf96` / `#ddb978` / `#e28d82` | `#2f6b45` / `#855e18` / `#a84136` | Actionable states and diffs only |
 | Track Cycle 1-6 | `#93add4` `#86bf96` `#ddb978` `#c49ba6` `#9aa4b2` `#b0afa6` | same | darkened AA equivalents | Data series only |
 
-Optional single-pigment swaps for App and Tool views with verified `5.5:1+` contrast: Steel Blue `#506384` / `#93add4` default, Moss `#466253` / `#8db8a0`, Oxblood `#744248` / `#d4989f`, Ochre `#755d38` / `#d6b888`. Optional Warm Stone action slab `#b0afa6` dark or `#d8d6cc` light with `#111016` ink. Use `#0b0b0f` ink on `#93add4` buttons for `8.58:1` AAA contrast; never put `#264162` on `#93add4`.
+Optional single-pigment swaps for App and Tool views with verified `5.5:1+` contrast: Steel Blue `#506384` / `#93add4` default, Moss `#466253` / `#8db8a0`, Oxblood `#744248` / `#d4989f`, Ochre `#755d38` / `#d6b888`. Optional Warm Stone action slab `#b0afa6` dark or `#d8d6cc` light with `#111016` ink. Use `#0b0b0f` ink on `#93add4` buttons for `8.58:1` AAA contrast; never put `#264162` on `#93add4`. For readable secondary and metadata text always use `#9ca0a8` / `#878c98` on Charcoal or `#9ea1ad` / `#8d92a2` on Slate-Ink; never emit `#7a7a7c` or MD3 `on-primary-container` on cards or panels.
 
 ### Typography
 
 - **Primary UI and Prose:** `IBM Plex Sans`, fallback `system-ui, sans-serif`. Preserve existing project fonts such as `Inter` or `Geist` on repo updates.
 - **Data, Code, and Timers:** `IBM Plex Mono`, fallback `ui-monospace, Menlo, monospace`, with `font-variant-numeric: tabular-nums slashed-zero`. Use mono only where content is genuinely technical or numeric; never stamp mono telemetry labels onto calm portfolios.
 - **Scale:**
-  - Meta and Table Header: `11px` to `12px`, `1.3` line height.
+  - Meta and Table Header: `11px` to `12px` `IBM Plex Sans`, `1.3` line height; switch to `IBM Plex Mono` only inside Apps, Tools, and numeric telemetry cells.
   - Labels: `12px` sentence-case.
   - Body: `13px` to `14px` in Apps/Tools, `15px` to `16px` in Showcase/Editorial, `1.45` to `1.6` line height.
   - Titles and Headings: `15px` card, `18px` to `24px` section, tight `-0.02em` tracking.
@@ -97,19 +97,19 @@ Optional single-pigment swaps for App and Tool views with verified `5.5:1+` cont
 
 ### Radii, Borders, and Elevation
 
-- **Showcase and Editorial:** Soft calm corners `12px` to `24px` on cards and feature frames; `9999px` pill allowed for quiet single-row floating navbars or primary CTAs when fitting the brand.
+- **Showcase and Editorial:** Soft calm corners `12px` to `24px` on cards and feature frames; `9999px` pill allowed for quiet single-row floating navbars or primary CTAs when fitting the brand. Use explicit pixel values such as `rounded-[24px]` and `rounded-[9999px]` when Tailwind aliases shrink `rounded-xl` or `rounded-full`.
 - **App, Workspace, and Tool:** Crisp corners `2px` cells, `4px` to `6px` panels/slabs, `8px` controls, `12px` floating overlays.
-- **One-border-layer cap:** Never nest bordered boxes inside bordered cards or panes. Separate outer regions with one `1px` hairline and use tonal fills, whitespace, or single horizontal `border-subtle` dividers inside.
+- **One-border-layer cap:** Never nest bordered boxes inside bordered cards or panes. Separate outer regions with one `1px` hairline and use tonal fills, whitespace, or single horizontal `border-subtle` dividers inside. Inner preview frames inside a bordered showcase card use tonal fill with zero border.
 - **Elevation:** Static panels use `box-shadow: none`; floating popovers, dialogs, and optional tactile card stacks may use `0 20px 44px -20px rgba(0, 0, 0, 0.80)`.
 
 ## 4. Mode-Specific Layout Rules
 
 ### 4A. Showcase and Editorial
 
-- Start from the content, never from an app shell. A portfolio needs a portrait, concise intro, links, and calm project cards. A suite landing needs its wordmark, focal titles, product preview, and plain footer links.
+- Start from the content, never from an app shell. A portfolio needs a generous editorial portrait frame rather than a tiny avatar, concise intro, links, and calm project cards. A suite landing needs its wordmark, focal titles, product preview, and plain footer links.
 - Let open canvas breathe. A `max-w-[1000px]` centered column or wide edge-to-edge editorial grid with 55% to 80% empty space is success, not wasted room.
 - **Do NOT inject:** left navigation sidebars, breadcrumb headers, `Cmd+K` search bars, filter chip bars, route counts, pagination counters, keyboard hint badges, fake dashboards, invented widgets, or token-comparison strips unless explicitly requested.
-- Keep static previews calm and truthful to the real product; vary internal preview composition across adjacent project cards instead of cloning one centered box, and never turn portfolio screenshots into noisy interactive mini-apps to satisfy density targets.
+- Keep static previews calm and truthful to the real product; give each adjacent project card a distinct preview layout such as a horizontal timer bar, a full-width ledger list, and a compact balance summary rather than cloning one repeated card template, and never turn portfolio screenshots into noisy interactive mini-apps to satisfy density targets.
 - When stacking floating dark preview cards on `#0b0c0e`, give back cards subtle luminance lift plus a `1px` `rgba(255,255,255,0.06)` edge so depth stays visible.
 - Prioritize touch and pointer alike: avoid hover-only dead ends on phones. Pair hover reveals with clear tap, swipe, or direct link targets at `44px` minimum height.
 
@@ -136,12 +136,12 @@ Inside host-themed inline renderers such as T3 Code `html_render`, keep `html`, 
 
 These guardrails prevent bugs and slop without dictating creative composition:
 
-- **Color mode and Stitch safety:** Set `color-scheme` to match the mode. Ignore injected MD3 color keys, default `0.125rem` radius aliases, and `Material+Symbols+Outlined` icon fonts. Draw crisp inline `16x16` `stroke="currentColor"` SVGs and keep `html { font-size: 16px; }`.
+- **Color mode and Stitch safety:** Set `color-scheme` to match the mode. Ignore injected MD3 color keys such as `on-primary-container`, overridden radius aliases such as `rounded-xl` or `rounded-full`, and `Material+Symbols+Outlined` icon fonts. Omit decorative arrows on download, link, and action buttons or draw crisp inline `16x16` `stroke="currentColor"` SVGs, and keep `html { font-size: 16px; }`.
 - **Contrast and accessibility:** Verify `4.5:1+` contrast on body, labels, and active interactive controls; dimmed unfocused rows in monumental showcase hover lists are exempt so active-to-inactive hierarchy stays bold. Add visible `2px` `:focus-visible` ring, `aria-label` on icon-only controls, `aria-expanded` and `Escape` close on popovers, `aria-current` on active tabs, and `44px` mobile touch targets. Pair `lg:hidden` mobile nav with `lg:flex`/`lg:block` desktop panes so resizing up never strands a hidden pane.
 - **No broken native chrome:** On dark Apps and Tools, avoid raw `<select>`, white `<input type="number">` spinners, and unstyled `<input type="date">` icons; use custom `.overlay` listboxes, `inputmode="decimal"`, and token-styled `<input type="range">` tracks.
 - **No dead UI or fake framing:** Every visible control, tab, chip, and link must work with real state or real destinations. Zero `href="#"`, zero fake phone or laptop bezels unless requested, zero `setTimeout` label resets, zero `user-select: none` on body or code blocks.
 - **Motion:** Default to `120ms cubic-bezier(0.2, 0, 0, 1)` for crisp control feedback and `100ms scale(0.98)` on compact triggers only. Calm entrance choreography is welcome on Showcases when gated behind `prefers-reduced-motion: reduce`.
-- **Copy and names:** Zero emojis, em dashes, en dashes, ASCII `->`, Unicode `→`, or parentheses in prose, UI labels, titles, or dynamic JS strings. Ban cliché names: `Kestrel`, `Northstar`, `Vespera`, `Meridian`, `Halcyon`, `Helios`, `Nexus`, `Apex`, `Aether`, `Orion`, `Vanguard`, `Nebula`, `Elena Vance`, `M. Vance`, `S. Patel`, `A. Chen`.
+- **Copy and names:** Zero emojis, em dashes, en dashes, ASCII `->`, Unicode `→`, or parentheses in prose, UI labels, titles, or dynamic JS strings. Use plain separators such as `|` or `to` between titles, locations, and numeric ranges. Ban cliché names: `Kestrel`, `Northstar`, `Vespera`, `Meridian`, `Halcyon`, `Helios`, `Nexus`, `Apex`, `Aether`, `Orion`, `Vanguard`, `Nebula`, `Elena Vance`, `M. Vance`, `S. Patel`, `A. Chen`.
 - **Responsive check:** Test desktop `1280px` and mobile `390px` viewports with zero horizontal overflow, zero clipped labels, and real touch usability.
 
 ## 6. Dual-Axis Pre-Output Scorecard
