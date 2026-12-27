@@ -318,6 +318,7 @@ if (-not (Test-Path -LiteralPath $SkillsRoot -PathType Container)) {
 # 5. Stale reference scan
 $stalePatterns = @(
     @{ label = 'deleted skill token'; regex = '\b(setup-yoga-skills|design-craft|yolo)\b' },
+    @{ label = 'deleted backticked skill'; regex = '`(yolo|scout|spec|build|review|launch|debug|qa|design-craft|map|prototype|setup-yoga-skills)`' },
     @{ label = 'deleted skill path';  regex = '\.agents[/\\]skills[/\\](yolo|scout|spec|build|review|launch|debug|qa|design-craft|map|prototype|setup-yoga-skills)\b' }
 )
 

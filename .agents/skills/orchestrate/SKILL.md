@@ -16,7 +16,7 @@ Single entry router for informal, incomplete, or multi-step requests. Users neve
 ## Intake and Domain Classification
 
 1. **Inspect first:** For repository tasks, dispatch a read-only discovery subagent to inspect files, interfaces, and git state. Never ask what the repo already answers. For general tasks, gather local context or references first and skip repo checks when none apply.
-2. **Classify domain:** Pick one domain or an ordered sequence such as `design` then `code` then `qa`.
+2. **Classify domain:** Pick one domain or an ordered sequence such as `design`, then `code` Build and Review, then `code` QA mode.
    - `general`: research, writing, analysis, or non-repo decisions. Skip git branches, builds, tests, and PRs.
    - `code`: repo changes, bugs, QA, PRs, or architecture maps. Call `code` Map mode first on unfamiliar repos.
    - `design`: UI audits, polish, visual fixes, or throwaway HTML prototypes.

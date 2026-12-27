@@ -57,7 +57,7 @@ Run two sequential stages inside a fresh subagent inspecting `git diff origin/ma
 ## Mode 3: Launch
 
 1. **Pre-flight:** Confirm clean `git status` and semantic branch naming with no `t3/*` or default branch.
-2. **Skip duplicate runs:** If `HEAD` matches the exact `review` verified SHA, skip re-running tests and lint. Otherwise run targeted checks for changed files, or full suite on high-risk seams. Stop on failure.
+2. **Skip duplicate runs:** If `HEAD` matches the exact Review mode verified SHA, skip re-running tests and lint. Otherwise run targeted checks for changed files, or full suite on high-risk seams. Stop on failure.
 3. **Push:** Run `git push -u origin HEAD`. Halt on auth or network failure.
 4. **Create or update PR:** Use host-native `pull_request_*` tools first and complete required PR linking. Use `gh` CLI fallback only when native PR tools are absent:
    - Write UTF-8 PR body to `.pr_description.md` using `## Overview`, `## Key Changes`, `## Verification`, and `## Notes`.
