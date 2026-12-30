@@ -5,7 +5,7 @@ description: "Create, inspect, and edit .docx, .xlsx, .pptx, .pdf, Notion pages,
 
 # Office
 
-Create, inspect, and edit `.docx`, `.xlsx`, `.pptx`, `.pdf`, Notion pages, reports, slides, and embedded images. Delegate heavy parsing, generation, and checks to a child subagent when available.
+Create, inspect, and edit `.docx`, `.xlsx`, `.pptx`, `.pdf`, Notion pages, reports, slides, and embedded images. Work directly on the main thread by default; use a child subagent only when the user explicitly asks.
 
 ## Writing Mode and Styling
 

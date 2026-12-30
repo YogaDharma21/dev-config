@@ -9,7 +9,7 @@ Bootstrap or sync per-repository instructions and optional `DESIGN.md` from `.ag
 
 ## Execution Model
 
-Run workspace inspection, file edits, and drift checks inside a child subagent using the host-native delegation tool with `humanize` enforced. Keep the main thread limited to the final summary or empty-workspace question.
+Run workspace inspection, file edits, and drift checks directly on the main thread with `humanize` enforced. Use a child subagent only when the user explicitly asks. Keep replies limited to the final summary or empty-workspace question.
 
 ## Invariants
 

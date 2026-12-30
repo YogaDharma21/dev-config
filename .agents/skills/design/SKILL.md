@@ -5,7 +5,7 @@ description: "UI design, audits, polish, and throwaway interactive HTML prototyp
 
 # Design
 
-UI craft, audits, responsive fixes, and throwaway interactive HTML prototypes. Work runs inside a child subagent via the host-native delegation tool with `humanize` enforced across UI copy, labels, empty states, dynamic JS strings, audit findings, and summaries: zero parentheses in prose or labels, zero emojis, zero em or en dashes, zero marketing subtitle fluff.
+UI craft, audits, responsive fixes, and throwaway interactive HTML prototypes. Work runs directly on the main thread by default; use a child subagent only when the user explicitly asks. Enforce `humanize` across UI copy, labels, empty states, dynamic JS strings, audit findings, and summaries: plain words, clean periods and commas, zero parentheses in prose or labels, zero emojis, zero em or en dashes, zero marketing subtitle fluff.
 
 Structural repo or PR diff maps belong in `code` Map mode. UI layout and flow comparisons stay here.
 
@@ -91,4 +91,4 @@ Publish interactive HTML prototypes when `netlify` CLI is installed and authenti
 
 ## Output Handoff
 
-Return live Netlify URL when published, local HTML path, viewport check result, and a 1 to 2 line verdict or ranked `P0` to `P3` audit list. Include an interactive host HTML render when supported.
+Return live Netlify URL when published, local HTML path, viewport check result, and a 1 to 2 line verdict or ranked `P0` to `P3` audit list. Include an interactive host HTML render only when it helps compare or review the layout.

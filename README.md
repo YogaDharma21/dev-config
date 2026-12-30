@@ -19,13 +19,13 @@ Route messy, informal, multi-step, or ambiguous prompts through `orchestrate` wi
 | Skill | Role |
 | --- | --- |
 | `orchestrate` | Front-door router across General, Code, Design, and Office work |
-| `humanize` | Enforces minimal Ops replies, natural Deliverable prose, and formatting bans |
+| `humanize` | Plain, natural, low-jargon replies and prose with clean punctuation and short ADHD-friendly answers |
 | `code` | Quick Flow, DAG slice builds, 2-stage reviews, PR launches, root-cause debugging, live QA, and HTML maps |
 | `design` | UI design, audits, polish, and throwaway interactive HTML prototypes anchored to `DESIGN.md` or app tokens |
 | `office` | Creates, inspects, and edits `.docx`, `.xlsx`, `.pptx`, `.pdf`, Notion pages, reports, and slides |
 | `setup` | Bootstraps or syncs `AGENTS.md` or `CLAUDE.md` and optional `DESIGN.md` with source preservation |
 
-General non-code work skips git branches, builds, tests, and PRs. Heavy work delegates to child subagents so the main thread stays quiet.
+General non-code work skips git branches, builds, tests, and PRs. Work runs directly on the main thread by default; spawn child subagents only when the user explicitly asks.
 
 ## Core Engineering Principles
 
